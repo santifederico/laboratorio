@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Brújula</title>
+
+    <!-- ✅ Tailwind oficial -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ✅ Configuración personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lexend', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif']
+                    },
+                    colors: {
+                        brandBlue: '#1d4ed8', // Azul personalizado opcional
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- ✅ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body class="font-sans bg-emerald-900 text-gray-900">
+
+    <!-- NAV -->
+    <nav class="bg-green-400 text-black">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-3">
+                <img src="./assets/img/logo.png" class="h-8" alt="Logo de La Brújula" />
+                <span class="self-center text-2xl font-semibold whitespace-nowrap">La Brújula</span>
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="text-emerald-100 font-medium hover:underline">Novedades</a>
+                <a href="#" class="hover:text-emerald-100">Innovación</a>
+                <a href="#" class="hover:text-emerald-100">Participación</a>
+                <a href="#" class="hover:text-emerald-100">Proyectos</a>
+                <a href="#" class="hover:text-emerald-100">Publicaciones</a>
+                <a href="#" class="hover:text-emerald-100">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="flex flex-col lg:flex-row items-center container mx-auto p-10 lg:p-20">
+        <div class="w-full lg:w-1/2 mb-10 lg:mb-0">
+            <img src="./assets/img/imagen_index.png" alt="Imagen principal">
+        </div>
+        <div class="w-full lg:w-1/2">
+            <h1 class="text-5xl text-emerald-100 lg:text-8xl font-bold mb-6 leading-tight">
+                Laboratorio de la Brújula
+            </h1>
+            <p class="text-2xl mb-8 text-white">Instrumentos para la planificación, la gestión y el diseño territorial en múltiples escalas con énfasis en la participación pública, la transparencia y la gobernabilidad.</p>
+            <button type="button"
+                class="text-black bg-green-400 hover:bg-emerald-100 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-2xl px-8 py-3 text-center transition">
+                Nuestros proyectos
+            </button>
+        </div>
+    </header>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-100 text-black mt-10">
+        <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+            <span class="text-sm">
+                © 2025 <a href="#" class="hover:underline text-black">La Brújula</a>. Todos los derechos reservados.
+            </span>
+            <ul class="flex flex-wrap items-center mt-3 text-sm font-medium sm:mt-0">
+                <li><a href="#" class="hover:underline me-4 md:me-6">Novedades</a></li>
+                <li><a href="#" class="hover:underline me-4 md:me-6">Innovación</a></li>
+                <li><a href="#" class="hover:underline me-4 md:me-6">Participación</a></li>
+                <li><a href="#" class="hover:underline me-4 md:me-6">Proyectos</a></li>
+                <li><a href="#" class="hover:underline me-4 md:me-6">Publicaciones</a></li>
+                <li><a href="#" class="hover:underline me-4 md:me-6">Contacto</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
