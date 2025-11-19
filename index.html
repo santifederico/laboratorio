@@ -1,87 +1,298 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Brújula</title>
-
-    <!-- ✅ Tailwind oficial -->
+    <title>Laboratorio de La Brújula</title>
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- ✅ Configuración personalizada -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Lexend', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif']
-                    },
                     colors: {
-                        brandBlue: '#1d4ed8', // Azul personalizado opcional
-                    },
-                },
-            },
+                        'cr1': '#FFF',        // Blanco
+                        'cr2': '#DAFCE0',     // Verde muy claro (Fondo de sección)
+                        'cr3': '#0DDF72',     // Verde medio (Acento)
+                        'cr4': '#005C2B',     // Verde oscuro (Títulos)
+                        'cr5': '#1D392B',     // Verde muy oscuro (Fondo de página)
+                        'cr6': '#000'        // Negro
+                    }
+                }
+            }
         }
     </script>
-
-    <!-- ✅ Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
 </head>
 
-<body class="font-sans bg-emerald-900 text-gray-900">
-
-    <!-- NAV -->
-    <nav class="bg-green-400 text-black">
-        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-            <a href="#" class="flex items-center space-x-3">
-                <img src="./assets/img/logo.png" class="h-8" alt="Logo de La Brújula" />
-                <span class="self-center text-2xl font-semibold whitespace-nowrap">La Brújula</span>
-            </a>
-            <div class="hidden md:flex space-x-6">
-                <a href="#" class="text-emerald-100 font-medium hover:underline">Novedades</a>
-                <a href="#" class="hover:text-emerald-100">Innovación</a>
-                <a href="#" class="hover:text-emerald-100">Participación</a>
-                <a href="#" class="hover:text-emerald-100">Proyectos</a>
-                <a href="#" class="hover:text-emerald-100">Publicaciones</a>
-                <a href="#" class="hover:text-emerald-100">Contacto</a>
+<body>
+    <!-- INICIO -->
+    <section class="bg-cr5 flex flex-row-2 p-12 pb-0">
+        <div class="basis-1/2">
+            <div class="flex">
+                <img src="./assets/img/logo.png" alt="">
+                <p class="text-cr2 text-[18px] font-bold">LA BRÚJULA</p>
+            </div>
+            <div class="flex">
+                <img class="h-full" src="./assets/img/imagen_index.png"
+                    style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
             </div>
         </div>
-    </nav>
-
-    <!-- HEADER -->
-    <header class="flex flex-col lg:flex-row items-center container mx-auto p-10 lg:p-20">
-        <div class="w-full lg:w-1/2 mb-10 lg:mb-0">
-            <img src="./assets/img/imagen_index.png" alt="Imagen principal">
+        <div class="basis-1/2">
+            <div class="flex">
+                <h1 class="text-cr2 text-[91px] font-bold ml-8">Laboratorio de la Brújula</h1>
+            </div>
+            <div class="flex">
+                <p class="text-cr1 text-[18px] ml-8 mr-32">
+                    Instrumentos para la planificación, la gestión y el diseño territorial en múltiples escalas con
+                    énfasis en la participación pública, la transparencia y la gobernabilidad.
+                </p>
+            </div>
+            <div class="flex">
+                <button type="button"
+                    class="ml-8 text-black bg-cr3 hover:bg-cr2 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                    Nuestra metodología
+                </button>
+            </div>
         </div>
-        <div class="w-full lg:w-1/2">
-            <h1 class="text-5xl text-emerald-100 lg:text-8xl font-bold mb-6 leading-tight">
-                Laboratorio de la Brújula
-            </h1>
-            <p class="text-2xl mb-8 text-white">Instrumentos para la planificación, la gestión y el diseño territorial en múltiples escalas con énfasis en la participación pública, la transparencia y la gobernabilidad.</p>
+    </section>
+
+    <!-- METODOLOGIA -->
+    <section class="grid grid-cols-2 bg-cr3">
+        <div>
+            <div>
+                <h2 class="text-cr6 text-[68px] font-bold">Nuestra metodología</h2>
+            </div>
+            <div>
+                <p class="text-cr6">La Brújula es una herramienta de diagnóstico rápido para evaluar, de manera
+                    integral, la situación
+                    urbano-habitacional de un territorio.
+                    Permite obtener una lectura sintética, comparable y visual, útil para orientar decisiones públicas,
+                    diseñar proyectos y priorizar intervenciones.</p>
+            </div>
+            <div><button type="button"
+                    class="text-black bg-cr2 hover:bg-cr1 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                    Publicaciones
+                </button></div>
+        </div>
+        <div><img src="./assets/img/generica1.png" alt=""></div>
+    </section>
+
+    <!-- OBSERVATORIO -->
+    <section class="grid grid-cols-2 bg-cr4">
+        <div>
+            <h2 class="text-cr3 text-[68px] font-bold">Nuestro observatorio</h2>
+        </div>
+        <div>
+            <p class="text-cr2">Este espacio reúne las iniciativas desarrolladas con los instrumentos del Laboratorio,
+                permitiendo
+                reconocer la diversidad de experiencias, donde la Brújula contribuye a fortalecer la planificación y
+                la gestión territorial.</p>
+        </div>
+        <div class="col-span-2">
+            <img src="./assets/img/mapa.png" alt="">
+        </div>
+    </section>
+
+    <!-- LINEAS DE TRABAJO -->
+    <section class="grid grid-cols-6 bg-cr2">
+        <div class="col-span-3">
+            <h2 class="text-cr5 text-[68px] font-bold">Nuestras líneas de trabajo</h2>
+        </div>
+        <div class="col-span-3">
+            <img src="./assets/img/imagen_trabajo.png"
+                style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
+        </div>
+        <div class="col-span-2">
+            <p class="text-cr6">Impulsamos nuevas metodologías, herramientas y prototipos para mejorar la planificación
+                y gestión
+                territorial, integrando innovación, análisis y experimentación aplicada.
+            </p>
+            <p class="font-bold text-cr5">Investigación y desarrollo</p>
             <button type="button"
-                class="text-black bg-green-400 hover:bg-emerald-100 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-2xl px-8 py-3 text-center transition">
-                Nuestros proyectos
+                class="text-black bg-cr3 hover:bg-cr1 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Metodología
             </button>
         </div>
-    </header>
-
-    <!-- FOOTER -->
-    <footer class="bg-emerald-100 text-black mt-10">
-        <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-            <span class="text-sm">
-                © 2025 <a href="#" class="hover:underline text-black">La Brújula</a>. Todos los derechos reservados.
-            </span>
-            <ul class="flex flex-wrap items-center mt-3 text-sm font-medium sm:mt-0">
-                <li><a href="#" class="hover:underline me-4 md:me-6">Novedades</a></li>
-                <li><a href="#" class="hover:underline me-4 md:me-6">Innovación</a></li>
-                <li><a href="#" class="hover:underline me-4 md:me-6">Participación</a></li>
-                <li><a href="#" class="hover:underline me-4 md:me-6">Proyectos</a></li>
-                <li><a href="#" class="hover:underline me-4 md:me-6">Publicaciones</a></li>
-                <li><a href="#" class="hover:underline me-4 md:me-6">Contacto</a></li>
-            </ul>
+        <div class="col-span-2">
+            <p class="text-cr6">Ofrecemos acompañamiento técnico a entidades públicas y privadas, brindando soluciones a
+                medida que
+                fortalecen la transformación del territorio desde una mirada integral y con enfoque en derechos
+                humanos.
+            </p>
+            <p class="font-bold text-cr5">Servicios de consultoría</p>
+            <button type="button"
+                class="text-black bg-cr3 hover:bg-cr1 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Proyectos
+            </button>
         </div>
-    </footer>
+        <div class="col-span-2">
+            <p class="text-cr6">Facilitamos la formación de equipos y comunidades mediante talleres, capacitaciones y
+                tecnologías
+                digitales, promoviendo el intercambio y la apropiación de nuestras metodologías.
+            </p>
+            <p class="font-bold text-cr5">Capacitación y transferencia</p>
+            <button type="button"
+                class="text-black bg-cr3 hover:bg-cr1 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Publicaciones
+            </button>
+        </div>
+    </section>
+
+    <!-- NUESTRO EQUIPO -->
+    <section class="grid grid-cols-6 bg-cr5">
+        <div class="col-span-3">
+            <h2 class="text-cr3 text-[68px]">Nuestro equipo</h2>
+        </div>
+        <div class="col-span-3">
+            <p class="text-cr1">Somos un equipo dedicado a desarrollar herramientas y procesos innovadores para fortalecer la
+                planificación y la gestión del hábitat. Combinamos experiencia técnica, investigación aplicada y trabajo
+                en territorio para acompañar a gobiernos, organizaciones y comunidades en la construcción de territorios
+                más justos, inclusivos y sostenibles.</p>
+        </div>
+        <div class="col-span-2">
+            <img src="" alt="">
+            <p>Fernando Murillo</p>
+            <p>Director del Laboratorio de la Brújula de Planificación</p>
+        </div>
+        <div class="col-span-2">
+            <img src="" alt="">
+            <p>Santiago Federico</p>
+            <p>Coordinador de innovación digital para el desarrollo territorial</p>
+        </div>
+        <div class="col-span-2">
+            <img src="" alt="">
+            <p>Mariela D’Alesio</p>
+            <p>Coordinadora de participación y alianzas estratégicas</p>
+        </div>
+    </section>
+
+    <!-- PUBLICACIONES -->
+    <section class="grid grid-cols-3 bg-green-400">
+        <div class="col-span-3">
+            <h2>Publicaciones</h2>
+        </div>
+        <div>
+            <p>Los secretos de la Participación Pública en procesos de planificación territorial.</p>
+            <p>2018</p>
+            <button type="button"
+                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Leer más
+            </button>
+        </div>
+        <div>
+            <p>Manual operativo para aplicar el método de la Brújula de la Planificación Urbana Habitacional.</p>
+            <p>2015</p>
+            <button type="button"
+                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Leer más
+            </button>
+        </div>
+        <div>
+            <p>La Brújula de la Planificación Urbana-Habitacional. Manual de orientación para intervenciones barriales
+                con un enfoque de derechos humanos.</p>
+            <p>2013</p>
+            <button type="button"
+                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Leer más
+            </button>
+        </div>
+        <div>
+            <p>Planear el Barrio. Urbanismo participativo para construir el Derecho a la Ciudad.</p>
+            <p>2011</p>
+            <button type="button"
+                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Leer más
+            </button>
+        </div>
+        <div>
+            <p>La Planificación Urbana-Habitacional y el Derecho a la Ciudad. Entre el accionar del Estado, el mercado y
+                la informalidad.</p>
+            <p>2010</p>
+            <button type="button"
+                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Leer más
+            </button>
+        </div>
+    </section>
+
+    <!-- ALIANZAS -->
+    <section class="grid grid-cols-2 bg-emerald-100">
+        <div>
+            <h2>Nuestras alianzas</h2>
+        </div>
+        <div>
+            <img src="./assets/img/imagen_trabajo.png"
+                style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
+        </div>
+        <div class="col-span-2">
+            <img src="./assets/img/alianzas.png" alt="">
+        </div>
+    </section>
+
+    <!-- NOVEDADES -->
+    <section class="grid grid-cols-3 bg-green-400">
+        <div class="col-span-3">
+            <h2>Novedades</h2>
+        </div>
+        <div>
+            <p>El Laboratorio de la Brújula presente en las XVI Jornadas de Sociología.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eu quam lacus. Cras tristique quam et
+                turpis molestie sodales. Nulla elit est, tincidunt aliquet sodales at, vestibulum sollicitudin enim.</p>
+            <button type="button"
+                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Leer más
+            </button>
+        </div>
+        <div>
+            <p>Continúan los avances del Plan de Ordenamiento Territorial del Departamento de Santa María, Catamarca.
+            </p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eu quam lacus. Cras tristique quam et
+                turpis molestie sodales.</p>
+            <button type="button"
+                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Leer más
+            </button>
+        </div>
+        <div>
+            <p>El desafío anual de diseño inclusivo comienza el 18 de mayo.</p>
+            <p>Este espacio está destinado a un extracto o vista previa del artículo principal. Puede añadir el primer
+                párrafo o un resumen.</p>
+            <button type="button"
+                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
+                Leer más
+            </button>
+        </div>
+    </section>
+
+    <!-- NCONTACTO -->
+    <section class="grid grid-cols-4">
+
+        <div class="col-span-2">
+            <h2>Contacto</h2>
+            <p>Solicite una consulta gratuita o presente su solicitud para convertirse en experto en accesibilidad
+                digital.</p>
+            <div class="grid grid-cols-2">
+                <div>
+                    <p>Teléfono</p>
+                    <p>Email</p>
+                    <p>Redes</p>
+                </div>
+                <div>
+                    <p class="font-bold">(0221) 1234-56</p>
+                    <p class="font-bold">hallo@superduperseite.de</p>
+                    <div class="flex space-x-2">
+                        <img src="" alt="Icono 1" class="w-6 h-6 bg-gray-200 rounded-full">
+                        <img src="" alt="Icono 2" class="w-6 h-6 bg-gray-200 rounded-full">
+                        <img src="" alt="Icono 3" class="w-6 h-6 bg-gray-200 rounded-full">
+                    </div>
+                </div>
+            </div>
+            <p>Somos un lugar de trabajo accesible. Las solicitudes de personas con discapacidad son bienvenidas.</p>
+        </div>
+        <div class="col-span-2">
+            <img src="./assets/img/contacto.png" alt="">
+        </div>
+    </section>
 </body>
+
 </html>
