@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laboratorio de La Brújula</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,11 +17,17 @@
                 extend: {
                     colors: {
                         'cr1': '#FFF',        // Blanco
-                        'cr2': '#DAFCE0',     // Verde muy claro (Fondo de sección)
-                        'cr3': '#0DDF72',     // Verde medio (Acento)
-                        'cr4': '#005C2B',     // Verde oscuro (Títulos)
-                        'cr5': '#1D392B',     // Verde muy oscuro (Fondo de página)
-                        'cr6': '#000'        // Negro
+                        'cr2': '#DAFCE0',     // Verde muy claro
+                        'cr3': '#0DDF72',     // Verde medio
+                        'cr4': '#005C2B',     // Verde oscuro
+                        'cr5': '#1D392B',     // Verde muy oscuro
+                        'cr6': '#000'         // Negro
+                    }, // <--- ¡IMPORTANTE! No olvides esta coma aquí
+
+                    // Aquí agregamos la tipografía
+                    fontFamily: {
+                        'f1': ['"Montserrat"', 'sans-serif'],
+                        'f2': ['"Montserrat Alternates"', 'sans-serif'],
                     }
                 }
             }
@@ -25,274 +36,465 @@
 </head>
 
 <body>
+    <header class="w-full h-12 bg-cr6 bg-opacity-50 text-cr1 flex items-center font-f1 justify-end gap-8 px-2 pr-6 fixed top-0 left-0 z-50">
+        <span class="text-s mx-1 font-bold">Inicio</span>
+        <span class="text-s mx-1">Investigación</span>
+        <span class="text-s mx-1">Servicios</span>
+        <span class="text-s mx-1">Publicaciones</span>
+        <span class="text-s mx-1">Contacto</span>
+    </header>
+
     <!-- INICIO -->
-    <section class="bg-cr5 flex flex-row-2 p-12 pb-0">
-        <div class="basis-1/2">
-            <div class="flex">
-                <img src="./assets/img/logo.png" alt="">
-                <p class="text-cr2 text-[18px] font-bold">LA BRÚJULA</p>
+    <section class="bg-cr5 flex flex-col md:flex-row min-h-[600px] w-full pt-24">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="basis-1/2 flex flex-col justify-between pl-28">
+
+            <!-- Parte Superior: Logo -->
+            <div class="flex items-center gap-2 mb-12">
+                <img src="./assets/img/logo.png" alt="Logo" class="h-10">
+                <p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-2xl">LA BRÚJULA</p>
             </div>
-            <div class="flex">
-                <img class="h-full" src="./assets/img/imagen_index.png"
-                    style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
+
+            <!-- Parte Inferior: Imagen Central -->
+            <div class="flex justify-center md:justify-start mt-10 md:mt-0">
+                <img class="w-3/4 md:w-[100%] max-w-lg h-auto object-contain transform translate-y-2"
+                    src="./assets/img/imagen_index.png" alt="Imagen Decorativa"
+                    style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%); mask-image: linear-gradient(to bottom, black 80%, transparent 100%);">
             </div>
         </div>
-        <div class="basis-1/2">
+
+        <!-- COLUMNA DERECHA -->
+        <div class="basis-1/2 flex flex-col justify-between pl-0 pr-10 pt-8 md:pt-0">
+
+            <!-- Título alineado al borde superior -->
             <div class="flex">
-                <h1 class="text-cr2 text-[91px] font-bold ml-8">Laboratorio de la Brújula</h1>
+                <h1
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-6xl md:text-[120px]  leading-[0.9] mt-2 font-stretch-condensed">
+                    Laboratorio de la Brújula
+                </h1>
             </div>
-            <div class="flex">
-                <p class="text-cr1 text-[18px] ml-8 mr-32">
+
+            <!-- Contenedor de Texto y Botón -->
+            <div class="flex flex-col gap-12 md:gap-16 mb-12 md:mb-20 max-w-xl">
+                <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl">
                     Instrumentos para la planificación, la gestión y el diseño territorial en múltiples escalas con
                     énfasis en la participación pública, la transparencia y la gobernabilidad.
                 </p>
+                <div class="flex">
+                    <button type="button"
+                        class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr2 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                        Nuestra metodología
+                    </button>
+                </div>
             </div>
-            <div class="flex">
-                <button type="button"
-                    class="ml-8 text-black bg-cr3 hover:bg-cr2 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                    Nuestra metodología
-                </button>
-            </div>
+
         </div>
     </section>
 
     <!-- METODOLOGIA -->
-    <section class="grid grid-cols-2 bg-cr3">
-        <div>
-            <div>
-                <h2 class="text-cr6 text-[68px] font-bold">Nuestra metodología</h2>
+    <section class="bg-cr3 flex flex-col md:flex-row min-h-[600px] w-full pt-24">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="basis-2/3 flex flex-col justify-between pl-28 pr-20 pt-8 md:pt-0">
+
+            <!-- Título alineado al borde superior -->
+            <div class="flex">
+                <h2
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px]  leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                    Nuestra metodología
+                </h2>
             </div>
-            <div>
-                <p class="text-cr6">La Brújula es una herramienta de diagnóstico rápido para evaluar, de manera
-                    integral, la situación
-                    urbano-habitacional de un territorio.
-                    Permite obtener una lectura sintética, comparable y visual, útil para orientar decisiones públicas,
-                    diseñar proyectos y priorizar intervenciones.</p>
+
+            <!-- Contenedor de Texto y Botón -->
+            <div class="flex flex-col mb-12 md:mb-20">
+
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mt-20 mb-12">
+                    La Brújula es una herramienta de diagnóstico rápido para evaluar, de
+                    manera integral, la situación urbano-habitacional de un territorio.
+                    Permite obtener una lectura sintética, comparable y visual, útil para
+                    orientar decisiones públicas, diseñar proyectos y priorizar
+                    intervenciones.
+                </p>
+
+                <div class="flex">
+                    <button type="button"
+                        class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                        Publicaciones
+                    </button>
+                </div>
             </div>
-            <div><button type="button"
-                    class="text-black bg-cr2 hover:bg-cr1 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                    Publicaciones
-                </button></div>
         </div>
-        <div><img src="./assets/img/generica1.png" alt=""></div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="basis-1/3 flex flex-col justify-between">
+            <div class="flex justify-center md:justify-start mt-10 md:mt-0">
+                <img class="w-3/4 md:w-[70%] max-w-lg h-auto object-contain transform" src="./assets/img/generica1.png"
+                    alt="Imagen Decorativa">
+            </div>
+        </div>
     </section>
 
     <!-- OBSERVATORIO -->
-    <section class="grid grid-cols-2 bg-cr4">
-        <div>
-            <h2 class="text-cr3 text-[68px] font-bold">Nuestro observatorio</h2>
+    <section class="flex flex-col bg-cr4 p-24">
+        <div class="flex">
+            <div class="w-1/2">
+                <h2
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                    Nuestro observatorio
+                </h2>
+            </div>
+            <div class="w-1/2 pl-10">
+                <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-12">Este espacio reúne las iniciativas
+                    desarrolladas con los instrumentos del
+                    Laboratorio,
+                    permitiendo
+                    reconocer la diversidad de experiencias, donde la Brújula contribuye a fortalecer la planificación y
+                    la gestión territorial.</p>
+            </div>
         </div>
+
         <div>
-            <p class="text-cr2">Este espacio reúne las iniciativas desarrolladas con los instrumentos del Laboratorio,
-                permitiendo
-                reconocer la diversidad de experiencias, donde la Brújula contribuye a fortalecer la planificación y
-                la gestión territorial.</p>
-        </div>
-        <div class="col-span-2">
             <img src="./assets/img/mapa.png" alt="">
         </div>
     </section>
 
     <!-- LINEAS DE TRABAJO -->
-    <section class="grid grid-cols-6 bg-cr2">
-        <div class="col-span-3">
-            <h2 class="text-cr5 text-[68px] font-bold">Nuestras líneas de trabajo</h2>
+    <section class="flex flex-col bg-cr2">
+        <div class="flex">
+            <div class="w-1/2 p-24">
+                <h2
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                    Nuestras líneas de trabajo
+                </h2>
+            </div>
+            <div class="w-1/2">
+                <img src="./assets/img/imagen_trabajo.png"
+                    style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
+            </div>
         </div>
-        <div class="col-span-3">
-            <img src="./assets/img/imagen_trabajo.png"
-                style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
-        </div>
-        <div class="col-span-2">
-            <p class="text-cr6">Impulsamos nuevas metodologías, herramientas y prototipos para mejorar la planificación
-                y gestión
-                territorial, integrando innovación, análisis y experimentación aplicada.
-            </p>
-            <p class="font-bold text-cr5">Investigación y desarrollo</p>
-            <button type="button"
-                class="text-black bg-cr3 hover:bg-cr1 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Metodología
-            </button>
-        </div>
-        <div class="col-span-2">
-            <p class="text-cr6">Ofrecemos acompañamiento técnico a entidades públicas y privadas, brindando soluciones a
-                medida que
-                fortalecen la transformación del territorio desde una mirada integral y con enfoque en derechos
-                humanos.
-            </p>
-            <p class="font-bold text-cr5">Servicios de consultoría</p>
-            <button type="button"
-                class="text-black bg-cr3 hover:bg-cr1 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Proyectos
-            </button>
-        </div>
-        <div class="col-span-2">
-            <p class="text-cr6">Facilitamos la formación de equipos y comunidades mediante talleres, capacitaciones y
-                tecnologías
-                digitales, promoviendo el intercambio y la apropiación de nuestras metodologías.
-            </p>
-            <p class="font-bold text-cr5">Capacitación y transferencia</p>
-            <button type="button"
-                class="text-black bg-cr3 hover:bg-cr1 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Publicaciones
-            </button>
+        <div class="flex pl-24 pr-24 pb-24 gap-14">
+            <div class="w-1/3">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12">Impulsamos nuevas metodologías,
+                    herramientas y prototipos para mejorar la
+                    planificación y gestión territorial, integrando innovación, análisis y experimentación aplicada.
+                    <br>
+                    <br>
+                </p>
+                <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">Investigación y desarrollo
+                </p>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                    Leer más
+                </button>
+            </div>
+            <div class="w-1/3">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12">Ofrecemos acompañamiento técnico a
+                    entidades públicas y privadas, brindando
+                    soluciones a medida que fortalecen la transformación del territorio desde una mirada integral y con
+                    enfoque en derechos
+                    humanos.
+                </p>
+                <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">Servicios de consultoría
+                </p>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                    Leer más
+                </button>
+            </div>
+            <div class="w-1/3">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12">Facilitamos la formación de equipos
+                    y comunidades mediante talleres, capacitaciones
+                    y
+                    tecnologías
+                    digitales, promoviendo el intercambio y la apropiación de nuestras metodologías.
+                </p>
+                <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">Capacitación y
+                    transferencia</p>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                    Leer más
+                </button>
+            </div>
         </div>
     </section>
 
     <!-- NUESTRO EQUIPO -->
-    <section class="grid grid-cols-6 bg-cr5">
-        <div class="col-span-3">
-            <h2 class="text-cr3 text-[68px]">Nuestro equipo</h2>
+    <section class="flex flex-col bg-cr5">
+        <div class="flex p-24">
+            <div class="w-1/2">
+                <h2
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                    Nuestro equipo
+                </h2>
+            </div>
+            <div class="w-1/2">
+                <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-12">Somos un equipo dedicado a
+                    desarrollar herramientas y procesos innovadores para
+                    fortalecer la
+                    planificación y la gestión del hábitat. Combinamos experiencia técnica, investigación aplicada y
+                    trabajo
+                    en territorio para acompañar a gobiernos, organizaciones y comunidades en la construcción de
+                    territorios
+                    más justos, inclusivos y sostenibles.</p>
+            </div>
         </div>
-        <div class="col-span-3">
-            <p class="text-cr1">Somos un equipo dedicado a desarrollar herramientas y procesos innovadores para fortalecer la
-                planificación y la gestión del hábitat. Combinamos experiencia técnica, investigación aplicada y trabajo
-                en territorio para acompañar a gobiernos, organizaciones y comunidades en la construcción de territorios
-                más justos, inclusivos y sostenibles.</p>
-        </div>
-        <div class="col-span-2">
-            <img src="" alt="">
-            <p>Fernando Murillo</p>
-            <p>Director del Laboratorio de la Brújula de Planificación</p>
-        </div>
-        <div class="col-span-2">
-            <img src="" alt="">
-            <p>Santiago Federico</p>
-            <p>Coordinador de innovación digital para el desarrollo territorial</p>
-        </div>
-        <div class="col-span-2">
-            <img src="" alt="">
-            <p>Mariela D’Alesio</p>
-            <p>Coordinadora de participación y alianzas estratégicas</p>
+        <div class="flex pl-24 pr-24 pb-20 gap-14">
+            <div class="w-1/3">
+                <img src="" alt="">
+                <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl font-bold">Fernando Murillo</p>
+                <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl">Director del Laboratorio de la Brújula de
+                    Planificación</p>
+            </div>
+            <div class="w-1/3">
+                <img src="" alt="">
+                <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl font-bold">Santiago Federico</p>
+                <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl">Coordinador de innovación digital para el
+                    desarrollo territorial</p>
+            </div>
+            <div class="w-1/3">
+                <img src="" alt="">
+                <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl font-bold">Mariela D’Alesio</p>
+                <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl">Coordinadora de participación y alianzas
+                    estratégicas</p>
+            </div>
         </div>
     </section>
 
     <!-- PUBLICACIONES -->
-    <section class="grid grid-cols-3 bg-green-400">
-        <div class="col-span-3">
-            <h2>Publicaciones</h2>
-        </div>
+    <section class="flex flex-col bg-cr3 p-24">
         <div>
-            <p>Los secretos de la Participación Pública en procesos de planificación territorial.</p>
-            <p>2018</p>
-            <button type="button"
-                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Leer más
-            </button>
+            <h2
+                class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                Publicaciones
+            </h2>
         </div>
-        <div>
-            <p>Manual operativo para aplicar el método de la Brújula de la Planificación Urbana Habitacional.</p>
-            <p>2015</p>
-            <button type="button"
-                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Leer más
-            </button>
+        <div class="flex flex-row justify-between gap-8 min-h-80 mb-12">
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2018</p>
+                    <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold">Los secretos de la Participación
+                        Pública en procesos de planificación territorial.</p>
+                </div>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Descargar
+                </button>
+            </div>
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2015</p>
+                    <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold">Manual operativo para aplicar el
+                        método de la Brújula de la Planificación Urbana Habitacional.</p>
+                </div>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Descargar
+                </button>
+            </div>
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2013</p>
+                    <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold">La Brújula de la Planificación
+                        Urbana-Habitacional. Manual de orientación para intervenciones barriales con un enfoque de
+                        derechos humanos.</p>
+                </div>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Descargar
+                </button>
+            </div>
         </div>
-        <div>
-            <p>La Brújula de la Planificación Urbana-Habitacional. Manual de orientación para intervenciones barriales
-                con un enfoque de derechos humanos.</p>
-            <p>2013</p>
-            <button type="button"
-                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Leer más
-            </button>
-        </div>
-        <div>
-            <p>Planear el Barrio. Urbanismo participativo para construir el Derecho a la Ciudad.</p>
-            <p>2011</p>
-            <button type="button"
-                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Leer más
-            </button>
-        </div>
-        <div>
-            <p>La Planificación Urbana-Habitacional y el Derecho a la Ciudad. Entre el accionar del Estado, el mercado y
-                la informalidad.</p>
-            <p>2010</p>
-            <button type="button"
-                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Leer más
-            </button>
+        <div class="flex flex-row justify-between gap-8 min-h-80">
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2011</p>
+                    <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold">Planear el Barrio. Urbanismo
+                        participativo para construir el Derecho a la Ciudad.</p>
+                </div>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Descargar
+                </button>
+            </div>
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2010</p>
+                    <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold">La Planificación
+                        Urbana-Habitacional y el Derecho a la Ciudad. Entre el accionar del Estado, el mercado y la
+                        informalidad.</p>
+                </div>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Descargar
+                </button>
+            </div>
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4"></p>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold"></p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- ALIANZAS -->
-    <section class="grid grid-cols-2 bg-emerald-100">
-        <div>
-            <h2>Nuestras alianzas</h2>
+    <section class="flex flex-col bg-cr2">
+        <div class="flex">
+            <div class="w-1/2 p-24">
+                <h2
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                    Nuestras alianzas
+                </h2>
+            </div>
+            <div class="w-1/2">
+                <img src="./assets/img/imagen_trabajo.png"
+                    style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
+            </div>
         </div>
-        <div>
-            <img src="./assets/img/imagen_trabajo.png"
-                style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
-        </div>
-        <div class="col-span-2">
+        <div class="flex mx-auto pt-10 pb-24">
             <img src="./assets/img/alianzas.png" alt="">
         </div>
     </section>
 
     <!-- NOVEDADES -->
-    <section class="grid grid-cols-3 bg-green-400">
-        <div class="col-span-3">
-            <h2>Novedades</h2>
-        </div>
+    <section class="flex flex-col bg-cr3 p-24">
         <div>
-            <p>El Laboratorio de la Brújula presente en las XVI Jornadas de Sociología.</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eu quam lacus. Cras tristique quam et
-                turpis molestie sodales. Nulla elit est, tincidunt aliquet sodales at, vestibulum sollicitudin enim.</p>
-            <button type="button"
-                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Leer más
-            </button>
+            <h2
+                class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                Novedades
+            </h2>
         </div>
-        <div>
-            <p>Continúan los avances del Plan de Ordenamiento Territorial del Departamento de Santa María, Catamarca.
-            </p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eu quam lacus. Cras tristique quam et
-                turpis molestie sodales.</p>
-            <button type="button"
-                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Leer más
-            </button>
-        </div>
-        <div>
-            <p>El desafío anual de diseño inclusivo comienza el 18 de mayo.</p>
-            <p>Este espacio está destinado a un extracto o vista previa del artículo principal. Puede añadir el primer
-                párrafo o un resumen.</p>
-            <button type="button"
-                class="text-black bg-emerald-100 hover:bg-white focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-base px-8 py-3 text-center transition">
-                Leer más
-            </button>
+
+        <div class="flex flex-row justify-between gap-8 min-h-96">
+
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <img src="./assets/img/logo.png" alt="">
+                </div>
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold mb-4">El Laboratorio de la Brújula
+                        presente en las XVI Jornadas de Sociología.</p>
+                    <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl">Lorem ipsum dolor sit amet, consectetur
+                        adipiscing elit. Nullam eu quam lacus. Cras tristique
+                        quam et
+                        turpis molestie sodales. Nulla elit est, tincidunt aliquet sodales at, vestibulum sollicitudin
+                        enim.</p>
+                </div>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Leer más
+                </button>
+            </div>
+
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <img src="./assets/img/logo.png" alt="">
+                </div>
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold mb-4">Continúan los avances del
+                        Plan de
+                        Ordenamiento Territorial del Departamento de Santa María,
+                        Catamarca.
+                    </p>
+                    <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl">Lorem ipsum dolor sit amet, consectetur
+                        adipiscing elit. Nullam eu quam lacus. Cras tristique
+                        quam et
+                        turpis molestie sodales.</p>
+                </div>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Leer más
+                </button>
+            </div>
+
+            <div class="w-1/3 flex flex-col">
+                <div>
+                    <img src="./assets/img/logo.png" alt="">
+                </div>
+                <div>
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl font-bold mb-4">El desafío anual de diseño
+                        inclusivo comienza el 18 de mayo.</p>
+                    <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl">Este espacio está destinado a un extracto o
+                        vista previa del artículo principal. Puede añadir el
+                        primer
+                        párrafo o un resumen.</p>
+                </div>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Leer más
+                </button>
+            </div>
         </div>
     </section>
 
-    <!-- NCONTACTO -->
-    <section class="grid grid-cols-4">
+    <!-- CONTACTO -->
+    <section class="flex flex-col bg-cr5">
+        <div class="flex">
+            <div class="w-7/12 pt-24 pl-24 pr-24">
+                <h2
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                    Contacto
+                </h2>
+                <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-4">Solicite una consulta gratuita o presente
+                    su solicitud para convertirse en experto en accesibilidad
+                    digital.</p>
+                <hr class="border-t-[3px] border-dotted border-cr1 my-3">
 
-        <div class="col-span-2">
-            <h2>Contacto</h2>
-            <p>Solicite una consulta gratuita o presente su solicitud para convertirse en experto en accesibilidad
-                digital.</p>
-            <div class="grid grid-cols-2">
-                <div>
-                    <p>Teléfono</p>
-                    <p>Email</p>
-                    <p>Redes</p>
-                </div>
-                <div>
-                    <p class="font-bold">(0221) 1234-56</p>
-                    <p class="font-bold">hallo@superduperseite.de</p>
-                    <div class="flex space-x-2">
-                        <img src="" alt="Icono 1" class="w-6 h-6 bg-gray-200 rounded-full">
-                        <img src="" alt="Icono 2" class="w-6 h-6 bg-gray-200 rounded-full">
-                        <img src="" alt="Icono 3" class="w-6 h-6 bg-gray-200 rounded-full">
+                <div class="flex">
+                    <div class="w-1/2">
+                        <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Teléfono</p>
+                    </div>
+                    <div class="w-1/2">
+                        <p class="font-f1 tracking-[-0.07em] text-cr1 text-2xl mb-4">(0221) 1234-56</p>
                     </div>
                 </div>
+                <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+
+                <div class="flex">
+                    <div class="w-1/2">
+                        <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Email</p>
+                    </div>
+                    <div class="w-1/2">
+                        <p class="font-f1 tracking-[-0.07em] text-cr1 text-2xl mb-4">hallo@superduperseite.de</p>
+                    </div>
+                </div>
+                <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+
+                <div class="flex">
+                    <div class="w-1/2">
+                        <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Redes</p>
+                    </div>
+                    <div class="w-1/2">
+                        <div class="flex space-x-2">
+                            <img src="" alt="Icono 1" class="w-6 h-6 bg-gray-200 rounded-full">
+                            <img src="" alt="Icono 2" class="w-6 h-6 bg-gray-200 rounded-full">
+                            <img src="" alt="Icono 3" class="w-6 h-6 bg-gray-200 rounded-full">
+                        </div>
+                    </div>
+                </div>
+                <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+                <p class="font-f2 tracking-[-0.07em] text-cr1 text-base mb-8">Somos un lugar de trabajo accesible. Las
+                    solicitudes de personas con discapacidad
+                    son bienvenidas.</p>
             </div>
-            <p>Somos un lugar de trabajo accesible. Las solicitudes de personas con discapacidad son bienvenidas.</p>
-        </div>
-        <div class="col-span-2">
-            <img src="./assets/img/contacto.png" alt="">
+            <div class="w-5/12 h-full pr-24 py-0">
+                <img src="./assets/img/contacto.png" class="w-full h-full object-cover transform scale-110 translate-y-[5%]">
+            </div>
         </div>
     </section>
+
 </body>
 
 </html>
