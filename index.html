@@ -22,7 +22,7 @@
                         'cr4': '#005C2B',     // Verde oscuro
                         'cr5': '#1D392B',     // Verde muy oscuro
                         'cr6': '#000'         // Negro
-                    }, // <--- ¡IMPORTANTE! No olvides esta coma aquí
+                    },
 
                     // Aquí agregamos la tipografía
                     fontFamily: {
@@ -36,80 +36,79 @@
 </head>
 
 <body>
-    <header class="w-full h-12 bg-cr6 bg-opacity-50 text-cr1 flex items-center font-f1 justify-end gap-8 px-2 pr-6 fixed top-0 left-0 z-50">
-        <span class="text-s mx-1 font-bold">Inicio</span>
-        <span class="text-s mx-1">Investigación</span>
-        <span class="text-s mx-1">Servicios</span>
-        <span class="text-s mx-1">Publicaciones</span>
-        <span class="text-s mx-1">Contacto</span>
+
+    <header
+        class="w-full h-12 bg-cr6 bg-opacity-50 text-cr1 flex items-center font-f1 justify-end gap-8 px-2 pr-6 fixed top-0 left-0 z-50">
+        <a href="./index.html"><span class="text-s mx-1 font-bold">Inicio</span></a>
+        <a href="./pages/investigacion-desarrollo.html"><span class="text-s mx-1">Investigación</span></a>
+        <a href="#servicios"><span class="text-s mx-1">Servicios</span></a>
+        <a href="#publicaciones"><span class="text-s mx-1">Publicaciones</span></a>
+        <a href="#contacto"><span class="text-s mx-1">Contacto</span></a>
     </header>
 
     <!-- INICIO -->
     <section class="bg-cr5 flex flex-col md:flex-row min-h-[600px] w-full pt-24">
-
-        <!-- COLUMNA IZQUIERDA -->
         <div class="basis-1/2 flex flex-col justify-between pl-28">
 
-            <!-- Parte Superior: Logo -->
             <div class="flex items-center gap-2 mb-12">
-                <img src="./assets/img/logo.png" alt="Logo" class="h-10">
-                <p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-2xl">LA BRÚJULA</p>
+                <img id="anim-logo-img" src="./assets/img/logo.png" alt="Logo"
+                    class="h-10 opacity-0 transition-all duration-1000 ease-out">
+                <p id="anim-logo-text"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-2xl opacity-0 transition-all duration-1000 ease-out">
+                    LA BRÚJULA</p>
             </div>
 
-            <!-- Parte Inferior: Imagen Central -->
             <div class="flex justify-center md:justify-start mt-10 md:mt-0">
-                <img class="w-3/4 md:w-[100%] max-w-lg h-auto object-contain transform translate-y-2"
+                <img id="anim-index-img"
+                    class="w-3/4 md:w-[100%] max-w-lg h-auto object-contain transform translate-y-2 opacity-0 transition-all duration-1000 ease-out"
                     src="./assets/img/imagen_index.png" alt="Imagen Decorativa"
                     style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%); mask-image: linear-gradient(to bottom, black 80%, transparent 100%);">
             </div>
         </div>
 
-        <!-- COLUMNA DERECHA -->
         <div class="basis-1/2 flex flex-col justify-between pl-0 pr-10 pt-8 md:pt-0">
 
-            <!-- Título alineado al borde superior -->
             <div class="flex">
-                <h1
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-6xl md:text-[120px]  leading-[0.9] mt-2 font-stretch-condensed">
+                <h1 id="anim-h1"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-6xl md:text-[120px] leading-[0.9] mt-2 font-stretch-condensed opacity-0 transition-all duration-1000 ease-out">
                     Laboratorio de la Brújula
                 </h1>
             </div>
 
-            <!-- Contenedor de Texto y Botón -->
             <div class="flex flex-col gap-12 md:gap-16 mb-12 md:mb-20 max-w-xl">
-                <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl">
+                <p id="anim-parrafo"
+                    class="font-f2 tracking-[-0.07em] text-cr1 text-2xl opacity-0 transition-all duration-1000 ease-out">
                     Instrumentos para la planificación, la gestión y el diseño territorial en múltiples escalas con
                     énfasis en la participación pública, la transparencia y la gobernabilidad.
                 </p>
                 <div class="flex">
-                    <button type="button"
-                        class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr2 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
-                        Nuestra metodología
-                    </button>
+                    <a id="anim-boton" href="#metodologia" class="opacity-0 transition-all duration-1000 ease-out">
+                        <button type="button"
+                            class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr2 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                            Nuestra metodología
+                        </button>
+                    </a>
                 </div>
             </div>
-
         </div>
     </section>
 
     <!-- METODOLOGIA -->
     <section class="bg-cr3 flex flex-col md:flex-row min-h-[600px] w-full pt-24">
-
-        <!-- COLUMNA IZQUIERDA -->
+        <div id="metodologia" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="basis-2/3 flex flex-col justify-between pl-28 pr-20 pt-8 md:pt-0">
 
-            <!-- Título alineado al borde superior -->
             <div class="flex">
-                <h2
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px]  leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                <h2 id="anim-meto-h2"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
                     Nuestra metodología
                 </h2>
             </div>
 
-            <!-- Contenedor de Texto y Botón -->
             <div class="flex flex-col mb-12 md:mb-20">
 
-                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mt-20 mb-12">
+                <p id="anim-meto-parrafo"
+                    class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mt-20 mb-12 opacity-0 transition-all duration-1000 ease-out">
                     La Brújula es una herramienta de diagnóstico rápido para evaluar, de
                     manera integral, la situación urbano-habitacional de un territorio.
                     Permite obtener una lectura sintética, comparable y visual, útil para
@@ -118,19 +117,19 @@
                 </p>
 
                 <div class="flex">
-                    <button type="button"
-                        class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
-                        Publicaciones
+                    <button id="anim-meto-boton" type="button"
+                        class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition opacity-0 transition-all duration-1000 ease-out">
+                        Leer más
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- COLUMNA DERECHA -->
         <div class="basis-1/3 flex flex-col justify-between">
             <div class="flex justify-center md:justify-start mt-10 md:mt-0">
-                <img class="w-3/4 md:w-[70%] max-w-lg h-auto object-contain transform" src="./assets/img/generica1.png"
-                    alt="Imagen Decorativa">
+                <img id="anim-meto-img"
+                    class="w-3/4 md:w-[70%] max-w-lg h-auto object-contain transform opacity-0 transition-all duration-1000 ease-out"
+                    src="./assets/img/generica1.png" alt="Imagen Decorativa">
             </div>
         </div>
     </section>
@@ -139,83 +138,89 @@
     <section class="flex flex-col bg-cr4 p-24">
         <div class="flex">
             <div class="w-1/2">
-                <h2
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                <h2 id="anim-obs-h2"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
                     Nuestro observatorio
                 </h2>
             </div>
             <div class="w-1/2 pl-10">
-                <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-12">Este espacio reúne las iniciativas
-                    desarrolladas con los instrumentos del
-                    Laboratorio,
-                    permitiendo
-                    reconocer la diversidad de experiencias, donde la Brújula contribuye a fortalecer la planificación y
-                    la gestión territorial.</p>
+                <p id="anim-obs-parrafo"
+                    class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-12 opacity-0 transition-all duration-1000 ease-out">
+                    Este espacio reúne las iniciativas desarrolladas con los instrumentos del Laboratorio,
+                    permitiendo reconocer la diversidad de experiencias, donde la Brújula contribuye a fortalecer la
+                    planificación y
+                    la gestión territorial.
+                </p>
             </div>
         </div>
 
         <div>
-            <img src="./assets/img/mapa.png" alt="">
+            <img id="anim-obs-mapa" src="./assets/img/mapa.png" alt=""
+                class="opacity-0 transition-all duration-1000 ease-out">
         </div>
     </section>
 
     <!-- LINEAS DE TRABAJO -->
     <section class="flex flex-col bg-cr2">
+        <div id="servicios" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="flex">
             <div class="w-1/2 p-24">
-                <h2
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                <h2 id="anim-lineas-h2"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
                     Nuestras líneas de trabajo
                 </h2>
             </div>
             <div class="w-1/2">
-                <img src="./assets/img/imagen_trabajo.png"
+                <img id="anim-lineas-img" src="./assets/img/imagen_trabajo.png"
+                    class="opacity-0 transition-all duration-1000 ease-out"
                     style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
             </div>
         </div>
         <div class="flex pl-24 pr-24 pb-24 gap-14">
-            <div class="w-1/3">
-                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12">Impulsamos nuevas metodologías,
-                    herramientas y prototipos para mejorar la
-                    planificación y gestión territorial, integrando innovación, análisis y experimentación aplicada.
+
+            <div id="anim-lineas-col1" class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12 flex-grow"> Impulsamos nuevas metodologías,
+                    herramientas y prototipos para mejorar la planificación y gestión territorial, integrando
+                    innovación, análisis y experimentación aplicada.
                     <br>
                     <br>
                 </p>
                 <hr class="border-t-[3px] border-dotted border-cr6 my-3">
-                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">Investigación y desarrollo
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">
+                    Investigación y desarrollo
                 </p>
                 <button type="button"
-                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
                     Leer más
                 </button>
             </div>
-            <div class="w-1/3">
-                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12">Ofrecemos acompañamiento técnico a
-                    entidades públicas y privadas, brindando
-                    soluciones a medida que fortalecen la transformación del territorio desde una mirada integral y con
-                    enfoque en derechos
-                    humanos.
+
+            <div id="anim-lineas-col2" class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12 flex-grow"> Ofrecemos acompañamiento
+                    técnico a entidades públicas y privadas, brindando soluciones a medida que fortalecen la
+                    transformación del territorio desde una mirada integral y con enfoque en derechos humanos.
                 </p>
                 <hr class="border-t-[3px] border-dotted border-cr6 my-3">
-                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">Servicios de consultoría
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">
+                    Servicios de consultoría
                 </p>
                 <button type="button"
-                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
                     Leer más
                 </button>
             </div>
-            <div class="w-1/3">
-                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12">Facilitamos la formación de equipos
-                    y comunidades mediante talleres, capacitaciones
-                    y
-                    tecnologías
-                    digitales, promoviendo el intercambio y la apropiación de nuestras metodologías.
+
+            <div id="anim-lineas-col3" class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12 flex-grow"> Facilitamos la formación de
+                    equipos y comunidades mediante talleres, capacitaciones y tecnologías digitales, promoviendo el
+                    intercambio y la apropiación de nuestras metodologías.
                 </p>
                 <hr class="border-t-[3px] border-dotted border-cr6 my-3">
-                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">Capacitación y
-                    transferencia</p>
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">
+                    Capacitación y transferencia
+                </p>
                 <button type="button"
-                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition">
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
                     Leer más
                 </button>
             </div>
@@ -226,13 +231,15 @@
     <section class="flex flex-col bg-cr5">
         <div class="flex p-24">
             <div class="w-1/2">
-                <h2
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                <h2 id="anim-equipo-h2"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
                     Nuestro equipo
                 </h2>
             </div>
             <div class="w-1/2">
-                <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-12">Somos un equipo dedicado a
+                <p id="anim-equipo-parrafo"
+                    class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-12 opacity-0 transition-all duration-1000 ease-out">
+                    Somos un equipo dedicado a
                     desarrollar herramientas y procesos innovadores para
                     fortalecer la
                     planificación y la gestión del hábitat. Combinamos experiencia técnica, investigación aplicada y
@@ -243,19 +250,19 @@
             </div>
         </div>
         <div class="flex pl-24 pr-24 pb-20 gap-14">
-            <div class="w-1/3">
+            <div id="anim-equipo-col1" class="w-1/3 opacity-0 transition-all duration-1000 ease-out">
                 <img src="" alt="">
                 <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl font-bold">Fernando Murillo</p>
                 <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl">Director del Laboratorio de la Brújula de
                     Planificación</p>
             </div>
-            <div class="w-1/3">
+            <div id="anim-equipo-col2" class="w-1/3 opacity-0 transition-all duration-1000 ease-out">
                 <img src="" alt="">
                 <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl font-bold">Santiago Federico</p>
                 <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl">Coordinador de innovación digital para el
                     desarrollo territorial</p>
             </div>
-            <div class="w-1/3">
+            <div id="anim-equipo-col3" class="w-1/3 opacity-0 transition-all duration-1000 ease-out">
                 <img src="" alt="">
                 <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl font-bold">Mariela D’Alesio</p>
                 <p class="font-f2 tracking-[-0.07em] text-cr2 text-2xl">Coordinadora de participación y alianzas
@@ -266,14 +273,16 @@
 
     <!-- PUBLICACIONES -->
     <section class="flex flex-col bg-cr3 p-24">
+        <div id="publicaciones" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div>
-            <h2
-                class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+            <h2 id="anim-publicaciones-h2"
+                class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
                 Publicaciones
             </h2>
         </div>
         <div class="flex flex-row justify-between gap-8 min-h-80 mb-12">
-            <div class="w-1/3 flex flex-col">
+            <div id="anim-publicaciones-col1"
+                class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
                 <div>
                     <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2018</p>
                     <hr class="border-t-[3px] border-dotted border-cr6 my-3">
@@ -285,7 +294,8 @@
                     Descargar
                 </button>
             </div>
-            <div class="w-1/3 flex flex-col">
+            <div id="anim-publicaciones-col2"
+                class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
                 <div>
                     <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2015</p>
                     <hr class="border-t-[3px] border-dotted border-cr6 my-3">
@@ -297,7 +307,8 @@
                     Descargar
                 </button>
             </div>
-            <div class="w-1/3 flex flex-col">
+            <div id="anim-publicaciones-col3"
+                class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
                 <div>
                     <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2013</p>
                     <hr class="border-t-[3px] border-dotted border-cr6 my-3">
@@ -312,7 +323,8 @@
             </div>
         </div>
         <div class="flex flex-row justify-between gap-8 min-h-80">
-            <div class="w-1/3 flex flex-col">
+            <div id="anim-publicaciones-col4"
+                class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
                 <div>
                     <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2011</p>
                     <hr class="border-t-[3px] border-dotted border-cr6 my-3">
@@ -324,7 +336,8 @@
                     Descargar
                 </button>
             </div>
-            <div class="w-1/3 flex flex-col">
+            <div id="anim-publicaciones-col5"
+                class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
                 <div>
                     <p class="font-f2 tracking-[-0.07em] text-cr5 text-2xl mb-4">2010</p>
                     <hr class="border-t-[3px] border-dotted border-cr6 my-3">
@@ -350,33 +363,34 @@
     <section class="flex flex-col bg-cr2">
         <div class="flex">
             <div class="w-1/2 p-24">
-                <h2
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                <h2 id="anim-alianzas-h2"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
                     Nuestras alianzas
                 </h2>
             </div>
-            <div class="w-1/2">
+            <div id="anim-alianzas-img1" class="w-1/2 opacity-0 transition-all duration-1000 ease-out">
                 <img src="./assets/img/imagen_trabajo.png"
                     style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
             </div>
         </div>
-        <div class="flex mx-auto pt-10 pb-24">
+        <div id="anim-alianzas-img2" class="flex mx-auto pt-10 pb-24 opacity-0 transition-all duration-1000 ease-out">
             <img src="./assets/img/alianzas.png" alt="">
         </div>
     </section>
 
     <!-- NOVEDADES -->
     <section class="flex flex-col bg-cr3 p-24">
+        <div id="novedades" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div>
-            <h2
-                class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+            <h2 id="anim-novedades-h2"
+                class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
                 Novedades
             </h2>
         </div>
 
         <div class="flex flex-row justify-between gap-8 min-h-96">
 
-            <div class="w-1/3 flex flex-col">
+            <div id="anim-novedades-col1" class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
                 <div>
                     <img src="./assets/img/logo.png" alt="">
                 </div>
@@ -396,7 +410,7 @@
                 </button>
             </div>
 
-            <div class="w-1/3 flex flex-col">
+            <div id="anim-novedades-col2" class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
                 <div>
                     <img src="./assets/img/logo.png" alt="">
                 </div>
@@ -418,7 +432,7 @@
                 </button>
             </div>
 
-            <div class="w-1/3 flex flex-col">
+            <div id="anim-novedades-col3" class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
                 <div>
                     <img src="./assets/img/logo.png" alt="">
                 </div>
@@ -441,60 +455,67 @@
 
     <!-- CONTACTO -->
     <section class="flex flex-col bg-cr5">
+        <div id="contacto" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="flex">
             <div class="w-7/12 pt-24 pl-24 pr-24">
-                <h2
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20">
+                <h2 id="anim-contacto-h2"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
                     Contacto
                 </h2>
-                <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-4">Solicite una consulta gratuita o presente
-                    su solicitud para convertirse en experto en accesibilidad
-                    digital.</p>
-                <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+                <div id="anim-contacto-parrafo" class="opacity-0 transition-all duration-1000 ease-out">
+                    <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-4">Solicite una consulta gratuita o
+                        presente
+                        su solicitud para convertirse en experto en accesibilidad
+                        digital.</p>
+                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
 
-                <div class="flex">
-                    <div class="w-1/2">
-                        <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Teléfono</p>
-                    </div>
-                    <div class="w-1/2">
-                        <p class="font-f1 tracking-[-0.07em] text-cr1 text-2xl mb-4">(0221) 1234-56</p>
-                    </div>
-                </div>
-                <hr class="border-t-[3px] border-dotted border-cr1 my-3">
-
-                <div class="flex">
-                    <div class="w-1/2">
-                        <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Email</p>
-                    </div>
-                    <div class="w-1/2">
-                        <p class="font-f1 tracking-[-0.07em] text-cr1 text-2xl mb-4">hallo@superduperseite.de</p>
-                    </div>
-                </div>
-                <hr class="border-t-[3px] border-dotted border-cr1 my-3">
-
-                <div class="flex">
-                    <div class="w-1/2">
-                        <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Redes</p>
-                    </div>
-                    <div class="w-1/2">
-                        <div class="flex space-x-2">
-                            <img src="" alt="Icono 1" class="w-6 h-6 bg-gray-200 rounded-full">
-                            <img src="" alt="Icono 2" class="w-6 h-6 bg-gray-200 rounded-full">
-                            <img src="" alt="Icono 3" class="w-6 h-6 bg-gray-200 rounded-full">
+                    <div class="flex">
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Teléfono</p>
+                        </div>
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr1 text-2xl mb-4">(0221) 1234-56</p>
                         </div>
                     </div>
+                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+
+                    <div class="flex">
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Email</p>
+                        </div>
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr1 text-2xl mb-4">hallo@superduperseite.de</p>
+                        </div>
+                    </div>
+                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+
+                    <div class="flex">
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Redes</p>
+                        </div>
+                        <div class="w-1/2">
+                            <div class="flex space-x-2">
+                                <img src="" alt="Icono 1" class="w-6 h-6 bg-gray-200 rounded-full">
+                                <img src="" alt="Icono 2" class="w-6 h-6 bg-gray-200 rounded-full">
+                                <img src="" alt="Icono 3" class="w-6 h-6 bg-gray-200 rounded-full">
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr1 text-base mb-8">Somos un lugar de trabajo accesible.
+                        Las
+                        solicitudes de personas con discapacidad
+                        son bienvenidas.</p>
                 </div>
-                <hr class="border-t-[3px] border-dotted border-cr1 my-3">
-                <p class="font-f2 tracking-[-0.07em] text-cr1 text-base mb-8">Somos un lugar de trabajo accesible. Las
-                    solicitudes de personas con discapacidad
-                    son bienvenidas.</p>
             </div>
-            <div class="w-5/12 h-full pr-24 py-0">
-                <img src="./assets/img/contacto.png" class="w-full h-full object-cover transform scale-110 translate-y-[5%]">
+            <div id="anim-contacto-img"
+                class="w-5/12 h-full pr-24 py-0 opacity-0 transition-all duration-1000 ease-out">
+                <img src="./assets/img/contacto.png"
+                    class="w-full h-full object-cover transform scale-110 translate-y-[5%]">
             </div>
         </div>
     </section>
-
+    <script src="animaciones.js"></script>
 </body>
 
 </html>

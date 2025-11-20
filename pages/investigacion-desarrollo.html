@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de La Brújula | Investigación y desarrollo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cr1': '#FFF',        // Blanco
+                        'cr2': '#DAFCE0',     // Verde muy claro
+                        'cr3': '#0DDF72',     // Verde medio
+                        'cr4': '#005C2B',     // Verde oscuro
+                        'cr5': '#1D392B',     // Verde muy oscuro
+                        'cr6': '#000'         // Negro
+                    },
+
+                    // Aquí agregamos la tipografía
+                    fontFamily: {
+                        'f1': ['"Montserrat"', 'sans-serif'],
+                        'f2': ['"Montserrat Alternates"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <header
+        class="w-full h-12 bg-cr6 bg-opacity-50 text-cr1 flex items-center font-f1 justify-end gap-8 px-2 pr-6 fixed top-0 left-0 z-50">
+        <a href="../index.html"><span class="text-s mx-1 font-bold">Inicio</span></a>
+        <a href="./investigacion-desarrollo.html"><span class="text-s mx-1">Investigación</span></a>
+        <a href="../index.html#servicios"><span class="text-s mx-1">Servicios</span></a>
+        <a href="../index.html#publicaciones"><span class="text-s mx-1">Publicaciones</span></a>
+        <a href="#contacto"><span class="text-s mx-1">Contacto</span></a>
+    </header>
+
+    <!-- LINEAS DE TRABAJO -->
+    <section class="flex flex-col bg-cr2">
+        <div class="flex">
+            <div class="w-1/2 p-24">
+                <h2 id="anim-investigacion-h2"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
+                    Investigación y desarrollo
+                </h2>
+            </div>
+            <div id="anim-investigacion-img"
+            class="w-1/2 opacity-0 transition-all duration-1000 ease-out">
+                <img src="../assets/img/imagen_trabajo.png"
+                    style="filter: brightness(0) saturate(100%) invert(71%) sepia(36%) saturate(3030%) hue-rotate(103deg) brightness(96%) contrast(95%);">
+            </div>
+        </div>
+        <div class="flex pl-24 pr-24 pb-24 gap-14 mt-20">
+            <div id="anim-investigacion-col1" 
+            class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12 flex-grow"> Desarrollamos una aplicación
+                    interactiva para facilitar la formulación de planes y proyectos de planificación territorial,
+                    aplicando y escalando la metodología "La Brújula" de manera ágil y visual.
+                    <br>
+                    <br>
+                </p>
+                <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">
+                    Plataforma de La Brújula
+                </p>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Leer más
+                </button>
+            </div>
+
+            <div id="anim-investigacion-col2"  
+            class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12 flex-grow">Compartimos el código y los
+                    scripts desarrollados en el laboratorio para fomentar la colaboración, reutilizar soluciones y
+                    escalar las herramientas de planificación y gestión territorial.
+
+                </p>
+                <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">
+                    Repositorio de código y scripts
+                </p>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Leer más
+                </button>
+            </div>
+
+            <div id="anim-investigacion-col3" 
+            class="w-1/3 flex flex-col opacity-0 transition-all duration-1000 ease-out">
+                <p class="font-f2 tracking-[-0.07em] text-cr6 text-2xl mb-12 flex-grow">Ponemos a disposición los datos
+                    generados por las acciones del Laboratorio para promover la transparencia en la gestión, facilitando
+                    un acceso equitativo e informado a la ciudadanía.
+                </p>
+                <hr class="border-t-[3px] border-dotted border-cr6 my-3">
+                <p class="font-f2 tracking-[-0.07em] font-bold text-cr5 text-2xl mb-4">
+                    Catálogo de datos abiertos
+                </p>
+                <button type="button"
+                    class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 focus:outline-none rounded-full text-lg px-8 py-3 text-center transition mt-auto self-start">
+                    Leer más
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="flex flex-col bg-cr5">
+        <div id="contacto" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
+        <div class="flex">
+            <div class="w-7/12 pt-24 pl-24 pr-24">
+                <h2 id="anim-contacto-h2"
+                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-6xl md:text-[90px] leading-[0.9] mt-2 font-stretch-condensed mb-20 opacity-0 transition-all duration-1000 ease-out">
+                    Contacto
+                </h2>
+                <div id="anim-contacto-parrafo" class="opacity-0 transition-all duration-1000 ease-out">
+                    <p class="font-f2 tracking-[-0.07em] text-cr1 text-2xl mb-4">Solicite una consulta gratuita o
+                        presente
+                        su solicitud para convertirse en experto en accesibilidad
+                        digital.</p>
+                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+
+                    <div class="flex">
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Teléfono</p>
+                        </div>
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr1 text-2xl mb-4">(0221) 1234-56</p>
+                        </div>
+                    </div>
+                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+
+                    <div class="flex">
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Email</p>
+                        </div>
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr1 text-2xl mb-4">hallo@superduperseite.de</p>
+                        </div>
+                    </div>
+                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+
+                    <div class="flex">
+                        <div class="w-1/2">
+                            <p class="font-f1 tracking-[-0.07em] text-cr2 text-2xl mb-4 font-bold">Redes</p>
+                        </div>
+                        <div class="w-1/2">
+                            <div class="flex space-x-2">
+                                <img src="" alt="Icono 1" class="w-6 h-6 bg-gray-200 rounded-full">
+                                <img src="" alt="Icono 2" class="w-6 h-6 bg-gray-200 rounded-full">
+                                <img src="" alt="Icono 3" class="w-6 h-6 bg-gray-200 rounded-full">
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
+                    <p class="font-f2 tracking-[-0.07em] text-cr1 text-base mb-8">Somos un lugar de trabajo accesible.
+                        Las
+                        solicitudes de personas con discapacidad
+                        son bienvenidas.</p>
+                </div>
+            </div>
+            <div id="anim-contacto-img"
+                class="w-5/12 h-full pr-24 py-0 opacity-0 transition-all duration-1000 ease-out">
+                <img src="../assets/img/contacto.png"
+                    class="w-full h-full object-cover transform scale-110 translate-y-[5%]">
+            </div>
+        </div>
+    </section>
+    <script src="../animaciones.js"></script>
+</body>
+
+</html>
