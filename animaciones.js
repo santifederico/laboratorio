@@ -75,7 +75,7 @@ const animacionPublicaciones = {
     delay: 350 // Un retraso más corto para las columnas si quieres que aparezcan rápido
 };
 
-// --- DATOS DE LA SECCIÓN PUBLICACIONES ---
+// --- DATOS DE LA SECCIÓN ALIANZAS ---
 const animacionAlianzas = {
     targetId: 'anim-alianzas-h2', // Primer elemento de la sección
     elements: [
