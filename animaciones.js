@@ -1,6 +1,10 @@
+// Variable global para almacenar la instancia del mapa.
+// Inicialmente nula. Esto evita inicializar el mapa dos veces.
+let mapInstance = null;
+
 // --- DATOS DE LA PRIMERA SECCIÓN ---
 const animacionPrincipal = {
-    targetId: 'anim-h1', 
+    targetId: 'anim-h1',
     elements: [
         'anim-h1',
         'anim-logo-img',
@@ -26,104 +30,177 @@ const animacionMetodologia = {
 
 // --- DATOS DE LA SECCIÓN OBSERVATORIO ---
 const animacionObservatorio = {
-    targetId: 'anim-obs-h2', // Primer elemento de la sección (el h2)
+    targetId: 'anim-obs-h2',
     elements: [
-        'anim-obs-h2',        // 1. h2
-        'anim-obs-parrafo',   // 2. parrafo
-        'anim-obs-mapa'       // 3. imagen mapa
+        'anim-obs-h2',
+        'anim-obs-parrafo',
+        'mapContainer' // ID del contenedor del mapa
     ],
-    delay: 350 // Puedes ajustar este retraso (ej: un poco más lento)
+    delay: 350
 };
 
 // --- DATOS DE LA SECCIÓN LÍNEAS DE TRABAJO ---
 const animacionLineas = {
     targetId: 'anim-lineas-h2', // Primer elemento de la sección
     elements: [
-        'anim-lineas-h2',   // 1. h2
-        'anim-lineas-img',  // 2. imagen
+        'anim-lineas-h2',   // 1. h2
+        'anim-lineas-img',  // 2. imagen
         'anim-lineas-col1', // 3. Div izquierda
         'anim-lineas-col2', // 4. Div central
-        'anim-lineas-col3'  // 5. Div derecha
+        'anim-lineas-col3'  // 5. Div derecha
     ],
-    delay: 350 // Un retraso más corto para las columnas si quieres que aparezcan rápido
+    delay: 350
 };
 
 // --- DATOS DE LA SECCIÓN EQUIPO ---
 const animacionEquipo = {
     targetId: 'anim-equipo-h2', // Primer elemento de la sección
     elements: [
-        'anim-equipo-h2',   // 1. h2
-        'anim-equipo-parrafo',  // 2. imagen
+        'anim-equipo-h2',   // 1. h2
+        'anim-equipo-parrafo',  // 2. imagen
         'anim-equipo-col1', // 3. Div izquierda
         'anim-equipo-col2', // 4. Div central
-        'anim-equipo-col3'  // 5. Div derecha
+        'anim-equipo-col3'  // 5. Div derecha
     ],
-    delay: 350 // Un retraso más corto para las columnas si quieres que aparezcan rápido
+    delay: 350
 };
 
 // --- DATOS DE LA SECCIÓN PUBLICACIONES ---
 const animacionPublicaciones = {
     targetId: 'anim-publicaciones-h2', // Primer elemento de la sección
     elements: [
-        'anim-publicaciones-h2',   // 1. h2
-        'anim-publicaciones-col1', 
-        'anim-publicaciones-col2', 
+        'anim-publicaciones-h2',   // 1. h2
+        'anim-publicaciones-col1',
+        'anim-publicaciones-col2',
         'anim-publicaciones-col3',
         'anim-publicaciones-col4',
-        'anim-publicaciones-col5'  
+        'anim-publicaciones-col5'
     ],
-    delay: 350 // Un retraso más corto para las columnas si quieres que aparezcan rápido
+    delay: 350
 };
 
 // --- DATOS DE LA SECCIÓN ALIANZAS ---
 const animacionAlianzas = {
     targetId: 'anim-alianzas-h2', // Primer elemento de la sección
     elements: [
-        'anim-alianzas-h2',   // 1. h2
-        'anim-alianzas-img1', 
-        'anim-alianzas-img2'  
+        'anim-alianzas-h2',   // 1. h2
+        'anim-alianzas-img1',
+        'anim-alianzas-grid-lg-xl',
+        'anim-alianzas-carrusel-md',
+        'anim-alianzas-carrusel-sm'
     ],
-    delay: 350 // Un retraso más corto para las columnas si quieres que aparezcan rápido
+    delay: 350
 };
 
 // --- DATOS DE LA SECCIÓN NOVEDADES ---
 const animacionNovedades = {
     targetId: 'anim-novedades-h2', // Primer elemento de la sección
     elements: [
-        'anim-novedades-h2',   // 1. h2
-        'anim-novedades-col1', 
+        'anim-novedades-h2',   // 1. h2
+        'anim-novedades-col1',
         'anim-novedades-col2',
         'anim-novedades-col3'
     ],
-    delay: 350 // Un retraso más corto para las columnas si quieres que aparezcan rápido
+    delay: 350
 };
 
 // --- DATOS DE LA SECCIÓN CONTACTO ---
 const animacionContacto = {
     targetId: 'anim-contacto-h2', // Primer elemento de la sección
     elements: [
-        'anim-contacto-h2',   // 1. h2
-        'anim-contacto-img', 
+        'anim-contacto-h2',   // 1. h2
+        'anim-contacto-img',
         'anim-contacto-parrafo'
     ],
-    delay: 350 // Un retraso más corto para las columnas si quieres que aparezcan rápido
+    delay: 350
 };
 
 // --- DATOS DE LA SECCIÓN LÍNEAS DE TRABAJO ---
 const animacionInvestigacion = {
     targetId: 'anim-investigacion-h2', // Primer elemento de la sección
     elements: [
-        'anim-investigacion-h2',   // 1. h2
-        'anim-investigacion-img',  // 2. imagen
+        'anim-investigacion-h2',   // 1. h2
+        'anim-investigacion-img',  // 2. imagen
         'anim-investigacion-col1', // 3. Div izquierda
         'anim-investigacion-col2', // 4. Div central
-        'anim-investigacion-col3'  // 5. Div derecha
+        'anim-investigacion-col3'  // 5. Div derecha
     ],
-    delay: 350 // Un retraso más corto para las columnas si quieres que aparezcan rápido
+    delay: 350
 };
 
+// =======================================================
+// === FUNCIONES MAPA LEAFLET (VERSIÓN FINAL) ===
+// =======================================================
 
-// --- FUNCIÓN DE UTILIDAD ---
+function initializeLeafletMap() {
+    // 1. Verifica si Leaflet ya está cargado O si el mapa ya fue inicializado (usando la variable global)
+    if (typeof L === 'undefined' || mapInstance !== null) {
+        return;
+    }
+
+    // 2. Ejecutamos la inicialización COMPLETA DENTRO del timeout
+    // Esto asegura que Leaflet solo se ejecute una vez que el contenedor ha sido visible
+    // durante un tiempo prudente para que el CSS de Tailwind se aplique (h-96).
+    setTimeout(() => {
+
+        // Verificación final para evitar inicialización doble
+        if (typeof L !== 'undefined' && mapInstance === null) {
+
+            // 2.1. Inicializa el mapa (Asignación a la variable global mapInstance)
+            mapInstance = L.map('mapContainer', {
+                center: [-15.0, -14.0], // Coordenadas iniciales (AJUSTA ESTO)
+                zoom: 3,
+            });
+
+            // 2.2. Agrega la capa de mosaicos con el estilo Esri World Gray Canvas
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                // Opciones del mapa de Esri
+                attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                maxZoom: 16,
+                // Mantener zIndex bajo para evitar que el mapa tape el Navbar
+                zIndex: 1
+            }).addTo(mapInstance);
+
+            // 2.3. Definición de Puntos de Interés
+            const puntosInteres = [
+                { coords: [-26.71141,-66.05307], nombre: "Santa María", dato: "POT", iconoUrl: "./assets/icon/brujula.svg" },
+                { coords: [-34.5661734, -59.1152598], nombre: "Luján", dato: "COT", iconoUrl: "./assets/icon/brujula.svg" }
+            ];
+
+            // 2.4. Agrega los marcadores y Popups (con estilo Tailwind)
+            puntosInteres.forEach(punto => {
+                let markerOptions = {};
+
+                if (punto.iconoUrl) {
+                    markerOptions.icon = L.icon({
+                        iconUrl: punto.iconoUrl, iconSize: [32, 32],
+                        iconAnchor: [16, 32], popupAnchor: [0, -32]
+                    });
+                }
+
+                const popupContent = `
+                    <div class="p-2 bg-white rounded-lg shadow-xl max-w-xs">
+                        <h3 class="text-base font-bold text-indigo-700">${punto.nombre}</h3>
+                        <p class="text-sm text-gray-600">Tipo: ${punto.dato}</p>
+                    </div>
+                `;
+
+                L.marker(punto.coords, markerOptions)
+                    .addTo(mapInstance)
+                    .bindPopup(popupContent);
+            });
+
+            // 2.5. Llama a invalidateSize() inmediatamente después de la creación
+            // En este caso, lo llamamos de todos modos por si acaso, pero ya no es la principal corrección.
+            mapInstance.invalidateSize();
+        }
+    }, 1100); // 1100ms > duration-1000 de tu animación CSS
+}
+
+// =======================================================
+// === FUNCIONES DE ANIMACIÓN Y OBSERVACIÓN ===
+// =======================================================
+
 function showElement(id) {
     const element = document.getElementById(id);
     if (element) {
@@ -135,17 +212,23 @@ function startSequentialAnimation(animationData) {
     animationData.elements.forEach((id, index) => {
         setTimeout(() => {
             showElement(id);
+
+            // LLAMADA CLAVE PARA EL MAPA:
+            if (id === 'mapContainer') {
+                initializeLeafletMap();
+            }
+
         }, index * animationData.delay);
     });
 }
 
 // --- IMPLEMENTACIÓN DEL OBSERVADOR ---
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // Lista de todas las animaciones a observar
     const allAnimations = [
-        animacionPrincipal, 
-        animacionMetodologia, 
+        animacionPrincipal,
+        animacionMetodologia,
         animacionObservatorio,
         animacionLineas,
         animacionEquipo,
@@ -157,9 +240,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     const options = {
-        root: null, 
+        root: null,
         rootMargin: '0px',
-        threshold: 0.1 
+        threshold: 0.1
     };
 
     const observer = new IntersectionObserver((entries, observer) => {
