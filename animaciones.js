@@ -2,6 +2,7 @@
 // Inicialmente nula. Esto evita inicializar el mapa dos veces.
 let mapInstance = null;
 
+
 // --- DATOS DE LA PRIMERA SECCIÓN ---
 const animacionPrincipal = {
     targetId: 'anim-h1',
@@ -14,18 +15,6 @@ const animacionPrincipal = {
         'anim-boton'
     ],
     delay: 300
-};
-
-// --- DATOS DE LA SECCIÓN METODOLOGÍA ---
-const animacionMetodologia = {
-    targetId: 'anim-meto-h2',
-    elements: [
-        'anim-meto-h2',
-        'anim-meto-img',
-        'anim-meto-parrafo',
-        'anim-meto-boton'
-    ],
-    delay: 200
 };
 
 // --- DATOS DE LA SECCIÓN OBSERVATORIO ---
@@ -124,6 +113,19 @@ const animacionInvestigacion = {
         'anim-investigacion-col1', // 3. Div izquierda
         'anim-investigacion-col2', // 4. Div central
         'anim-investigacion-col3'  // 5. Div derecha
+    ],
+    delay: 350
+};
+
+// --- DATOS DE LA SECCIÓN CONSULTORIAS ---
+const animacionConsultorias = {
+    targetId: 'anim-consultorias-h2', // Primer elemento de la sección
+    elements: [
+        'anim-consultorias-h2',   // 1. h2
+        'anim-consultorias-img',  // 2. imagen
+        'anim-consultorias-parrafo',
+        'anim-consultorias-boton'
+         // 3. Div izquierda
     ],
     delay: 350
 };
@@ -228,7 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Lista de todas las animaciones a observar
     const allAnimations = [
         animacionPrincipal,
-        animacionMetodologia,
         animacionObservatorio,
         animacionLineas,
         animacionEquipo,
@@ -236,7 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
         animacionAlianzas,
         animacionNovedades,
         animacionContacto,
-        animacionInvestigacion
+        animacionInvestigacion,
+        animacionConsultorias
     ];
 
     const options = {
