@@ -125,7 +125,7 @@ const animacionConsultorias = {
         'anim-consultorias-img',  // 2. imagen
         'anim-consultorias-parrafo',
         'anim-consultorias-boton'
-         // 3. Div izquierda
+        // 3. Div izquierda
     ],
     delay: 350
 };
@@ -165,8 +165,24 @@ function initializeLeafletMap() {
 
             // 2.3. Definición de Puntos de Interés
             const puntosInteres = [
-                { coords: [-26.71141,-66.05307], nombre: "Santa María", dato: "POT", iconoUrl: "./assets/icon/brujula.svg" },
-                { coords: [-34.5661734, -59.1152598], nombre: "Luján", dato: "COT", iconoUrl: "./assets/icon/brujula.svg" }
+                {
+                    coords: [-26.71141, -66.05307],
+                    lugar: "Santa María, Argentina",
+                    nombreProyecto: "Plan de Ordenamiento Territorial del Departamento de Santa María, Catamarca",
+                    organizaciones: "Consejo Federal de Inversiones (CFI), Facultad de Ciencias Económicas (UNC)",
+                    sector: "Gestión territorial",
+                    herramienta: "Plataforma / Brújula / Actividades participativas / Talleres / Desarrollo de instrumentos",
+                    iconoUrl: "./assets/icon/brujula.svg"
+                },
+                {
+                    coords: [-34.5661734, -59.1152598],
+                    lugar: "Luján, Argentina",
+                    nombreProyecto: "Lineamientos para la actualización de Código de Ordenamiento Urbano de Luján, Buenos Aires",
+                    organizaciones: "Consejo Federal de Inversiones (CFI)",
+                    sector: "Gestión territorial",
+                    herramienta: "Brújula / Actividades participativas / Talleres",
+                    iconoUrl: "./assets/icon/brujula.svg"
+                }
             ];
 
             // 2.4. Agrega los marcadores y Popups (con estilo Tailwind)
@@ -175,15 +191,18 @@ function initializeLeafletMap() {
 
                 if (punto.iconoUrl) {
                     markerOptions.icon = L.icon({
-                        iconUrl: punto.iconoUrl, iconSize: [32, 32],
+                        iconUrl: punto.iconoUrl, iconSize: [20, 20],
                         iconAnchor: [16, 32], popupAnchor: [0, -32]
                     });
                 }
 
                 const popupContent = `
-                    <div class="p-2 bg-white rounded-lg shadow-xl max-w-xs">
-                        <h3 class="text-base font-bold text-indigo-700">${punto.nombre}</h3>
-                        <p class="text-sm text-gray-600">Tipo: ${punto.dato}</p>
+                    <div class="bg-white">
+                        <p class="text-sm tracking-[-0.07em] font-f1 leading-none my-0">${punto.lugar}</p>
+                        <p class="text-base tracking-[-0.07em] font-bold font-f1 leading-none my-0">${punto.nombreProyecto}</p>
+                        <p class="text-xs font-f1 leading-none my-0">Organizaciones: ${punto.organizaciones}</p>
+                        <p class="text-xs font-f1 leading-none my-0">Sector: ${punto.sector}</p>
+                        <p class="text-xs font-f1 leading-none my-0">Herramientas del Laboratorio utilizadas: ${punto.herramienta}</p>
                     </div>
                 `;
 
