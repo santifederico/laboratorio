@@ -291,3 +291,47 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// CONTROLES DEL CAROUSEL //
+
+document.addEventListener("DOMContentLoaded", () => {
+    const slides = document.querySelectorAll(".slide");
+    const indicators = document.querySelectorAll(".indicator");
+
+    let current = 0;
+    const interval = 6000; // 8 segundos
+
+    function showSlide(i) {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle("opacity-100", index === i);
+            slide.classList.toggle("opacity-0", index !== i);
+        });
+
+        indicators.forEach((dot, index) => {
+            dot.classList.toggle("bg-gray-600", index === i);
+            dot.classList.toggle("bg-gray-400", index !== i);
+        });
+
+        current = i;
+    }
+
+    function nextSlide() {
+        const next = (current + 1) % slides.length;
+        showSlide(next);
+    }
+
+    // autoplay
+    let timer = setInterval(nextSlide, interval);
+
+    // botones indicadores
+    indicators.forEach((btn, index) => {
+        btn.addEventListener("click", () => {
+            clearInterval(timer);
+            showSlide(index);
+            timer = setInterval(nextSlide, interval);
+        });
+    });
+
+    // iniciar
+    showSlide(0);
+});
