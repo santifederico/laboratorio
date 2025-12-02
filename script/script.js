@@ -335,3 +335,30 @@ document.addEventListener("DOMContentLoaded", () => {
     // iniciar
     showSlide(0);
 });
+
+// CONTROLES POPOVERS //
+
+document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll("[data-popover]");
+
+    buttons.forEach(btn => {
+        const pop = document.getElementById(btn.dataset.popover);
+
+        // Mostrar al pasar el mouse
+        btn.addEventListener("mouseenter", () => {
+            pop.classList.remove("hidden");
+        });
+
+        // Ocultar cuando sale
+        btn.addEventListener("mouseleave", () => {
+            setTimeout(() => {
+                if (!pop.matches(":hover")) pop.classList.add("hidden");
+            }, 80);
+        });
+
+        // Ocultar al salir del popover también
+        pop.addEventListener("mouseleave", () => {
+            pop.classList.add("hidden");
+        });
+    });
+});
