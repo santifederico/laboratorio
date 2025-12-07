@@ -152,7 +152,7 @@ function initializeLeafletMap() {
 
             // 2.1. Inicializa el mapa (Asignación a la variable global mapInstance)
             mapInstance = L.map('mapContainer', {
-                center: [-15.0, -14.0], // Coordenadas iniciales (AJUSTA ESTO)
+                center: [-21.29, -60.29], // Coordenadas iniciales (AJUSTA ESTO)
                 zoom: 3,
             });
 
