@@ -291,6 +291,12 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
+  if (path === "pagina-construccion") {
+    const section = document.querySelector('#pagina-construccion');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
 });
 
 
