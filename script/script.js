@@ -250,17 +250,41 @@ document.addEventListener("DOMContentLoaded", function() {
   const path = window.location.pathname.replace("/", "");
 
   if (path === "servicios") {
-    location.hash = "#servicios";
-  }
+    const section = document.querySelector('#servicios');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
   if (path === "publicaciones") {
     const section = document.querySelector('#publicaciones');
     if (section) {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
+  if (path === "novedades") {
+    const section = document.querySelector('#novedades');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
+  if (path === "observatorio") {
+    const section = document.querySelector('#observatorio');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
+  if (path === "equipo") {
+    const section = document.querySelector('#equipo');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
   if (path === "contacto") {
-    location.hash = "#contacto";
-  }
+    const section = document.querySelector('#contacto');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
 });
 
 
