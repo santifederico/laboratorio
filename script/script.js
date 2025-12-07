@@ -253,8 +253,11 @@ document.addEventListener("DOMContentLoaded", function() {
     location.hash = "#servicios";
   }
   if (path === "publicaciones") {
-    location.hash = "#publicaciones";
-  }
+    const section = document.querySelector('#publicaciones');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
   if (path === "contacto") {
     location.hash = "#contacto";
   }
