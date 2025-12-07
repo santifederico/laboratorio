@@ -1,3 +1,5 @@
+
+
 // Variable global para almacenar la instancia del mapa.
 // Inicialmente nula. Esto evita inicializar el mapa dos veces.
 let mapInstance = null;
@@ -244,6 +246,21 @@ function startSequentialAnimation(animationData) {
 }
 
 // --- IMPLEMENTACIÓN DEL OBSERVADOR ---
+document.addEventListener("DOMContentLoaded", function() {
+  const path = window.location.pathname.replace("/", "");
+
+  if (path === "servicios") {
+    location.hash = "#servicios";
+  }
+  if (path === "publicaciones") {
+    location.hash = "#publicaciones";
+  }
+  if (path === "contacto") {
+    location.hash = "#contacto";
+  }
+});
+
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // Lista de todas las animaciones a observar
