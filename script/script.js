@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
-  if (path === "methodology-carousel") {
+  if (path === "metodologia") {
     const section = document.querySelector('#methodology-carousel');
     if (section) {
         section.scrollIntoView({ behavior: "smooth" });
