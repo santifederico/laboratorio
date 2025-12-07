@@ -261,6 +261,12 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
+  if (path === "metodologia") {
+    const section = document.querySelector('#metodologia');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
   if (path === "novedades") {
     const section = document.querySelector('#novedades');
     if (section) {
