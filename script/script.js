@@ -177,6 +177,33 @@ function initializeLeafletMap() {
                     iconoUrl: "./assets/icon/brujula.svg"
                 },
                 {
+                    coords: [-28.73229, -65.96586],
+                    lugar: "Huillapima, Argentina",
+                    nombreProyecto: "Plan de Ordenamiento Territorial del Municipio de Huillapima, Catamarca",
+                    organizaciones: "Consejo Federal de Inversiones (CFI), Facultad de Ciencias Económicas (UNC)",
+                    sector: "Gestión territorial",
+                    herramienta: "Brújula / Actividades participativas / Talleres / Desarrollo de instrumentos",
+                    iconoUrl: "./assets/icon/brujula.svg"
+                },
+                {
+                    coords: [-24.12192, -65.40264],
+                    lugar: "Yala, Argentina",
+                    nombreProyecto: "Plan de Ordenamiento Territorial de la Comisión Municipal de Yala, Jujuy",
+                    organizaciones: "Ministro del Interior, Obras Públicas y Vivienda de la Nación, FADU",
+                    sector: "Gestión territorial",
+                    herramienta: "Brújula / Actividades participativas / Talleres / Desarrollo de instrumentos",
+                    iconoUrl: "./assets/icon/brujula.svg"
+                },
+                {
+                    coords: [-23.62750, -65.40959],
+                    lugar: "Maimará, Argentina",
+                    nombreProyecto: "Plan de Ordenamiento Territorial de la Comisión Municipal de Yala, Jujuy",
+                    organizaciones: "Ministro del Interior, Obras Públicas y Vivienda de la Nación, FADU",
+                    sector: "Gestión territorial",
+                    herramienta: "Brújula / Actividades participativas / Talleres / Desarrollo de instrumentos",
+                    iconoUrl: "./assets/icon/brujula.svg"
+                },
+                {
                     coords: [-34.5661734, -59.1152598],
                     lugar: "Luján, Argentina",
                     nombreProyecto: "Lineamientos para la actualización de Código de Ordenamiento Urbano de Luján, Buenos Aires",
