@@ -343,6 +343,12 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
+  if (path === "tutorial-app1") {
+    const section = document.querySelector('#tutorial-app1');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
 });
 
 
