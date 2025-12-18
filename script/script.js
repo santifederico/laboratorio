@@ -132,6 +132,19 @@ const animacionConsultorias = {
     delay: 350
 };
 
+// --- DATOS DE LA SECCIÓN CONSULTORIAS ---
+const animacionBlog = {
+    targetId: 'anim-blog-h2', // Primer elemento de la sección
+    elements: [
+        'anim-blog-h2',   // 1. h2
+        'anim-blog-parrafo',  // 2. imagen
+        //'anim-consultorias-parrafo',
+        //'anim-consultorias-boton'
+        // 3. Div izquierda
+    ],
+    delay: 350
+};
+
 // =======================================================
 // === FUNCIONES MAPA LEAFLET (VERSIÓN FINAL) ===
 // =======================================================
@@ -324,6 +337,12 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
+  if (path === "blog") {
+    const section = document.querySelector('#blog');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
 });
 
 
@@ -340,7 +359,8 @@ document.addEventListener('DOMContentLoaded', () => {
         animacionNovedades,
         animacionContacto,
         animacionInvestigacion,
-        animacionConsultorias
+        animacionConsultorias,
+        animacionBlog
     ];
 
     const options = {
