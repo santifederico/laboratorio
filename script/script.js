@@ -132,13 +132,13 @@ const animacionConsultorias = {
     delay: 350
 };
 
-// --- DATOS DE LA SECCIÓN CONSULTORIAS ---
+// --- DATOS DE LA SECCIÓN BLOG ---
 const animacionBlog = {
     targetId: 'anim-blog-h2', // Primer elemento de la sección
     elements: [
         'anim-blog-h2',   // 1. h2
         'anim-blog-parrafo',  // 2. imagen
-        //'anim-consultorias-parrafo',
+        'anim-blog-card1',
         //'anim-consultorias-boton'
         // 3. Div izquierda
     ],
@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
         animacionContacto,
         animacionInvestigacion,
         animacionConsultorias,
-        animacionBlog
+        animacionBlog,
     ];
 
     const options = {
