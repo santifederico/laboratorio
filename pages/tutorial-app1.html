@@ -34,40 +34,7 @@
             }
         }
     </script>
-    <style>
-        .flip-container {
-            perspective: 1000px;
-            height: 350px;
-        }
 
-        .flip-card {
-            width: 100%;
-            height: 100%;
-            transition: transform 0.8s ease-out;
-            transform-style: preserve-3d;
-            position: relative;
-        }
-
-        .flip-container:hover .flip-card {
-            transform: rotateY(180deg);
-        }
-
-        .flip-front,
-        .flip-back {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            display: flex;
-            flex-direction: column;
-            padding: 2rem;
-            border-radius: 1rem;
-        }
-
-        .flip-back {
-            transform: rotateY(180deg);
-        }
-    </style>
 </head>
 
 <body class="bg-cr2">
@@ -127,7 +94,7 @@
         </nav>
     </header>
 
-    <!-- BLOG -->
+    <!-- APP1 -->
     <main class="pt-32 pb-24 px-6 md:max-w-4xl mx-auto">
         <a href="/repositorio" class="text-cr4 font-f1 font-bold flex items-center gap-2 mb-8 hover:text-cr3">
             ← Volver al repositorio
@@ -135,49 +102,108 @@
 
         <article class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-cr2">
             <header class="mb-10">
-                <h1 class="font-f1 font-bold text-cr5 text-4xl md:text-5xl mb-4">Visor de Mapas V1</h1>
+                <h1 class="font-f1 font-bold text-cr5 text-4xl md:text-5xl mb-4">Validador de Objetos Geográficos IDERA
+                </h1>
                 <div class="flex gap-4">
                     <span class="bg-cr2 text-cr4 px-3 py-1 rounded-full text-xs font-bold font-f1">STREAMLIT</span>
                     <span class="bg-cr2 text-cr4 px-3 py-1 rounded-full text-xs font-bold font-f1">PYTHON</span>
+                    <a href="https://validador-idera.streamlit.app/"><span class="bg-cr6 text-cr1 px-3 py-1 rounded-full text-xs font-bold font-f1 hover:bg-cr2 hover:text-cr5 transition-all">IR A LA APP</span></a>
                 </div>
             </header>
 
             <section class="prose prose-lg font-f2 text-cr5">
+                <!-- INTRODUCCION -->
                 <h2 class="font-f1 text-2xl font-bold text-cr4 mb-4">1. Introducción</h2>
-                <p class="mb-6">Esta aplicación fue diseñada para facilitar la visualización de datos espaciales sin
-                    necesidad de software GIS pesado.</p>
-
+                <p class="mb-6">Esta herramienta ha sido diseñada para facilitar la normalización de datos espaciales,
+                    asegurando que tus archivos cumplan con los estándares del Catálogo de Objetos de la Infraestructura
+                    de Datos Espaciales de la República Argentina (IDERA).
+                    <br>
+                    <br>
+                    En esta sección se detalla cómo transformar un archivo GeoJSON crudo en un Shapefile (SHP) perfectamente
+                    estructurado y validado.</p>
+                <!-- REQUISITOS -->
                 <h2 class="font-f1 text-2xl font-bold text-cr4 mb-4">2. Requisitos Previos</h2>
                 <ul class="list-disc pl-5 mb-6 space-y-2">
-                    <li>Python 3.9+</li>
-                    <li>Streamlit, Folium y Pandas</li>
+                    <li>No requiere instalación de programas y/o librerías.</li>
                 </ul>
-
-                <h2 class="font-f1 text-2xl font-bold text-cr4 mb-4">3. Instalación</h2>
-                <div class="bg-cr5 text-cr3 p-5 rounded-xl font-mono text-sm mb-6 overflow-x-auto">
-                    <p>pip install streamlit folium pandas streamlit-folium</p>
-                </div>
-
-                <h2 class="font-f1 text-2xl font-bold text-cr4 mb-4">4. Paso a paso</h2>
-                <p class="mb-4">Para ejecutar la aplicación localmente, utiliza el siguiente comando:</p>
-                <div class="bg-cr5 text-cr3 p-5 rounded-xl font-mono text-sm mb-6">
-                    <p>streamlit run app.py</p>
-                </div>
-
+                <!-- PASO A PASO -->
+                <h2 class="font-f1 text-2xl font-bold text-cr4 mb-4">3. Paso a paso</h2>
+                <!-- PASO 1 -->
+                <h3 class="font-f1 text-2xl font-bold text-cr5 mb-4">1: Carga del archivo original</h3>
+                <p class="mb-6">Al ingresar a la aplicación, el primer paso es cargar tu fuente de datos.</p>
+                <ul class="list-disc pl-5 mb-6 space-y-2">
+                <li>Formato soportado: Actualmente, la aplicación acepta archivos en formato .geojson o .json.</li>
+                <li>Acción: Arrastra tu archivo al área de carga o utiliza el botón para buscarlo en tu ordenador. Una vez cargado, verás un mensaje de confirmación con la cantidad de registros detectados.
+                </li>
+                </ul>
                 <div class="bg-cr2 p-6 border-l-4 border-cr3 rounded-r-xl">
-                    <p class="font-bold font-f1 text-cr4">💡 Tip del Lab:</p>
-                    <p class="text-sm italic">Asegúrate de que tus archivos GeoJSON estén en formato WGS84 para evitar
-                        errores de proyección.</p>
+                    <p class="font-bold font-f1 text-cr4">💡 Tip del Laboratorio:</p>
+                    <p class="text-sm italic">Asegúrate de que tu archivo no esté dañado y contenga una columna de geometría válida.</p>
                 </div>
+                <br>
+                <!-- PASO 2 -->
+                <h3 class="font-f1 text-2xl font-bold text-cr5 mb-4">2: Selección del Sistema de Referencia (CRS)</h3>
+                <p class="mb-6">Para que un dato sea interoperable en Argentina, debe estar en un sistema de coordenadas oficial.</p>
+                <ul class="list-disc pl-5 mb-6 space-y-2">
+                <li>La app detectará automáticamente el EPSG de tu archivo (por ejemplo, 4326 para WGS84).</li>
+                <li>Si necesitas proyectar el dato a una faja específica (como POSGAR 2007 / Argentina fajas 1 a 7), selecciónala en el menú desplegable.</li>
+                <li>Si el archivo original no tiene un CRS definido, la app te lo advertirá para evitar errores de posicionamiento.</li>    
+                </ul>
+                <!-- PASO 3 -->
+                <h3 class="font-f1 text-2xl font-bold text-cr5 mb-4">3: Clasificación según Catálogo IDERA</h3>
+                <p class="mb-6">Esta es la parte central del proceso. Debes indicar a qué categoría pertenece tu información según la normativa vigente (actualizada a septiembre 2025).</p>
+                <ul class="list-disc pl-5 mb-6 space-y-2">
+                <li>Clase y Subclase: Selecciona la jerarquía correspondiente (ej. Transporte -> Infraestructura Ferroviaria).</li>
+                <li>Objeto Geográfico: Elige el nombre específico del objeto (ej. Estación de ferrocarril).</li>
+                <li>Definición: Puedes desplegar la sección "Definición IDERA" para leer la descripción técnica oficial y confirmar que tu dato coincide con lo que el catálogo espera.</li>    
+                </ul>
+                <!-- PASO 4 -->
+                <h3 class="font-f1 text-2xl font-bold text-cr5 mb-4">4: Normalización Geométrica Automática</h3>
+                <p class="mb-6">La aplicación compara la geometría de tu archivo con la requerida por IDERA.</p>
+                <ul class="list-disc pl-5 mb-6 space-y-2">
+                <li>Si el catálogo exige MultiPolygon y tu archivo es Polygon, la app realizará la conversión automáticamente.</li>
+                <li>Si las geometrías son incompatibles (ej. intentas validar puntos como si fueran polígonos), el sistema arrojará una advertencia.</li>
+                </ul>
+                <!-- PASO 5 -->
+                <h3 class="font-f1 text-2xl font-bold text-cr5 mb-4">5: Mapeo de Atributos</h3>
+                <p class="mb-6 space-y-2">IDERA exige nombres de columnas específicos para cada objeto. En esta sección:</p>
+                <ul class="pl-5 mb-6 space-y-2">
+                    <li>1. Verás una lista de los campos obligatorios del catálogo.</li>
+                    <li>2. La app intentará sugerir coincidencias automáticas basadas en los nombres de tus columnas originales (usando lógica difusa).</li>
+                    <li>3. Acción: Debes seleccionar manualmente qué columna de tu archivo original corresponde a cada atributo de IDERA. Si no tienes el dato, puedes dejarlo como "— sin asignar —" (se exportará vacío).</li>
+                </ul>
+                <!-- PASO 6 -->
+                <h3 class="font-f1 text-2xl font-bold text-cr5 mb-4">6: Edición y Validación Final</h3>
+                <p class="mb-6">Antes de descargar, puedes visualizar la tabla de atributos resultante.</p>
+                <ul class="list-disc pl-5 mb-6 space-y-2">
+                <li>Editor dinámico: Puedes hacer doble clic en cualquier celda para corregir errores de escritura o completar datos faltantes directamente en la web.</li>
+                <li>Botón Validar y generar SHP: Al presionarlo, el sistema realiza un chequeo final de integridad:</li>
+                </ul>
+                <ul class="list-disc pl-10 mb-6 space-y-2">
+                <li>¿Están presentes todos los campos obligatorios?</li>
+                <li>¿Hay geometrías vacías o inválidas?</li>
+                </ul>
+                <!-- PASO 7 -->
+                <h3 class="font-f1 text-2xl font-bold text-cr5 mb-4">7: Exportación a Shapefile (ZIP)</h3>
+                <p class="mb-6">Una vez superada la validación, se habilitará el botón de descarga.</p>
+                <ul class="list-disc pl-5 mb-6 space-y-2">
+                <li>Ajuste de nombres: El sistema truncará automáticamente los nombres de las columnas a 10 caracteres (limitación técnica del formato SHP) asegurando que no se repitan.</li>
+                <li>Paquete ZIP: Obtendrás un archivo comprimido que contiene todos los componentes necesarios del Shapefile (.shp, .shx, .dbf, .prj), nombrado según el código oficial de IDERA.</li>
+                </ul>
+                <div class="bg-cr2 p-6 border-l-4 border-cr3 rounded-r-xl">
+                    <p class="font-bold font-f1 text-cr4">💡 ¿Necesitas ayuda adicional?</p>
+                    <p class="text-sm italic">Este validador es una iniciativa del Laboratorio de la Brújula. Si encuentras errores o tienes sugerencias para mejorar la herramienta, no dudes en contactarnos.</p>
+                </div>
+
             </section>
 
-            <footer class="mt-16 pt-8 border-t border-cr2 flex justify-between items-center">
-                <p class="font-f1 text-xs text-gray-500">Publicado el: 20 Dic, 2025</p>
+            <section class="mt-16 pt-8 border-t border-cr2 flex justify-between items-center">
+                <p class="font-f1 text-xs text-gray-500">Publicado el: 18 Dic, 2025</p>
                 <a href="https://validador-idera.streamlit.app/"
                     class="bg-cr6 text-white px-6 py-2 rounded-full font-f1 text-sm hover:bg-cr3 hover:text-cr6 transition-all">
                     Ir a la App
                 </a>
-            </footer>
+            </section>
         </article>
     </main>
 
@@ -234,7 +260,7 @@
             <hr class="my-8 border-default sm:mx-auto lg:my-10" />
             <div class="sm:flex sm:items-center sm:justify-between">
                 <span class="text-cr1 font-f2 text-sm md:text-base sm:text-center block mb-4 sm:mb-0">
-                    © 2025 | <a href="./index.html" class="hover:text-cr3">Laboratorio de la Brújula</a>. Todos los
+                    © 2025 | <a href="../index.html" class="hover:text-cr3">Laboratorio de la Brújula</a>. Todos los
                     derechos reservados.
                 </span>
                 <div class="flex mt-4 sm:justify-center sm:mt-0">
