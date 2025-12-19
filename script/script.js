@@ -133,12 +133,12 @@ const animacionConsultorias = {
 };
 
 // --- DATOS DE LA SECCIÓN BLOG ---
-const animacionBlog = {
-    targetId: 'anim-blog-h2', // Primer elemento de la sección
+const animacionRepo = {
+    targetId: 'anim-repo-h2', // Primer elemento de la sección
     elements: [
-        'anim-blog-h2',   // 1. h2
-        'anim-blog-parrafo',  // 2. imagen
-        'anim-blog-card1',
+        'anim-repo-h2',   // 1. h2
+        'anim-repo-parrafo',  // 2. imagen
+        'anim-repo-card1',
         //'anim-consultorias-boton'
         // 3. Div izquierda
     ],
@@ -337,8 +337,8 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
-  if (path === "blog") {
-    const section = document.querySelector('#blog');
+  if (path === "repositorio") {
+    const section = document.querySelector('#repositorio');
     if (section) {
         section.scrollIntoView({ behavior: "smooth" });
     }
@@ -366,7 +366,7 @@ document.addEventListener('DOMContentLoaded', () => {
         animacionContacto,
         animacionInvestigacion,
         animacionConsultorias,
-        animacionBlog,
+        animacionRepo,
     ];
 
     const options = {
