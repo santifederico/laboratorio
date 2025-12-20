@@ -120,13 +120,13 @@ const animacionInvestigacion = {
 };
 
 // --- DATOS DE LA SECCIÓN CONSULTORIAS ---
-const animacionConsultorias = {
-    targetId: 'anim-consultorias-h2', // Primer elemento de la sección
+const animacionGestion = {
+    targetId: 'anim-gestion-implementacion-h2', // Primer elemento de la sección
     elements: [
-        'anim-consultorias-h2',   // 1. h2
-        'anim-consultorias-img',  // 2. imagen
-        'anim-consultorias-parrafo',
-        'anim-consultorias-boton'
+        'anim-gestion-implementacion-h2',   // 1. h2
+        'anim-gestion-implementacion-img',  // 2. imagen
+        'anim-gestion-implementacion-parrafo',
+        'anim-gestion-implementacion-boton'
         // 3. Div izquierda
     ],
     delay: 350
@@ -391,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
         animacionNovedades,
         animacionContacto,
         animacionInvestigacion,
-        animacionConsultorias,
+        animacionGestion,
         animacionRepo,
         animacionSumarse,
     ];
