@@ -439,6 +439,14 @@
                         class="border border-gray-300 rounded-lg p-3 focus:bg-cr2 focus:ring-2 focus:ring-cr3 focus:outline-none transition mb-6">
                 </div>
 
+                <div class="flex flex-col md:col-span-2">
+                    <label class="font-f1 tracking-[-0.07em] text-cr1 text-lg md:text-xl xl:text-2xl mb-4 ">Enlace a
+                        Linkedin (opcional)</label>
+                    <input type="url" name="linkedin" placeholder="https://linkedin.com/in/tu-perfil"
+                        class="border border-gray-300 rounded-lg p-3 focus:bg-cr2 focus:ring-2 focus:ring-cr3 focus:outline-none transition mb-6">
+                </div>
+                <hr class="border-t-[3px] border-dotted border-cr2 my-3 md:my-6 w-full">
+
                 <div class="flex flex-col">
                     <label class="font-f1 tracking-[-0.07em] text-cr1 text-lg md:text-xl xl:text-2xl mb-4 ">Área de
                         interés</label>
@@ -451,23 +459,40 @@
                     </select>
                 </div>
 
-                <div class="flex flex-col md:col-span-2">
-                    <label class="font-f1 tracking-[-0.07em] text-cr1 text-lg md:text-xl xl:text-2xl mb-4 ">Enlace a
-                        Linkedin (opcional)</label>
-                    <input type="url" name="linkedin" placeholder="https://linkedin.com/in/tu-perfil"
-                        class="border border-gray-300 rounded-lg p-3 focus:bg-cr2 focus:ring-2 focus:ring-cr3 focus:outline-none transition mb-6">
+                <div class="flex flex-col">
+                    <label class="font-f1 tracking-[-0.07em] text-cr1 text-lg md:text-xl xl:text-2xl mb-4 ">¿Ha
+                        participado del curso de la Brujula de la Planificacion?</label>
+                    <select name="curso"
+                        class="border rounded-lg p-3 focus:bg-cr2 focus:ring-2 focus:ring-cr3 focus:outline-none transition mb-6">
+                        <option value="Si">He participado</option>
+                        <option value="No">No he participado</option>
+                    </select>
                 </div>
 
-                <div
-                    class="flex flex-col md:col-span-2 bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300">
-                    <label class="font-f1 tracking-[-0.07em] text-cr5 text-base md:text-xl mb-4 ">Adjuntar CV (Formato
-                        PDF, máx 5MB)</label>
-                    <input type="file" name="cv" accept=".pdf" required
-                        class="block w-full font-f1 text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cr5 file:text-white hover:file:bg-cr3 transition cursor-pointer">
+                <div class="flex flex-col">
+                    <label class="font-f1 tracking-[-0.07em] text-cr1 text-lg md:text-xl xl:text-2xl mb-4 ">¿Ha
+                        participado de algún proyecto donde se haya aplicado la metodología de la Brújula?</label>
+                    <select name="experiencia"
+                        class="border rounded-lg p-3 focus:bg-cr2 focus:ring-2 focus:ring-cr3 focus:outline-none transition mb-6">
+                        <option value="Si">He participado</option>
+                        <option value="No">No he participado</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <hr class="border-t-[3px] border-dotted border-cr2 my-3 md:my-6 w-full">
+                    <div
+                        class="flex flex-col md:col-span-2 bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300">
+                        <label class="font-f1 tracking-[-0.07em] text-cr5 text-base md:text-xl mb-4 ">Adjuntar CV
+                            (Formato
+                            PDF, máx 5MB)</label>
+                        <input type="file" name="cv" accept=".pdf" required
+                            class="block w-full font-f1 text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cr5 file:text-white hover:file:bg-cr3 transition cursor-pointer">
+                    </div>
                 </div>
 
                 <div class="md:col-span-2 mt-10">
-                    <button type="submit"
+                    <button type="submit" onclick="this.innerText='Enviando...'; this.style.opacity='0.7';"
                         class="font-f1 tracking-tighter font-bold text-black bg-cr3 hover:bg-cr1 rounded-full text-base md:text-lg px-6 py-3 md:px-8 md:py-3 mt-auto self-start">
                         Enviar postulación
                     </button>
