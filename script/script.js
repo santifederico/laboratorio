@@ -145,6 +145,19 @@ const animacionRepo = {
     delay: 350
 };
 
+// --- DATOS DE LA SECCIÓN BLOG ---
+const animacionSumarse = {
+    targetId: 'anim-sumarse-h2', // Primer elemento de la sección
+    elements: [
+        'anim-sumarse-h2',   // 1. h2
+        'anim-sumarse-parrafo',  // 2. imagen
+        'anim-sumarse-form',
+        //'anim-consultorias-boton'
+        // 3. Div izquierda
+    ],
+    delay: 350
+};
+
 // =======================================================
 // === FUNCIONES MAPA LEAFLET (VERSIÓN FINAL) ===
 // =======================================================
@@ -349,6 +362,13 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
+
+  if (path === "sumarse") {
+    const section = document.querySelector('#sumarse');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
 });
 
 
@@ -367,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
         animacionInvestigacion,
         animacionConsultorias,
         animacionRepo,
+        animacionSumarse,
     ];
 
     const options = {
