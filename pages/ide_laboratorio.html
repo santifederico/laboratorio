@@ -29,7 +29,7 @@
                     },
                     fontFamily: {
                         'f1': ['"Montserrat"', 'sans-serif'],
-                        'f2': ['"Montserrat Alternates"', 'sans-serif'],
+                        'f2': ['"Montserrat"', 'sans-serif'],
                     }
                 }
             }
@@ -51,11 +51,11 @@
         }
 
         .font-f2 {
-            font-family: 'Montserrat Alternates', sans-serif;
+            font-family: 'Montserrat', sans-serif;
         }
 
         #map {
-            height: calc(100vh - 64px);
+            height: 100%;
             width: 100%;
             z-index: 0;
         }
@@ -99,15 +99,14 @@
 
         /* Encabezados de Grupos en Sidebar */
         .layer-group-header {
-            font-size: 0.65rem;
+            font-size: 0.80rem;
             font-weight: 800;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
             color: var(--dark);
-            padding: 1.5rem 0.5rem 0.5rem 0.5rem;
+            padding: 1.25rem 0 0.5rem 0;
             text-transform: uppercase;
-            border-bottom: 2px solid #DAFCE0;
-            /* cr2 */
-            margin-bottom: 1rem;
+            border-bottom: 1px solid #F1F5F9;
+            margin-bottom: 0.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -126,7 +125,7 @@
 
         /* Scrollbar Personalizada */
         ::-webkit-scrollbar {
-            width: 6px;
+            width: 4px;
         }
 
         ::-webkit-scrollbar-track {
@@ -147,6 +146,58 @@
             color: #1D392B;
             box-shadow: 0 4px 6px -1px rgba(13, 223, 114, 0.3);
         }
+
+        /* Sidebar Responsive Configuration - Widened to 30vw */
+        #sidebar {
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 30vw;
+            min-width: 0;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1280px) {
+            #sidebar:not(.collapsed) {
+                width: 420px;
+            }
+        }
+
+        #sidebar.collapsed {
+            width: 0;
+            border-right-width: 0;
+        }
+
+        .sidebar-content-wrapper {
+            width: 30vw;
+            min-width: 420px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 1280px) {
+            .sidebar-content-wrapper {
+                width: 420px;
+            }
+        }
+
+        /* Layer Item Layout - Symmetric with zero extra side padding */
+        .layer-item {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin-bottom: 0.15rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .layer-item:hover {
+            background-color: rgba(218, 252, 224, 0.4);
+        }
+
+        .layer-item.active-layer {
+            background-color: rgba(13, 223, 114, 0.08);
+        }
     </style>
 </head>
 
@@ -165,7 +216,7 @@
             <div class="flex items-center gap-4">
                 <a href="../index.html" class="flex items-center space-x-3 rtl:space-x-reverse" id="logo-mobile-toggle">
                     <img src="../assets/img/logo-color.png" alt="Logo" class="h-7 md:h-9"></a>
-                <h1 class="text-cr2 font-bold text-xl font-f1 tracking-tight hidden sm:block">NODO IDE <span
+                <h1 class="text-cr2 font-bold text-xl font-f1 tracking-tight hidden sm:block uppercase tracking-tighter">NODO IDE <span
                         class="font-light">| LABORATORIO DE LA BRÚJULA</span></h1>
 
             </div>
@@ -186,41 +237,45 @@
     <div class="flex h-[calc(100vh-64px)] overflow-hidden">
         <!-- Sidebar -->
         <aside id="sidebar"
-            class="w-[360px] bg-cr1 border-r border-cr2 transition-transform duration-500 z-[1000] flex flex-col shadow-2xl translate-x-0">
-            <!-- Tabs Container -->
-            <div class="p-4 bg-cr2/20 flex gap-2">
-                <button onclick="setActiveTab('BRÚJULA')" id="tab-brujula"
-                    class="tab-btn flex-1 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active font-f2">BRÚJULA</button>
-                <button onclick="setActiveTab('OBJETOS')" id="tab-objetos"
-                    class="tab-btn flex-1 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 font-f2 text-cr4/50">OBJETOS</button>
-            </div>
-
-            <div class="p-6 flex-1 overflow-y-auto" id="sidebar-scroll">
-                <div class="flex items-center justify-between mb-8 px-1">
-                    <h2 class="font-bold text-2xl text-cr5 font-f2" id="sidebar-title">Derechos</h2>
-                    <span
-                        class="text-[10px] bg-cr2 text-cr4 px-3 py-1 rounded-full font-black uppercase tracking-widest">Local
-                        Host</span>
+            class="bg-cr1 border-r border-slate-200 z-[1000] flex flex-col shadow-2xl">
+            <div class="sidebar-content-wrapper">
+                <!-- Tabs Container - Standardized px-8 -->
+                <div class="px-8 py-6 bg-cr2/10 flex gap-2">
+                    <button onclick="setActiveTab('BRÚJULA')" id="tab-brujula"
+                        class="tab-btn flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active font-f2">BRÚJULA</button>
+                    <button onclick="setActiveTab('OBJETOS')" id="tab-objetos"
+                        class="tab-btn flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 font-f2 text-cr4/50">OBJETOS</button>
                 </div>
 
-                <div id="layer-groups-container" class="space-y-2">
-                    <!-- Grupos y capas inyectadas por JS -->
-                </div>
-            </div>
+                <!-- Content Area - Standardized px-8 -->
+                <div class="px-8 py-6 flex-1 overflow-y-auto" id="sidebar-scroll">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="font-bold text-2xl text-cr5 font-f2" id="sidebar-title">Derechos</h2>
+                        <span
+                            class="text-[9px] bg-slate-50 text-slate-400 px-3 py-1 rounded-full font-black uppercase tracking-widest border border-slate-100">Local
+                            Host</span>
+                    </div>
 
-            <div class="p-5 bg-cr2/30 border-t border-cr2 flex items-center justify-between">
-                <div class="flex flex-col">
-                    <span class="text-[9px] font-black text-cr4/40 uppercase tracking-[0.2em]">Servidor Activo</span>
-                    <span class="text-[11px] text-cr4 font-bold flex items-center gap-2 mt-0.5">
-                        <span class="w-2 h-2 bg-cr3 rounded-full animate-pulse shadow-sm shadow-cr3"></span> Conectado
-                    </span>
+                    <div id="layer-groups-container" class="space-y-1">
+                        <!-- Grupos y capas inyectadas por JS -->
+                    </div>
                 </div>
-                <img src="../assets/img/logo.png" alt="Logo" class="h-7 md:h-9 opacity-80">
+
+                <!-- Footer - Standardized px-8 -->
+                <div class="px-8 py-8 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                    <div class="flex flex-col">
+                        <span class="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em]">Servidor Activo</span>
+                        <span class="text-[10px] text-cr4 font-bold flex items-center gap-2 mt-1">
+                            <span class="w-2 h-2 bg-cr3 rounded-full animate-pulse shadow-sm shadow-cr3"></span> Conectado
+                        </span>
+                    </div>
+                    <img src="../assets/img/logo.png" alt="Logo" class="h-9 opacity-40">
+                </div>
             </div>
         </aside>
 
         <!-- Map -->
-        <main class="flex-1 relative bg-cr2/10">
+        <main class="flex-1 relative bg-cr2/10 overflow-hidden">
             <div id="map"></div>
 
             <!-- Coordinates -->
@@ -290,7 +345,7 @@
                 group: 'VIVIENDA Y SUELO',
                 layers: [
                     {
-                        id: 'vivienda_urb',
+                        id: 'vivienda_urb_1',
                         name: 'Tenencia segura del suelo',
                         workspace: 'ide_laboratorio',
                         layer: 'areas_residenciales',
@@ -299,7 +354,7 @@
                         displayAttributes: ['ID', 'BARRIO', 'ZONA']
                     },
                     {
-                        id: 'vivienda_urb',
+                        id: 'vivienda_urb_2',
                         name: 'Viviendas con materiales permanentes',
                         workspace: 'ide_laboratorio',
                         layer: 'areas_residenciales',
@@ -308,7 +363,7 @@
                         displayAttributes: ['ID', 'BARRIO', 'ZONA']
                     },
                     {
-                        id: 'vivienda_urb',
+                        id: 'vivienda_urb_3',
                         name: 'Viviendas sin hacinamiento',
                         workspace: 'ide_laboratorio',
                         layer: 'areas_residenciales',
@@ -317,7 +372,7 @@
                         displayAttributes: ['ID', 'BARRIO', 'ZONA']
                     },
                     {
-                        id: 'vivienda_urb',
+                        id: 'vivienda_urb_4',
                         name: 'Viviendas con conexión a servicios',
                         workspace: 'ide_laboratorio',
                         layer: 'areas_residenciales',
@@ -326,7 +381,7 @@
                         displayAttributes: ['ID', 'BARRIO', 'ZONA']
                     },
                     {
-                        id: 'vivienda_urb',
+                        id: 'vivienda_urb_5',
                         name: 'Viviendas asequibles',
                         workspace: 'ide_laboratorio',
                         layer: 'areas_residenciales',
@@ -341,7 +396,7 @@
                 group: 'INFRAESTRUCTURA',
                 layers: [
                     {
-                        id: 'agua_red',
+                        id: 'agua_red_1',
                         name: 'Disponibilidad de agua',
                         workspace: 'ide_laboratorio',
                         layer: 'red_agua_potable',
@@ -349,7 +404,7 @@
                         opacity: 0.8
                     },
                     {
-                        id: 'agua_red',
+                        id: 'agua_red_2',
                         name: 'Disponibilidad de saneamiento',
                         workspace: 'ide_laboratorio',
                         layer: 'red_agua_potable',
@@ -357,7 +412,7 @@
                         opacity: 0.8
                     },
                     {
-                        id: 'agua_red',
+                        id: 'agua_red_3',
                         name: 'Disponibilidad de energía',
                         workspace: 'ide_laboratorio',
                         layer: 'red_agua_potable',
@@ -365,7 +420,7 @@
                         opacity: 0.8
                     },
                     {
-                        id: 'agua_red',
+                        id: 'agua_red_4',
                         name: 'infraestructura para la gestión de residuos',
                         workspace: 'ide_laboratorio',
                         layer: 'red_agua_potable',
@@ -373,7 +428,7 @@
                         opacity: 0.8
                     },
                     {
-                        id: 'agua_red',
+                        id: 'agua_red_5',
                         name: 'Disponibilidad de telecomunicaciones',
                         workspace: 'ide_laboratorio',
                         layer: 'red_agua_potable',
@@ -387,7 +442,7 @@
                 group: 'EQUIPAMIENTOS',
                 layers: [
                     {
-                        id: 'com_local',
+                        id: 'equip_1',
                         name: 'Educación',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -396,7 +451,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'equip_2',
                         name: 'Salud',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -405,7 +460,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'equip_3',
                         name: 'Seguridad',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -414,7 +469,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'equip_4',
                         name: 'Equipamiento cultural',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -423,7 +478,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'equip_5',
                         name: 'Equipamiento verde y azul',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -438,7 +493,7 @@
                 group: 'ACCESIBILIDAD',
                 layers: [
                     {
-                        id: 'com_local',
+                        id: 'acc_1',
                         name: 'Vías y aceras adecuadas',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -447,7 +502,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'acc_2',
                         name: 'Posiblidad de acceso de ambulancias y polícia',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -456,7 +511,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'acc_3',
                         name: 'Servicio de transporte de corta distancia',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -465,7 +520,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'acc_4',
                         name: 'Servicio de transporte interregional',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -474,7 +529,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'acc_5',
                         name: 'Red de caminos rurales adecuada',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -489,7 +544,7 @@
                 group: 'DESARROLLO LOCAL',
                 layers: [
                     {
-                        id: 'com_local',
+                        id: 'des_1',
                         name: 'Actividad comercial local',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -498,7 +553,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'des_2',
                         name: 'Actividad productiva local',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -507,7 +562,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'des_3',
                         name: 'Empleo y posibilidades de generación de ingresos',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -516,7 +571,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'des_4',
                         name: 'Ingresos suficientes con capacidad de ahorro',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -525,7 +580,7 @@
                         displayAttributes: ['comercio', 'direccion', 'rubro']
                     },
                     {
-                        id: 'com_local',
+                        id: 'des_5',
                         name: 'Mecanismos de prevención de desastres y resiliencia',
                         workspace: 'ide_laboratorio',
                         layer: 'comercio_distritos',
@@ -585,7 +640,7 @@
                 group: 'TRANSPORTE',
                 layers: [
                     {
-                        id: 'red_vial',
+                        id: 'red_vial_obj',
                         name: 'Red Vial',
                         workspace: 'ide_laboratorio',
                         layer: '030201_red_vial',
@@ -594,7 +649,7 @@
                         displayAttributes: ['nombre', 'tipo_calle', 'material']
                     },
                     {
-                        id: 'ferrocarriles',
+                        id: 'ferrocarriles_obj',
                         name: 'Red Ferroviaria',
                         workspace: 'ide_laboratorio',
                         layer: 'vias_ferreas',
@@ -602,7 +657,7 @@
                         opacity: 0.9
                     },
                     {
-                        id: 'paradas_colectivo',
+                        id: 'paradas_colectivo_obj',
                         name: 'Paradas de Colectivo',
                         workspace: 'ide_laboratorio',
                         layer: 'transporte_paradas',
@@ -631,25 +686,25 @@
         const argenmapGris = L.tileLayer('https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/mapabase_gris@EPSG%3A3857@png/{z}/{x}/{-y}.png', {
             tms: true, minZoom: 1, maxZoom: 20
         });
-
+        /*
         const argenmapOscuro = L.tileLayer('https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/argenmap_oscuro@EPSG%3A3857@png/{z}/{x}/{-y}.png', {
             tms: true, minZoom: 1, maxZoom: 20
         });
-
+        */
         const argenmapTopo = L.tileLayer('https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/mapabase_topo@EPSG%3A3857@png/{z}/{x}/{-y}.png', {
             tms: true, minZoom: 1, maxZoom: 20
         });
 
-        const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+        /* const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'); */
         const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}');
 
         const baseLayers = {
-            "<span class='text-xs font-bold text-cr5'>Argenmap Color</span>": argenmap,
-            "<span class='text-xs font-bold text-cr5'>Argenmap Gris</span>": argenmapGris,
-            "<span class='text-xs font-bold text-cr5'>Argenmap Oscuro</span>": argenmapOscuro,
-            "<span class='text-xs font-bold text-cr5'>Argenmap Topo</span>": argenmapTopo,
-            "<span class='text-xs font-bold text-cr5'>OpenStreetMap</span>": osm,
-            "<span class='text-xs font-bold text-cr5'>Satélite</span>": satellite
+            "<span class='text-xs font-bold text-cr5'>Base color</span>": argenmap,
+            "<span class='text-xs font-bold text-cr5'>Base gris</span>": argenmapGris,
+            /* "<span class='text-xs font-bold text-cr5'>Argenmap Oscuro</span>": argenmapOscuro, */
+            "<span class='text-xs font-bold text-cr5'>Base topográfica</span>": argenmapTopo,
+            /* "<span class='text-xs font-bold text-cr5'>OpenStreetMap</span>": osm, */
+            "<span class='text-xs font-bold text-cr5'>Base satelital</span>": satellite
         };
 
         L.control.layers(baseLayers, {}, { position: 'topright' }).addTo(map);
@@ -672,7 +727,7 @@
 
         document.getElementById('zIn').onclick = (e) => { e.preventDefault(); map.zoomIn(); };
         document.getElementById('zOut').onclick = (e) => { e.preventDefault(); map.zoomOut(); };
-        document.getElementById('zHome').onclick = (e) => { e.preventDefault(); map.setView([-34.6037, -58.3816], 12); };
+        document.getElementById('zHome').onclick = (e) => { e.preventDefault(); map.setView([-26.753, -66.294], 9); };
 
         // --- GESTIÓN DE CAPAS WMS ---
         const activeWmsLayers = {};
@@ -752,7 +807,7 @@
                 if (group.tab !== currentTab) return;
 
                 const groupSection = document.createElement('div');
-                groupSection.className = "mb-6 animate-in fade-in slide-in-from-left-2 duration-300";
+                groupSection.className = "mb-4 animate-in fade-in slide-in-from-left-2 duration-300";
 
                 const activeCount = group.layers.filter(l => l.visible).length;
                 const counterClass = activeCount > 0 ? '' : 'hidden';
@@ -767,30 +822,27 @@
                 group.layers.forEach(layer => {
                     const card = document.createElement('div');
                     const isActive = layer.visible;
-                    const cardStyle = isActive
-                        ? 'p-5 mb-3 rounded-2xl border-2 transition-all duration-500 bg-cr2/40 border-cr3 shadow-2xl shadow-cr3/10'
-                        : 'p-3 mb-3 rounded-2xl border-2 transition-all duration-500 bg-cr1 border-cr2 hover:border-cr3/30 hover:shadow-xl hover:shadow-cr2/50 group/card cursor-default';
-
-                    card.className = cardStyle;
+                    
+                    card.className = `layer-item ${isActive ? 'active-layer' : ''}`;
                     card.id = `card-${layer.id}`;
                     card.innerHTML = `
-                        <div class="flex items-start gap-4">
-                            <div class="pt-1">
-                                <input type="checkbox" id="check-${layer.id}" ${layer.visible ? 'checked' : ''} class="w-5 h-5 rounded-lg border-cr2 text-cr3 focus:ring-cr3 cursor-pointer transition-all shadow-sm">
+                        <div class="flex items-start gap-4 w-full py-1.5">
+                            <div class="pt-0.5 flex-shrink-0">
+                                <input type="checkbox" id="check-${layer.id}" ${layer.visible ? 'checked' : ''} class="w-4 h-4 rounded border-slate-300 text-cr3 focus:ring-cr3 cursor-pointer transition-all">
                             </div>
-                            <div class="flex-1 overflow-hidden">
-                                <label for="check-${layer.id}" class="text-[14px] font-bold text-cr5 block cursor-pointer select-none leading-snug group-hover/card:text-cr4 transition-colors">${layer.name}</label>
+                            <div class="flex-1 min-w-0">
+                                <label for="check-${layer.id}" class="text-[13px] font-semibold text-cr5 block cursor-pointer select-none leading-snug hover:text-cr4 transition-colors break-words">${layer.name}</label>
                                 
-                                <div id="details-${layer.id}" class="${layer.visible ? '' : 'hidden'} mt-4 animate-in fade-in slide-in-from-top-2 duration-300">
-                                    <div class="flex items-center gap-2 opacity-40 mb-4 bg-cr2/50 p-2 rounded-xl">
-                                        <svg class="w-3 h-3 text-cr4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                                        <span class="text-[9px] font-black uppercase tracking-widest text-cr4 truncate">${layer.workspace}:${layer.layer}</span>
+                                <div id="details-${layer.id}" class="${layer.visible ? '' : 'hidden'} mt-3 animate-in fade-in slide-in-from-top-1 duration-200">
+                                    <div class="flex items-center gap-2 opacity-50 mb-2 bg-slate-100 p-1.5 rounded-lg border border-slate-200">
+                                        <svg class="w-3 h-3 text-cr4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                        <span class="text-[8px] font-black uppercase tracking-widest text-cr4 truncate">${layer.workspace}:${layer.layer}</span>
                                     </div>
-                                    <div class="flex justify-between items-center mb-2 px-1">
-                                        <span class="text-[9px] font-black text-cr4/40 uppercase tracking-widest">Opacidad</span>
-                                        <span id="label-${layer.id}" class="text-[10px] font-black text-cr5 bg-cr3 px-2 py-0.5 rounded-lg shadow-sm">${Math.round(layer.opacity * 100)}%</span>
+                                    <div class="flex justify-between items-center mb-1.5 px-0.5">
+                                        <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Opacidad</span>
+                                        <span id="label-${layer.id}" class="text-[9px] font-black text-cr5 bg-cr3/20 px-1.5 py-0.5 rounded shadow-sm">${Math.round(layer.opacity * 100)}%</span>
                                     </div>
-                                    <input type="range" min="0" max="1" step="0.01" value="${layer.opacity}" class="w-full h-1.5 bg-cr2 rounded-full appearance-none cursor-pointer accent-cr3 hover:accent-cr4 transition-all">
+                                    <input type="range" min="0" max="1" step="0.01" value="${layer.opacity}" class="w-full h-1 bg-slate-200 rounded-full appearance-none cursor-pointer accent-cr3 hover:accent-cr4 transition-all">
                                 </div>
                             </div>
                         </div>
@@ -806,10 +858,10 @@
                         layer.visible = e.target.checked;
                         if (layer.visible) {
                             details.classList.remove('hidden');
-                            card.className = 'p-5 mb-3 rounded-2xl border-2 transition-all duration-500 bg-cr2/40 border-cr3 shadow-2xl shadow-cr3/10';
+                            card.classList.add('active-layer');
                         } else {
                             details.classList.add('hidden');
-                            card.className = 'p-3 mb-3 rounded-2xl border-2 transition-all duration-500 bg-cr1 border-cr2 hover:border-cr3/30 hover:shadow-xl hover:shadow-cr2/50 group/card cursor-default';
+                            card.classList.remove('active-layer');
                         }
                         syncWmsLayer(layer);
                         updateGroupCounter(groupIndex);
@@ -827,8 +879,14 @@
 
         // --- INTERACCIONES MAPA ---
         document.getElementById('toggleSidebar').onclick = () => {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full');
-            setTimeout(() => map.invalidateSize(), 300);
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+            
+            const interval = setInterval(() => map.invalidateSize(), 16);
+            setTimeout(() => {
+                clearInterval(interval);
+                map.invalidateSize();
+            }, 550);
         };
 
         map.on('mousemove', (e) => {
@@ -895,5 +953,4 @@
         renderSidebar();
     </script>
 </body>
-
 </html>
