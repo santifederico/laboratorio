@@ -175,7 +175,7 @@
             flex-direction: column;
             overflow: hidden;
         }
-        
+
         @media (max-width: 1280px) {
             .sidebar-content-wrapper {
                 width: 420px;
@@ -190,7 +190,7 @@
             display: flex;
             align-items: flex-start;
         }
-        
+
         .layer-item:hover {
             background-color: rgba(218, 252, 224, 0.4);
         }
@@ -216,8 +216,9 @@
             <div class="flex items-center gap-4">
                 <a href="../index.html" class="flex items-center space-x-3 rtl:space-x-reverse" id="logo-mobile-toggle">
                     <img src="../assets/img/logo-color.png" alt="Logo" class="h-7 md:h-9"></a>
-                <h1 class="text-cr2 font-bold text-xl font-f1 tracking-tight hidden sm:block uppercase tracking-tighter">NODO IDE <span
-                        class="font-light">| LABORATORIO DE LA BRÚJULA</span></h1>
+                <h1
+                    class="text-cr2 font-bold text-xl font-f1 tracking-tight hidden sm:block uppercase tracking-tighter">
+                    NODO IDE <span class="font-light">| LABORATORIO DE LA BRÚJULA</span></h1>
 
             </div>
         </div>
@@ -236,8 +237,7 @@
 
     <div class="flex h-[calc(100vh-64px)] overflow-hidden">
         <!-- Sidebar -->
-        <aside id="sidebar"
-            class="bg-cr1 border-r border-slate-200 z-[1000] flex flex-col shadow-2xl">
+        <aside id="sidebar" class="bg-cr1 border-r border-slate-200 z-[1000] flex flex-col shadow-2xl">
             <div class="sidebar-content-wrapper">
                 <!-- Tabs Container - Standardized px-8 -->
                 <div class="px-8 py-6 bg-cr2/10 flex gap-2">
@@ -264,9 +264,11 @@
                 <!-- Footer - Standardized px-8 -->
                 <div class="px-8 py-8 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                     <div class="flex flex-col">
-                        <span class="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em]">Servidor Activo</span>
+                        <span class="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em]">Servidor
+                            Activo</span>
                         <span class="text-[10px] text-cr4 font-bold flex items-center gap-2 mt-1">
-                            <span class="w-2 h-2 bg-cr3 rounded-full animate-pulse shadow-sm shadow-cr3"></span> Conectado
+                            <span class="w-2 h-2 bg-cr3 rounded-full animate-pulse shadow-sm shadow-cr3"></span>
+                            Conectado
                         </span>
                     </div>
                     <img src="../assets/img/logo.png" alt="Logo" class="h-9 opacity-40">
@@ -339,6 +341,22 @@
         const GEOSERVER_URL = "https://geoservicios.laboratoriobrujula.com.ar/geoserver/wms";
         let currentTab = 'BRÚJULA';
 
+        // --- ALIAS DE CAMPOS (POPUPS) ---
+        const FIELD_ALIASES = {
+            'cod': 'Código',
+            'municipio': 'Municipio',
+            'd-a1': 'Derechos',
+            'os-a1': 'Iniciativa privada',
+            'op-a1': 'Obra pública',
+            'n-a1': 'Normas',
+
+            // ejemplos objetos
+            'fna': 'Nombre',
+            'ges': 'Gestión',
+            'nen': 'Nivel educativo',
+            'nam': 'Nombre'
+        };
+
         const LAYERS_CONFIG = [
             {
                 tab: 'BRÚJULA',
@@ -346,12 +364,12 @@
                 layers: [
                     {
                         id: 'vivienda_urb_1',
-                        name: 'Tenencia segura del suelo',
+                        name: 'Tenencia segura del suelo (OK)',
                         workspace: 'ide_laboratorio',
-                        layer: 'areas_residenciales',
+                        layer: 'santa-maria_brujula',
                         visible: false,
                         opacity: 0.8,
-                        displayAttributes: ['ID', 'BARRIO', 'ZONA']
+                        displayAttributes: ['cod', 'municipio', 'd-a1', 'os-a1', 'op-a1', 'n-a1']
                     },
                     {
                         id: 'vivienda_urb_2',
@@ -596,20 +614,13 @@
                 group: 'INDUSTRIA Y SERVICIOS',
                 layers: [
                     {
-                        id: 'parques_ind',
-                        name: 'Parques Industriales',
+                        id: 'central_electrica_obj',
+                        name: 'Central eléctrica',
                         workspace: 'ide_laboratorio',
-                        layer: 'parques_industriales',
+                        layer: 'santa-maria_central_electrica',
                         visible: false,
-                        opacity: 0.8
-                    },
-                    {
-                        id: 'servicios_exp',
-                        name: 'Nodos de Servicios',
-                        workspace: 'ide_laboratorio',
-                        layer: 'servicios_nodos',
-                        visible: false,
-                        opacity: 0.8
+                        opacity: 0.9,
+                        displayAttributes: ['fna']
                     }
                 ]
             },
@@ -621,17 +632,19 @@
                         id: 'educacion_ide',
                         name: 'Establecimientos Educativos',
                         workspace: 'ide_laboratorio',
-                        layer: 'escuelas_poligonos',
+                        layer: 'santa-maria_establecimiento_educativo',
                         visible: false,
-                        opacity: 0.8
+                        opacity: 0.8,
+                        displayAttributes: ['fna', 'ges', 'nen']
                     },
                     {
                         id: 'salud_ide',
-                        name: 'Centros de Salud',
+                        name: 'Edificio de salud',
                         workspace: 'ide_laboratorio',
-                        layer: 'centros_salud',
+                        layer: 'santa-maria_edificio_de_salud',
                         visible: false,
-                        opacity: 0.8
+                        opacity: 0.8,
+                        displayAttributes: ['fna']
                     }
                 ]
             },
@@ -640,29 +653,46 @@
                 group: 'TRANSPORTE',
                 layers: [
                     {
-                        id: 'red_vial_obj',
-                        name: 'Red Vial',
+                        id: 'aerodormo_obj',
+                        name: 'Aeródromo',
                         workspace: 'ide_laboratorio',
-                        layer: '030201_red_vial',
+                        layer: 'santa-maria_aerodromo',
                         visible: false,
                         opacity: 0.9,
-                        displayAttributes: ['nombre', 'tipo_calle', 'material']
+                        displayAttributes: ['fna']
                     },
                     {
-                        id: 'ferrocarriles_obj',
-                        name: 'Red Ferroviaria',
+                        id: 'estacion_omnibus_obj',
+                        name: 'Terminal de ómnibus',
                         workspace: 'ide_laboratorio',
-                        layer: 'vias_ferreas',
+                        layer: 'santa-maria_estacion_de_omnibus',
                         visible: false,
-                        opacity: 0.9
+                        opacity: 0.7,
+                        displayAttributes: ['nam']
+                    }
+                ]
+            },
+            {
+                tab: 'OBJETOS',
+                group: 'DEMARCACIÓN',
+                layers: [
+                    {
+                        id: 'gobierno_local_obj',
+                        name: 'Gobierno local',
+                        workspace: 'ide_laboratorio',
+                        layer: 'santa-maria_gobierno_local',
+                        visible: false,
+                        opacity: 0.9,
+                        displayAttributes: ['fna']
                     },
                     {
-                        id: 'paradas_colectivo_obj',
-                        name: 'Paradas de Colectivo',
+                        id: 'departamento_obj',
+                        name: 'Departamento',
                         workspace: 'ide_laboratorio',
-                        layer: 'transporte_paradas',
+                        layer: 'santa-maria_departamento',
                         visible: false,
-                        opacity: 0.7
+                        opacity: 0.9,
+                        displayAttributes: ['fna']
                     }
                 ]
             }
@@ -822,7 +852,7 @@
                 group.layers.forEach(layer => {
                     const card = document.createElement('div');
                     const isActive = layer.visible;
-                    
+
                     card.className = `layer-item ${isActive ? 'active-layer' : ''}`;
                     card.id = `card-${layer.id}`;
                     card.innerHTML = `
@@ -881,7 +911,7 @@
         document.getElementById('toggleSidebar').onclick = () => {
             const sidebar = document.getElementById('sidebar');
             sidebar.classList.toggle('collapsed');
-            
+
             const interval = setInterval(() => map.invalidateSize(), 16);
             setTimeout(() => {
                 clearInterval(interval);
@@ -927,10 +957,16 @@
 
                         displayKeys.forEach(k => {
                             if (props[k] !== undefined) {
+                                const label = FIELD_ALIASES[k] || k;
+
                                 popupHtml += `
                                     <tr class="hover:bg-cr2/30 transition-colors">
-                                        <td class="py-3 pr-4 font-black text-cr4/40 uppercase text-[9px] tracking-wider align-top">${k}</td>
-                                        <td class="py-3 text-cr5 font-bold text-right">${props[k]}</td>
+                                        <td class="py-3 pr-4 font-black text-cr4/40 uppercase text-[9px] tracking-wider align-top">
+                                            ${label}
+                                        </td>
+                                        <td class="py-3 text-cr5 font-bold text-right">
+                                            ${props[k]}
+                                        </td>
                                     </tr>`;
                             }
                         });
@@ -953,4 +989,5 @@
         renderSidebar();
     </script>
 </body>
+
 </html>
