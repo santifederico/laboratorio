@@ -50,6 +50,10 @@
             font-family: 'Montserrat', sans-serif;
         }
 
+        header {
+            padding-top: env(safe-area-inset-top);
+        }
+
         .font-f2 {
             font-family: 'Montserrat', sans-serif;
         }
@@ -182,6 +186,12 @@
             }
         }
 
+        @media (max-width: 640px) {
+            .leaflet-top.leaflet-right {
+                margin-top: env(safe-area-inset-top);
+            }
+        }
+
         /* Layer Item Layout - Symmetric with zero extra side padding */
         .layer-item {
             transition: all 0.3s ease;
@@ -198,13 +208,20 @@
         .layer-item.active-layer {
             background-color: rgba(13, 223, 114, 0.08);
         }
+
+        /* === SAFE VIEWPORT HEIGHT FIX (mobile) === */
+        @supports (height: 100svh) {
+            #ide-laboratorio {
+                height: calc(100svh - 64px - env(safe-area-inset-top));
+            }
+        }
     </style>
 </head>
 
 <body class="bg-cr1 overflow-hidden text-cr6 font-f1">
 
     <!-- Navbar -->
-    <header class="h-16 flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5">
+    <header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5 h-16">
         <div class="flex items-center gap-5">
             <button id="toggleSidebar"
                 class="p-2.5 hover:bg-cr3/20 rounded-2xl text-cr1 transition-all active:scale-90 border border-white/10">
@@ -235,7 +252,7 @@
         </div>
     </header>
 
-    <div id="ide-laboratorio" class="flex h-[calc(100vh-64px)] overflow-hidden">
+    <div id="ide-laboratorio" class="flex overflow-hidden">
         <!-- Sidebar -->
         <aside id="sidebar" class="bg-cr1 border-r border-slate-200 z-[1000] flex flex-col shadow-2xl">
             <div class="sidebar-content-wrapper">
@@ -341,21 +358,42 @@
         const GEOSERVER_URL = "https://geoservicios.laboratoriobrujula.com.ar/geoserver/wms";
         let currentTab = 'BRÚJULA';
 
-        // --- ALIAS DE CAMPOS (POPUPS) ---
+        // --- ALIAS EXACTOS (si algún campo necesita override puntual) ---
         const FIELD_ALIASES = {
-            'cod': 'Código',
-            'municipio': 'Municipio',
-            'd-a1': 'Derechos',
-            'os-a1': 'Iniciativa privada',
-            'op-a1': 'Obra pública',
-            'n-a1': 'Normas',
+            cod: 'Código',
+            municipio: 'Municipio',
 
-            // ejemplos objetos
-            'fna': 'Nombre',
-            'ges': 'Gestión',
-            'nen': 'Nivel educativo',
-            'nam': 'Nombre'
+            // objetos
+            fna: 'Nombre',
+            ges: 'Gestión',
+            nen: 'Nivel educativo',
+            nam: 'Nombre'
         };
+
+        // --- ALIAS POR PREFIJO ---
+        const FIELD_PREFIX_ALIASES = {
+            'd-': 'Derechos',
+            'os-': 'Iniciativa privada',
+            'op-': 'Obra pública',
+            'n-': 'Normas'
+        };
+
+        function getFieldLabel(fieldName) {
+            // Alias exacto tiene prioridad
+            if (FIELD_ALIASES[fieldName]) {
+                return FIELD_ALIASES[fieldName];
+            }
+
+            // Alias por prefijo
+            for (const prefix in FIELD_PREFIX_ALIASES) {
+                if (fieldName.startsWith(prefix)) {
+                    return FIELD_PREFIX_ALIASES[prefix];
+                }
+            }
+
+            // Fallback
+            return fieldName;
+        }
 
         const LAYERS_CONFIG = [
             {
@@ -363,49 +401,54 @@
                 group: 'VIVIENDA Y SUELO',
                 layers: [
                     {
-                        id: 'vivienda_urb_1',
-                        name: 'Tenencia segura del suelo (OK)',
+                        id: 'tenencia_segura',
+                        name: 'Tenencia segura del suelo',
                         workspace: 'ide_laboratorio',
                         layer: 'santa-maria_brujula',
+                        style: 'brujula-d-a1',
                         visible: false,
                         opacity: 0.8,
                         displayAttributes: ['cod', 'municipio', 'd-a1', 'os-a1', 'op-a1', 'n-a1']
                     },
                     {
-                        id: 'vivienda_urb_2',
+                        id: 'materiales_permanentes',
                         name: 'Viviendas con materiales permanentes',
                         workspace: 'ide_laboratorio',
-                        layer: 'areas_residenciales',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-a2',
                         visible: false,
                         opacity: 0.8,
-                        displayAttributes: ['ID', 'BARRIO', 'ZONA']
+                        displayAttributes: ['cod', 'municipio', 'd-a2', 'os-a2', 'op-a2', 'n-a2']
                     },
                     {
-                        id: 'vivienda_urb_3',
+                        id: 'vivienda_hacinamiento',
                         name: 'Viviendas sin hacinamiento',
                         workspace: 'ide_laboratorio',
-                        layer: 'areas_residenciales',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-a3',
                         visible: false,
                         opacity: 0.8,
-                        displayAttributes: ['ID', 'BARRIO', 'ZONA']
+                        displayAttributes: ['cod', 'municipio', 'd-a3', 'os-a3', 'op-a3', 'n-a3']
                     },
                     {
-                        id: 'vivienda_urb_4',
+                        id: 'conexion_servicios',
                         name: 'Viviendas con conexión a servicios',
                         workspace: 'ide_laboratorio',
-                        layer: 'areas_residenciales',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-a4',
                         visible: false,
                         opacity: 0.8,
-                        displayAttributes: ['ID', 'BARRIO', 'ZONA']
+                        displayAttributes: ['cod', 'municipio', 'd-a4', 'os-a4', 'op-a4', 'n-a4']
                     },
                     {
-                        id: 'vivienda_urb_5',
+                        id: 'vivienda_asequible',
                         name: 'Viviendas asequibles',
                         workspace: 'ide_laboratorio',
-                        layer: 'areas_residenciales',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-a5',
                         visible: false,
                         opacity: 0.8,
-                        displayAttributes: ['ID', 'BARRIO', 'ZONA']
+                        displayAttributes: ['cod', 'municipio', 'd-a5', 'os-a5', 'op-a5', 'n-a5']
                     }
                 ]
             },
@@ -414,44 +457,54 @@
                 group: 'INFRAESTRUCTURA',
                 layers: [
                     {
-                        id: 'agua_red_1',
+                        id: 'disponibilidad_agua',
                         name: 'Disponibilidad de agua',
                         workspace: 'ide_laboratorio',
-                        layer: 'red_agua_potable',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-b1',
                         visible: false,
-                        opacity: 0.8
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-b1', 'os-b1', 'op-b1', 'n-b1']
                     },
                     {
-                        id: 'agua_red_2',
+                        id: 'disponibilidad_saneamiento',
                         name: 'Disponibilidad de saneamiento',
                         workspace: 'ide_laboratorio',
-                        layer: 'red_agua_potable',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-b2',
                         visible: false,
-                        opacity: 0.8
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-b2', 'os-b2', 'op-b2', 'n-b2']
                     },
                     {
-                        id: 'agua_red_3',
+                        id: 'disponiblidad_energia',
                         name: 'Disponibilidad de energía',
                         workspace: 'ide_laboratorio',
-                        layer: 'red_agua_potable',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-b3',
                         visible: false,
-                        opacity: 0.8
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-b3', 'os-b3', 'op-b3', 'n-b3']
                     },
                     {
-                        id: 'agua_red_4',
+                        id: 'gestion_residuos',
                         name: 'infraestructura para la gestión de residuos',
                         workspace: 'ide_laboratorio',
-                        layer: 'red_agua_potable',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-b4',
                         visible: false,
-                        opacity: 0.8
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-b4', 'os-b4', 'op-b4', 'n-b4']
                     },
                     {
-                        id: 'agua_red_5',
+                        id: 'disponibilidad_telecomunicaciones',
                         name: 'Disponibilidad de telecomunicaciones',
                         workspace: 'ide_laboratorio',
-                        layer: 'red_agua_potable',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-b5',
                         visible: false,
-                        opacity: 0.8
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-b5', 'os-b5', 'op-b5', 'n-b5']
                     },
                 ]
             },
@@ -460,49 +513,54 @@
                 group: 'EQUIPAMIENTOS',
                 layers: [
                     {
-                        id: 'equip_1',
+                        id: 'educacion',
                         name: 'Educación',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-c1',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-c1', 'os-c1', 'op-c1', 'n-c1']
                     },
                     {
-                        id: 'equip_2',
+                        id: 'salud',
                         name: 'Salud',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-c2',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-c2', 'os-c2', 'op-c2', 'n-c2']
                     },
                     {
-                        id: 'equip_3',
+                        id: 'seguridad',
                         name: 'Seguridad',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-c3',
                         visible: false,
                         opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        displayAttributes: ['cod', 'municipio', 'd-c3', 'os-c3', 'op-c3', 'n-c3']
                     },
                     {
-                        id: 'equip_4',
+                        id: 'equipamiento_cultural',
                         name: 'Equipamiento cultural',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-c4',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-c4', 'os-c4', 'op-c4', 'n-c4']
                     },
                     {
-                        id: 'equip_5',
+                        id: 'verde_azul',
                         name: 'Equipamiento verde y azul',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-c5',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-c5', 'os-c5', 'op-c5', 'n-c5']
                     }
                 ]
             },
@@ -511,49 +569,54 @@
                 group: 'ACCESIBILIDAD',
                 layers: [
                     {
-                        id: 'acc_1',
+                        id: 'vias_aceras',
                         name: 'Vías y aceras adecuadas',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-d1',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-d1', 'os-d1', 'op-d1', 'n-d1']
                     },
                     {
-                        id: 'acc_2',
+                        id: 'acceso_emergencia',
                         name: 'Posiblidad de acceso de ambulancias y polícia',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-d2',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-d2', 'os-d2', 'op-d2', 'n-d2']
                     },
                     {
-                        id: 'acc_3',
+                        id: 'transporte_local',
                         name: 'Servicio de transporte de corta distancia',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-d3',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-d3', 'os-d3', 'op-d3', 'n-d3']
                     },
                     {
-                        id: 'acc_4',
+                        id: 'transporte_regional',
                         name: 'Servicio de transporte interregional',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-d4',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-d4', 'os-d4', 'op-d4', 'n-d4']
                     },
                     {
-                        id: 'acc_5',
+                        id: 'caminos_rurales',
                         name: 'Red de caminos rurales adecuada',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-d5',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-d5', 'os-d5', 'op-d5', 'n-d5']
                     }
                 ]
             },
@@ -562,49 +625,70 @@
                 group: 'DESARROLLO LOCAL',
                 layers: [
                     {
-                        id: 'des_1',
+                        id: 'comercio_local',
                         name: 'Actividad comercial local',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-e1',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-e1', 'os-e1', 'op-e1', 'n-e1']
                     },
                     {
-                        id: 'des_2',
+                        id: 'produccion_local',
                         name: 'Actividad productiva local',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-e2',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-e1', 'os-e1', 'op-e1', 'n-e1']
                     },
                     {
-                        id: 'des_3',
+                        id: 'empleo',
                         name: 'Empleo y posibilidades de generación de ingresos',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-e3',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-e3', 'os-e3', 'op-e3', 'n-e3']
                     },
                     {
-                        id: 'des_4',
+                        id: 'ingresos',
                         name: 'Ingresos suficientes con capacidad de ahorro',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-e4',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-e4', 'os-e4', 'op-e4', 'n-e4']
                     },
                     {
-                        id: 'des_5',
+                        id: 'prevencion_desastres',
                         name: 'Mecanismos de prevención de desastres y resiliencia',
                         workspace: 'ide_laboratorio',
-                        layer: 'comercio_distritos',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-e5',
                         visible: false,
-                        opacity: 0.7,
-                        displayAttributes: ['comercio', 'direccion', 'rubro']
+                        opacity: 0.8,
+                        displayAttributes: ['cod', 'municipio', 'd-e5', 'os-e5', 'op-e5', 'n-e5']
+                    }
+                ]
+            },
+            {
+                tab: 'BRÚJULA',
+                group: 'CONSOLIDADO',
+                layers: [
+                    {
+                        id: 'consolidado',
+                        name: 'Puntaje total',
+                        workspace: 'ide_laboratorio',
+                        layer: 'santa-maria_brujula',
+                        style: 'brujula-d-f1',
+                        visible: false,
+                        opacity: 1,
+                        displayAttributes: ['cod', 'municipio', 'd-f1', 'os-f1', 'op-f1', 'n-f1']
                     }
                 ]
             },
@@ -770,6 +854,7 @@
                 if (!activeWmsLayers[key]) {
                     activeWmsLayers[key] = L.tileLayer.wms(GEOSERVER_URL, {
                         layers: fullPath,
+                        styles: lCfg.style || '',   // 👈 ACÁ
                         format: 'image/png',
                         transparent: true,
                         version: '1.1.1',
@@ -957,7 +1042,7 @@
 
                         displayKeys.forEach(k => {
                             if (props[k] !== undefined) {
-                                const label = FIELD_ALIASES[k] || k;
+                                const label = getFieldLabel(k);
 
                                 popupHtml += `
                                     <tr class="hover:bg-cr2/30 transition-colors">
