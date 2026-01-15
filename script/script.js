@@ -375,6 +375,12 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
+  if (path === "ide-laboratorio") {
+    const section = document.querySelector('#ide-laboratorio');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+    }
 });
 
 
