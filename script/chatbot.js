@@ -1,5 +1,10 @@
+// VALIDACIÓN DE ACCESO INMEDIATA
+const authKey = localStorage.getItem('lab_auth');
+if (!authKey) {
+    window.location.href = 'login.html';
+}
+
 // Configuración de la conexión
-// Reemplazamos el localhost por tu túnel de Cloudflare
 const BASE_URL = "https://chatbot.laboratoriobrujula.com.ar";
 
 // State management
@@ -25,6 +30,16 @@ const summaryContainer = document.getElementById('summary-container');
 const summaryText = document.getElementById('summary-text');
 const emptyState = document.getElementById('empty-state');
 
+// Función auxiliar para manejar sesiones inválidas
+const handleAuthError = (response) => {
+    if (response.status === 401) {
+        localStorage.removeItem('lab_auth');
+        window.location.href = 'login.html';
+        return true;
+    }
+    return false;
+};
+
 const updateUI = () => {
     if (sidebar) {
         sidebar.style.width = isSidebarOpen ? '320px' : '0px';
@@ -45,7 +60,6 @@ const updateUI = () => {
 
 const renderDocumentList = () => {
     if (!docListContainer) return;
-
     if (documents.length === 0) {
         docListContainer.innerHTML = `
             <div class="text-center py-8">
@@ -84,19 +98,16 @@ const removeDocument = (id) => {
 const appendMessage = (msg) => {
     if (emptyState) emptyState.style.display = 'none';
     if (!chatContainer) return;
-
     const div = document.createElement('div');
     div.className = `flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`;
-
     div.innerHTML = `
         <div class="max-w-[85%] md:max-w-[75%] rounded-2xl p-4 shadow-sm ${msg.role === 'user'
-            ? 'bg-cr4 text-white' // Cambiado a verde oscuro cr4 para consistencia con tu diseño
+            ? 'bg-cr4 text-white' 
             : 'bg-white border border-slate-200 text-slate-800'
         }">
             <div class="text-sm leading-relaxed whitespace-pre-wrap">${msg.text}</div>
         </div>
     `;
-
     chatContainer.appendChild(div);
     chatContainer.scrollTop = chatContainer.scrollHeight;
 };
@@ -104,7 +115,6 @@ const appendMessage = (msg) => {
 const handleFiles = async (e) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
-
     if (indexingLoader) indexingLoader.classList.remove('hidden');
 
     for (const file of Array.from(files)) {
@@ -112,11 +122,13 @@ const handleFiles = async (e) => {
         formData.append('file', file);
 
         try {
-            // URL actualizada al túnel
             const response = await fetch(`${BASE_URL}/api/upload`, {
                 method: 'POST',
+                headers: { 'X-Auth-Token': authKey },
                 body: formData
             });
+
+            if (handleAuthError(response)) return;
 
             if (response.ok) {
                 documents.push({
@@ -138,14 +150,18 @@ const handleFiles = async (e) => {
 const generateAutoSummary = async () => {
     if (documents.length === 0) return;
     try {
-        // URL actualizada al túnel
         const res = await fetch(`${BASE_URL}/api/chat`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 
+                'Content-Type': 'application/json',
+                'X-Auth-Token': authKey
+            },
             body: JSON.stringify({ prompt: "Resume brevemente de qué tratan los documentos cargados en 2 líneas." })
         });
-        const data = await res.json();
 
+        if (handleAuthError(res)) return;
+
+        const data = await res.json();
         if (summaryContainer && summaryText) {
             summaryContainer.classList.remove('hidden');
             summaryText.textContent = data.response || "Análisis completado.";
@@ -166,15 +182,18 @@ const sendMessage = async (e) => {
     updateUI();
 
     try {
-        // URL actualizada al túnel
         const res = await fetch(`${BASE_URL}/api/chat`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 
+                'Content-Type': 'application/json',
+                'X-Auth-Token': authKey
+            },
             body: JSON.stringify({ prompt: prompt })
         });
 
-        if (!res.ok) throw new Error("Error en el servidor");
+        if (handleAuthError(res)) return;
 
+        if (!res.ok) throw new Error("Error en el servidor");
         const data = await res.json();
 
         appendMessage({
@@ -184,7 +203,10 @@ const sendMessage = async (e) => {
         });
     } catch (err) {
         console.error("Error al enviar mensaje:", err);
-        appendMessage({ role: 'assistant', text: "Lo siento, hubo un error al conectar con el servidor." });
+        appendMessage({ 
+            role: 'assistant', 
+            text: "Error de conexión: Asegúrese de que el servidor del laboratorio esté encendido." 
+        });
     } finally {
         isLoading = false;
         updateUI();
