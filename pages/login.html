@@ -63,7 +63,7 @@
                     // Guardamos el token recibido del servidor
                     localStorage.setItem('lab_auth', data.token);
                     // Redirigimos al chat
-                    window.location.href = 'chatbot-laboratorio.html';
+                    window.location.href = "/chatbot";
                 } else {
                     errorMsg.classList.remove('hidden');
                     passwordInput.value = '';
