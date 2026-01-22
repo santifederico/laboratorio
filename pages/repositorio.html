@@ -119,7 +119,70 @@
             px-6 lg:pl-12 lg:pr-12
             pb-6 md:pb-12 lg:pb-24">
             <div class="group perspective-[1000px] min-h-[420px] md:h-[420px]">
-                <div id="anim-repo-card1" class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out 
+                <div id="anim-repo-card1"
+                    class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out 
+       [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] opacity-0 transition-all duration-1000 ease-out">
+                    <div class="absolute inset-0 bg-cr5 text-cr2 border rounded-2xl flex flex-col p-8
+            [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
+
+                        <span class="text-cr3 font-f1 font-bold mb-2">#Aplicación</span>
+
+                        <h3 class="font-f1 text-2xl font-bold mb-2">
+                            Chatbot normativo
+                        </h3>
+
+                        <div class="font-f1 text-base flex-grow mt-4">
+                            <p class="mb-2">Tecnologías Utilizadas:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Gemini 3 Flash API: IA que procesa las normas.</li>
+                                <li>Python & FastAPI: Estructura la lógica del backend.</li>
+                                <li>PyPDF y Google-genai: Procesamiento RAG de PDFs.</li>
+                                <li>Uvicorn: El servidor que mantiene la aplicación de Python.</li>
+                                <li>Cloudflare: El puente que prové seguridad.</li>
+                            </ul>
+                        </div>
+
+                        <!-- SLOT INFERIOR (placeholder) -->
+                        <div class="mt-auto flex items-center justify-end w-full max-w-xs">
+                            <span class="font-f1 text-base md:text-lg text-cr2 select-none">
+                                →
+                            </span>
+                        </div>
+
+                    </div>
+                    <div class="absolute inset-0 bg-cr3 text-cr6 border rounded-2xl flex flex-col p-8
+            [transform:rotateY(180deg)] [backface-visibility:hidden]
+            h-auto min-h-[420px] md:h-full">
+
+                        <h3 class="font-f1 text-xl font-bold mb-4">
+                            ¿Qué hace esta App?
+                        </h3>
+                        <p class="font-f2 mb-6 text-sm flex-grow">
+                            Optimiza el análisis de marcos regulatorios mediante <strong>Inteligencia Artificial con arquitectura RAG</strong>. 
+    Esta herramienta permite indexar leyes y decretos complejos para realizar consultas técnicas precisas, 
+    obtener síntesis ejecutivas y localizar datos específicos dentro de múltiples documentos PDF de forma instantánea.
+                        </p>
+
+                        <!-- SLOT INFERIOR REAL -->
+                        <div class="mt-auto flex items-center justify-between w-full max-w-xs">
+                            <a href="/login">
+                                <button type="button" class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1
+                       rounded-full text-base md:text-lg px-6 py-3 md:px-8 md:py-3">
+                                    Acceso a la App
+                                </button>
+                            </a>
+                            <span class="font-f1 text-base md:text-lg text-cr6 select-none">
+                                ←
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="group perspective-[1000px] min-h-[420px] md:h-[420px]">
+                <div id="anim-repo-card2"
+                    class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out 
        [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] opacity-0 transition-all duration-1000 ease-out">
                     <div class="absolute inset-0 bg-cr5 text-cr2 border rounded-2xl flex flex-col p-8
             [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
@@ -159,7 +222,7 @@
                             Facilita la reproyección a fajas locales, la
                             corrección de tipos geométricos y la edición de tablas de atributos, asegurando que los
                             archivos exportados en formato shapefile sean 100% interoperables y cumplan con la normativa
-                            vigente según el Catálogo de Objetos de la Infraestructura de Datos Espaciales de la
+                            vigente según el <strong>Catálogo de Objetos de la Infraestructura de Datos Espaciales</strong> de la
                             República Argentina.
                         </p>
 
@@ -179,8 +242,6 @@
                     </div>
                 </div>
             </div>
-
-        </div>
     </section>
 
     <!-- FOOTER -->
@@ -212,14 +273,14 @@
                     <div>
                         <h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4">Recursos</h2>
                         <li>
-                                <a href="/investigacion-desarrollo" class="hover:text-cr3">Plataforma</a>
-                            </li>
-                            <li>
-                                <a href="/ide-laboratorio" class="hover:text-cr3">IDE Laboratorio</a>
-                            </li>
-                            <li>
-                                <a href="/publicaciones" class="hover:text-cr3">Publicaciones</a>
-                            </li>
+                            <a href="/investigacion-desarrollo" class="hover:text-cr3">Plataforma</a>
+                        </li>
+                        <li>
+                            <a href="/ide-laboratorio" class="hover:text-cr3">IDE Laboratorio</a>
+                        </li>
+                        <li>
+                            <a href="/publicaciones" class="hover:text-cr3">Publicaciones</a>
+                        </li>
                     </div>
                     <div>
                         <h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4">Nosotros</h2>

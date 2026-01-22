@@ -134,13 +134,13 @@ const animacionGestion = {
 
 // --- DATOS DE LA SECCIÓN BLOG ---
 const animacionRepo = {
-    targetId: 'anim-repo-h2', // Primer elemento de la sección
+    targetId: 'anim-repo-h2', 
     elements: [
-        'anim-repo-h2',   // 1. h2
-        'anim-repo-parrafo',  // 2. imagen
-        'anim-repo-card1',
-        //'anim-consultorias-boton'
-        // 3. Div izquierda
+        'anim-repo-h2',       // 1. Título
+        'anim-repo-parrafo',  // 2. Descripción
+        'anim-repo-card1',    // 3. Validador de objetos
+        'anim-repo-card2',    // 4. Chatbot Normativo (NUEVA)
+        // 'anim-repo-card3', // 5. Espacio para futura tarjeta
     ],
     delay: 350
 };
@@ -364,6 +364,13 @@ document.addEventListener("DOMContentLoaded", function() {
 }
   if (path === "tutorial-app1") {
     const section = document.querySelector('#tutorial-app1');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
+
+  if (path === "login") {
+    const section = document.querySelector('#login');
     if (section) {
         section.scrollIntoView({ behavior: "smooth" });
     }
