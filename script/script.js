@@ -308,6 +308,12 @@ document.addEventListener("DOMContentLoaded", function() {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
+  if (path === "servicios") {
+    const section = document.querySelector('#servicios');
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
   if (path === "publicaciones") {
     const section = document.querySelector('#publicaciones');
     if (section) {
