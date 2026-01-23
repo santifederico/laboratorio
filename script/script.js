@@ -302,12 +302,6 @@ function startSequentialAnimation(animationData) {
 document.addEventListener("DOMContentLoaded", function() {
   const path = window.location.pathname.replace("/", "");
 
-  if (path === "servicios") {
-    const section = document.querySelector('#servicios');
-    if (section) {
-        section.scrollIntoView({ behavior: "smooth" });
-    }
-}
   if (path === "gestion-implementacion") {
     const section = document.querySelector('#gestion-implementacion');
     if (section) {
