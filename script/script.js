@@ -1,9 +1,4 @@
-// =======================================================
-// === ESTADO GLOBAL ===
-// =======================================================
-
-// Instancia única del mapa Leaflet
-let mapInstance = null;
+import { initializeLeafletMap } from './map.js';
 
 // =======================================================
 // === CONFIGURACIÓN DE ANIMACIONES ===
@@ -136,74 +131,6 @@ const animations = [
         delay: 350
     }
 ];
-
-// =======================================================
-// === MAPA LEAFLET ===
-// =======================================================
-
-function initializeLeafletMap() {
-    if (typeof L === 'undefined' || mapInstance !== null) return;
-
-    setTimeout(() => {
-        if (typeof L === 'undefined' || mapInstance !== null) return;
-
-        mapInstance = L.map('mapContainer', {
-            center: [-21.29, -60.29],
-            zoom: 3
-        });
-
-        L.tileLayer(
-            'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-            {
-                attribution: 'Tiles © Esri',
-                maxZoom: 16,
-                zIndex: 1
-            }
-        ).addTo(mapInstance);
-
-        const puntosInteres = [
-            {
-                coords: [-26.71141, -66.05307],
-                lugar: "Santa María, Argentina",
-                nombreProyecto: "Plan de Ordenamiento Territorial del Departamento de Santa María, Catamarca",
-                organizaciones: "CFI, UNC",
-                sector: "Gestión territorial",
-                herramienta: "Brújula / Talleres",
-                iconoUrl: "./assets/icon/brujula.svg"
-            },
-            {
-                coords: [-28.73229, -65.96586],
-                lugar: "Huillapima, Argentina",
-                nombreProyecto: "POT Huillapima",
-                organizaciones: "CFI, UNC",
-                sector: "Gestión territorial",
-                herramienta: "Brújula",
-                iconoUrl: "./assets/icon/brujula.svg"
-            }
-        ];
-
-        puntosInteres.forEach(p => {
-            const marker = L.marker(p.coords, {
-                icon: L.icon({
-                    iconUrl: p.iconoUrl,
-                    iconSize: [20, 20]
-                })
-            });
-
-            marker
-                .addTo(mapInstance)
-                .bindPopup(`
-                    <div>
-                        <p class="text-sm font-bold">${p.lugar}</p>
-                        <p class="text-xs">${p.nombreProyecto}</p>
-                        <p class="text-xs">${p.organizaciones}</p>
-                    </div>
-                `);
-        });
-
-        mapInstance.invalidateSize();
-    }, 1100);
-}
 
 // =======================================================
 // === ANIMACIONES ===
