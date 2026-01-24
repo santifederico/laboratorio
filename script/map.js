@@ -77,7 +77,7 @@ export function initializeLeafletMap() {
         puntosInteres.forEach(p => {
             const marker = L.marker(p.coords, {
                 icon: L.icon({
-                    iconUrl: p.iconoUrl,
+                    iconUrl: "/laboratorio/assets/icon/brujula.svg",
                     iconSize: [20, 20]
                 })
             });
@@ -85,15 +85,16 @@ export function initializeLeafletMap() {
             marker
                 .addTo(mapInstance)
                 .bindPopup(`
-                    <div class="bg-white">
-                        <p class="text-sm tracking-[-0.07em] font-f1 leading-none my-0">${punto.lugar}</p>
-                        <p class="text-base tracking-[-0.07em] font-bold font-f1 leading-none my-0">${punto.nombreProyecto}</p>
-                        <p class="text-xs font-f1 leading-none my-0">Organizaciones: ${punto.organizaciones}</p>
-                        <p class="text-xs font-f1 leading-none my-0">Sector: ${punto.sector}</p>
-                        <p class="text-xs font-f1 leading-none my-0">Herramientas del Laboratorio utilizadas: ${punto.herramienta}</p>
-                    </div>
-                `);
+            <div class="bg-white">
+                <p class="text-sm tracking-[-0.07em] font-f1 leading-none my-0">${p.lugar}</p>
+                <p class="text-base tracking-[-0.07em] font-bold font-f1 leading-none my-0">${p.nombreProyecto}</p>
+                <p class="text-xs font-f1 leading-none my-0">Organizaciones: ${p.organizaciones}</p>
+                <p class="text-xs font-f1 leading-none my-0">Sector: ${p.sector}</p>
+                <p class="text-xs font-f1 leading-none my-0">Herramientas del Laboratorio utilizadas: ${p.herramienta}</p>
+            </div>
+        `);
         });
+
 
         mapInstance.invalidateSize();
     }, 1100);
