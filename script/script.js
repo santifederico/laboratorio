@@ -178,7 +178,6 @@ function initRouting() {
 
     const routes = {
         "gestion-implementacion": "#gestion-implementacion",
-        "servicios": "#servicios",
         "publicaciones": "#publicaciones",
         "metodologia": "#methodology-carousel",
         "novedades": "#novedades",
