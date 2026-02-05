@@ -172,7 +172,7 @@ export function initializeLeafletMap() {
                 iconoUrl: "./assets/icon/brujula.svg"
             },
             {
-                coords: [-38.83096,-68.12433],
+                coords: [-24.77329,-65.43339],
                 lugar: "Salta, Argentina",
                 nombreProyecto: "Plan de integración socio urbana de barrios populares de Salta, Salta",
                 organizaciones: "TECHO | IDUS, FADU",
