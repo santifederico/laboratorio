@@ -36,7 +36,8 @@
     </script>
 </head>
 
-<body>
+<body class="bg-cr6/90">
+    <canvas id="territory-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[0]" style="mix-blend-mode: screen; opacity: 0.6;"></canvas>
     <header>
         <nav class="bg-cr6/50 fixed w-full z-50 top-0 start-0 border-b border-default backdrop-blur-sm transform">
             <div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-3 md:py-4">
@@ -64,7 +65,7 @@
                     id="navbar-default">
 
                     <ul class="font-medium flex flex-col p-4 mt-3 md:p-0 border border-gray-100 rounded-lg 
-                       bg-cr5 shadow-lg w-11/12 mx-auto 
+                       bg-cr5/90 shadow-lg w-11/12 mx-auto 
                        md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent md:shadow-none 
                        md:w-auto md:mx-0">
 
@@ -95,7 +96,7 @@
 
     <!-- CONSULTORIAS -->
     <section
-        class="bg-cr3 flex flex-col md:flex-row min-h-auto md:min-h-[600px] w-full pt-12 md:pt-24 pb-20 items-stretch">
+        class="bg-cr3/90 flex flex-col md:flex-row min-h-auto md:min-h-[600px] w-full pt-12 md:pt-24 pb-20 items-stretch">
         <div id="gestion-implementacion style=" height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="w-full md:w-1/2 flex flex-col justify-between px-6 md:px-10 xl:pl-28 xl:pr-20 pt-0">
             <div class="flex">
@@ -118,7 +119,7 @@
                 </p>
                 <div class="flex">
                     <button id="anim-gestion-implementacion-boton" type="button"
-                        class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1 focus:outline-none rounded-full text-base md:text-base px-6 py-3 md:px-8 md:py-3 text-center transition opacity-0 transition-all duration-1000 ease-out">
+                        class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90 focus:outline-none rounded-full text-base md:text-base px-6 py-3 md:px-8 md:py-3 text-center transition opacity-0 transition-all duration-1000 ease-out">
                         Contacto
                     </button>
                 </div>
@@ -127,15 +128,15 @@
         <div class="hidden md:flex md:w-1/2 flex-col md:mt-0 bg-transparent md:px-8">
             <div class="flex w-full h-full items-center lg:w-3/4 xl:w-3/4">
                 <img id="anim-meto-img"
-                    class="hidden w-full h-full object-contain object-center transform opacity-0 transition-all duration-1000 ease-out"
-                    src="../assets/img/generica1.png" alt="Imagen Decorativa">
+                    class="hidden w-full h-full object-cover object-center rounded-2xl transform opacity-0 grayscale opacity-70 transition-all duration-1000 ease-out"
+                    src="../assets/img/aerial_urban.png" alt="Imagen Decorativa">
                 <!--sacar el hidden para mostrar imagen-->
             </div>
         </div>
     </section>
 
     <!-- CONTACTO -->
-    <section class="flex flex-col bg-cr4 py-0 h-full">
+    <section class="flex flex-col bg-cr4/90 py-0 h-full">
         <div id="contacto" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
 
         <div class="flex flex-col md:flex-row w-full h-full">
@@ -234,7 +235,7 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-cr6">
+    <footer class="bg-cr6/90">
         <div class="px-6 md:px-10 xl:px-28 py-12 md:py-16 xl:py-24">
             <div class="md:flex md:justify-between">
                 <div class="mb-8 md:mb-0">
@@ -330,6 +331,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="..." crossorigin=""></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
     <script type="module" src="/script/script.js"></script>
+    <script type="module" src="/script/generative_bg.js"></script>
 </body>
 
 </html>

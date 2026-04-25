@@ -37,7 +37,7 @@
 
 </head>
 
-<body class="bg-cr2">
+<body class="bg-cr2/90">
     <header>
         <nav class="bg-cr6/50 fixed w-full z-50 top-0 start-0 border-b border-default backdrop-blur-sm transform">
             <div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-3 md:py-4">
@@ -65,7 +65,7 @@
                     id="navbar-default">
 
                     <ul class="font-medium flex flex-col p-4 mt-3 md:p-0 border border-gray-100 rounded-lg 
-                       bg-cr5 shadow-lg w-11/12 mx-auto 
+                       bg-cr5/90 shadow-lg w-11/12 mx-auto 
                        md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent md:shadow-none 
                        md:w-auto md:mx-0">
 
@@ -105,11 +105,11 @@
                 <h1 class="font-f1 font-bold text-cr5 text-4xl md:text-5xl mb-4">Validador de Objetos Geográficos IDERA
                 </h1>
                 <div class="flex flex-col md:flex-row gap-4 items-start">
-                    <span class="bg-cr2 text-cr4 px-3 py-1 rounded-full text-xs font-bold font-f1">STREAMLIT</span>
-                    <span class="bg-cr2 text-cr4 px-3 py-1 rounded-full text-xs font-bold font-f1">PYTHON</span>
+                    <span class="bg-cr2/90 text-cr4 px-3 py-1 rounded-full text-xs font-bold font-f1">STREAMLIT</span>
+                    <span class="bg-cr2/90 text-cr4 px-3 py-1 rounded-full text-xs font-bold font-f1">PYTHON</span>
                     <a href="https://validador-idera.streamlit.app/">
                         <span
-                            class="bg-cr6 text-cr1 px-3 py-1 rounded-full text-xs font-bold font-f1 hover:bg-cr2 hover:text-cr5 transition-all">
+                            class="bg-cr6/90 text-cr1 px-3 py-1 rounded-full text-xs font-bold font-f1 hover:bg-cr2/90 hover:text-cr5 transition-all">
                             IR A LA APP
                         </span>
                     </a>
@@ -148,7 +148,7 @@
                         Una vez cargado, se verá un mensaje de confirmación con la cantidad de registros detectados.
                     </li>
                 </ul>
-                <div class="bg-cr2 p-6 border-l-4 border-cr3 rounded-r-xl">
+                <div class="bg-cr2/90 p-6 border-l-4 border-cr3 rounded-r-xl">
                     <p class="font-bold font-f1 text-cr4">💡 Tip del Laboratorio:</p>
                     <p class="text-sm italic">Asegurarse de que el archivo no esté dañado y/o contenga una columna de
                         geometría inválida.</p>
@@ -235,7 +235,7 @@
                         class="w-full h-auto rounded-2xl">
                 </div>
                 <br>
-                <div class="bg-cr2 p-6 border-l-4 border-cr3 rounded-r-xl">
+                <div class="bg-cr2/90 p-6 border-l-4 border-cr3 rounded-r-xl">
                     <p class="font-bold font-f1 text-cr4">💡 ¿Es posible asignarle un mismo valor a la totalidad de una columna?</p>
                     <p class="text-sm italic">Si, se selecciona la columna a modificar y se redacta el cambio. Posteriormente se aplica con el botón de asignación a todas las filas.
                     </p>
@@ -255,7 +255,7 @@
                         class="w-full h-auto rounded-2xl">
                 </div>
                 <br>
-                <div class="bg-cr2 p-6 border-l-4 border-cr3 rounded-r-xl">
+                <div class="bg-cr2/90 p-6 border-l-4 border-cr3 rounded-r-xl">
                     <p class="font-bold font-f1 text-cr4">💡 ¿Necesita ayuda adicional?</p>
                     <p class="text-sm italic">Este validador es una iniciativa del Laboratorio de la Brújula. Si se
                         encuentran errores o hay sugerencias para mejorar la herramienta, no dude en contactarnos.
@@ -267,7 +267,7 @@
             <section class="mt-16 pt-8 border-t border-cr2 flex justify-between items-center">
                 <p class="font-f1 text-xs text-gray-500">Publicado el 18 Dic, 2025. Última modificación el 07 Ene, 2026.</p>
                 <a href="https://validador-idera.streamlit.app/"
-                    class="bg-cr6 text-white px-6 py-2 rounded-full font-f1 text-sm hover:bg-cr3 hover:text-cr6 transition-all">
+                    class="bg-cr6/90 text-white px-6 py-2 rounded-full font-f1 text-sm hover:bg-cr3/90 hover:text-cr6 transition-all">
                     Ir a la App
                 </a>
             </section>
@@ -275,7 +275,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-cr6">
+    <footer class="bg-cr6/90">
         <div class="px-6 md:px-10 xl:px-28 py-12 md:py-16 xl:py-24">
             <div class="md:flex md:justify-between">
                 <div class="mb-8 md:mb-0">
@@ -372,6 +372,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="..." crossorigin=""></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
     <script type="module" src="/script/script.js"></script>
+    <script type="module" src="/script/generative_bg.js"></script>
 </body>
 
 </html>

@@ -58,9 +58,9 @@
     }
     </script>
 </head>
-<body class="overflow-hidden flex flex-col h-screen w-full bg-cr1 text-cr6 font-f1">
+<body class="overflow-hidden flex flex-col h-screen w-full bg-cr1/90 text-cr6 font-f1">
 
-    <header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5 h-16 w-full flex-shrink-0">
+    <header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5/90 h-16 w-full flex-shrink-0">
         <div class="flex items-center gap-5">
             <button id="open-sidebar" class="p-2.5 hover:bg-cr3/20 rounded-2xl text-cr1 transition-all lg:hidden border border-white/10">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -76,7 +76,7 @@
                 </h1>
             </div>
         </div>
-        <div id="doc-count" class="text-[10px] bg-cr3 text-cr5 px-3 py-1 rounded-full font-black uppercase tracking-widest hidden md:block">
+        <div id="doc-count" class="text-[10px] bg-cr3/90 text-cr5 px-3 py-1 rounded-full font-black uppercase tracking-widest hidden md:block">
             0 documentos activos
         </div>
     </header>
@@ -116,7 +116,7 @@
 
                 <div id="summary-container" class="hidden mt-8 p-5 bg-cr2/10 rounded-[20px] border border-cr2/30 shadow-inner">
                     <h4 class="text-[9px] font-black text-cr4 uppercase tracking-widest mb-3 flex items-center gap-2">
-                        <span class="w-4 h-4 rounded-full bg-cr3 flex items-center justify-center text-[8px] text-cr5">!</span>
+                        <span class="w-4 h-4 rounded-full bg-cr3/90 flex items-center justify-center text-[8px] text-cr5">!</span>
                         Resumen de Guía
                     </h4>
                     <p id="summary-text" class="text-xs text-cr5/80 leading-relaxed italic font-medium"></p>
@@ -128,7 +128,7 @@
                     <div class="flex flex-col">
                         <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">IA Engine</span>
                         <div class="flex items-center gap-2 mt-1">
-                            <div class="w-2 h-2 rounded-full bg-cr3 animate-pulse"></div>
+                            <div class="w-2 h-2 rounded-full bg-cr3/90 animate-pulse"></div>
                             <span class="text-[10px] font-bold text-cr5">Gemini 3 Flash</span>
                         </div>
                     </div>
@@ -136,7 +136,7 @@
             </div>
         </aside>
 
-        <main class="flex-1 flex flex-col relative min-w-0 bg-cr1">
+        <main class="flex-1 flex flex-col relative min-w-0 bg-cr1/90">
             <div id="chat-container" class="flex-1 overflow-y-auto p-4 md:p-10 space-y-6 custom-scrollbar bg-gradient-to-b from-transparent to-cr2/5">
                 <div id="empty-state" class="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto space-y-6">
                     <div class="w-20 h-20 bg-cr2/30 text-cr4 rounded-[30px] flex items-center justify-center shadow-lg transform rotate-3">
@@ -155,7 +155,7 @@
                         <textarea id="chat-input" rows="1" placeholder="Sube normativas primero..." disabled
                             class="flex-1 bg-transparent border-none focus:ring-0 text-cr5 py-3 px-4 resize-none text-sm font-medium disabled:opacity-40"></textarea>
                         <button type="submit" id="btn-send" disabled
-                            class="p-4 bg-cr4 hover:bg-cr5 disabled:bg-slate-200 text-cr1 rounded-2xl transition-all shadow-lg hover:scale-105 active:scale-95">
+                            class="p-4 bg-cr4/90 hover:bg-cr5/90 disabled:bg-slate-200 text-cr1 rounded-2xl transition-all shadow-lg hover:scale-105 active:scale-95">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                         </button>
                     </form>
@@ -168,5 +168,6 @@
     </div>
 
     <script src="../script/chatbot.js"></script>
+    <script type="module" src="/script/generative_bg.js"></script>
 </body>
 </html>

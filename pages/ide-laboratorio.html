@@ -218,10 +218,10 @@
     </style>
 </head>
 
-<body class="bg-cr1 overflow-hidden text-cr6 font-f1">
+<body class="bg-cr1/90 overflow-hidden text-cr6 font-f1">
 
     <!-- Navbar -->
-    <header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5 h-16">
+    <header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5/90 h-16">
         <div class="flex items-center gap-5">
             <button id="toggleSidebar"
                 class="p-2.5 hover:bg-cr3/20 rounded-2xl text-cr1 transition-all active:scale-90 border border-white/10">
@@ -241,7 +241,7 @@
         </div>
         <div class="flex items-center gap-4">
             <button onclick="toggleModal('helpModal')"
-                class="flex items-center gap-2 px-5 py-2.5 bg-cr3 hover:bg-cr3/80 text-cr5 rounded-full text-[11px] font-extrabold transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-cr3/20 uppercase tracking-wider">
+                class="flex items-center gap-2 px-5 py-2.5 bg-cr3/90 hover:bg-cr3/80 text-cr5 rounded-full text-[11px] font-extrabold transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-cr3/20 uppercase tracking-wider">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
@@ -254,7 +254,7 @@
 
     <div id="ide-laboratorio" class="flex overflow-hidden">
         <!-- Sidebar -->
-        <aside id="sidebar" class="bg-cr1 border-r border-slate-200 z-[1000] flex flex-col shadow-2xl">
+        <aside id="sidebar" class="bg-cr1/90 border-r border-slate-200 z-[1000] flex flex-col shadow-2xl">
             <div class="sidebar-content-wrapper">
                 <!-- Tabs Container - Standardized px-8 -->
                 <div class="px-8 py-6 bg-cr2/10 flex gap-2">
@@ -284,7 +284,7 @@
                         <span class="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em]">Servidor
                             Activo</span>
                         <span class="text-[10px] text-cr4 font-bold flex items-center gap-2 mt-1">
-                            <span class="w-2 h-2 bg-cr3 rounded-full animate-pulse shadow-sm shadow-cr3"></span>
+                            <span class="w-2 h-2 bg-cr3/90 rounded-full animate-pulse shadow-sm shadow-cr3"></span>
                             Conectado
                         </span>
                     </div>
@@ -310,15 +310,15 @@
     <!-- Instructivo Modal -->
     <div id="helpModal" class="modal-overlay fixed inset-0 z-[2000] flex items-center justify-center hidden p-4">
         <div
-            class="bg-cr1 rounded-[40px] shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col animate-in fade-in zoom-in duration-300">
-            <div class="p-10 border-b border-cr2 flex justify-between items-center bg-cr5 text-cr1">
+            class="bg-cr1/90 rounded-[40px] shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col animate-in fade-in zoom-in duration-300">
+            <div class="p-10 border-b border-cr2 flex justify-between items-center bg-cr5/90 text-cr1">
                 <div>
                     <h3 class="text-3xl font-black font-f2 leading-none">Guía de Uso</h3>
                     <p class="text-cr3 text-xs font-bold uppercase tracking-widest mt-3 opacity-80">Configuración Nodo
                         IDE</p>
                 </div>
                 <button onclick="toggleModal('helpModal')"
-                    class="p-3 bg-white/10 hover:bg-cr3 hover:text-cr5 rounded-2xl transition-all duration-300">
+                    class="p-3 bg-white/10 hover:bg-cr3/90 hover:text-cr5 rounded-2xl transition-all duration-300">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
@@ -330,7 +330,7 @@
                 <section class="group">
                     <h4 class="font-bold text-cr5 flex items-center gap-4 mb-3 text-lg font-f2">
                         <span
-                            class="w-8 h-8 rounded-2xl bg-cr3 text-cr5 flex items-center justify-center text-sm font-black shadow-lg shadow-cr3/20">1</span>
+                            class="w-8 h-8 rounded-2xl bg-cr3/90 text-cr5 flex items-center justify-center text-sm font-black shadow-lg shadow-cr3/20">1</span>
                         Sistema de Solapas
                     </h4>
                     <p class="text-sm text-cr5/70 pl-12 leading-relaxed font-medium">
@@ -341,7 +341,7 @@
                 <section class="group">
                     <h4 class="font-bold text-cr5 flex items-center gap-4 mb-3 text-lg font-f2">
                         <span
-                            class="w-8 h-8 rounded-2xl bg-cr3 text-cr5 flex items-center justify-center text-sm font-black shadow-lg shadow-cr3/20">2</span>
+                            class="w-8 h-8 rounded-2xl bg-cr3/90 text-cr5 flex items-center justify-center text-sm font-black shadow-lg shadow-cr3/20">2</span>
                         Gestión de Capas
                     </h4>
                     <p class="text-sm text-cr5/70 pl-12 leading-relaxed font-medium">
@@ -930,7 +930,7 @@
                 groupSection.innerHTML = `
                     <div class="layer-group-header font-f2">
                         <span>${group.group}</span>
-                        <span id="counter-group-${groupIndex}" class="${counterClass} bg-cr3 text-cr5 text-[9px] font-black w-5 h-5 flex items-center justify-center rounded-lg shadow-sm">${activeCount}</span>
+                        <span id="counter-group-${groupIndex}" class="${counterClass} bg-cr3/90 text-cr5 text-[9px] font-black w-5 h-5 flex items-center justify-center rounded-lg shadow-sm">${activeCount}</span>
                     </div>
                 `;
 
@@ -1032,11 +1032,11 @@
                         let displayKeys = target.displayAttributes || Object.keys(props);
 
                         let popupHtml = `
-                            <div class="bg-cr5 p-6 text-cr1">
+                            <div class="bg-cr5/90 p-6 text-cr1">
                                 <h3 class="font-black text-base font-f2 leading-tight">${target.name}</h3>
                                 <p class="text-[10px] text-cr3 font-black uppercase tracking-widest mt-2 opacity-80">Atributos del Objeto</p>
                             </div>
-                            <div class="p-6 max-h-[350px] overflow-y-auto bg-cr1">
+                            <div class="p-6 max-h-[350px] overflow-y-auto bg-cr1/90">
                                 <table class="w-full text-xs font-medium">
                                     <tbody class="divide-y divide-cr2">`;
 
@@ -1074,6 +1074,7 @@
         renderSidebar();
     </script>
     <script type="module" src="/script/script.js"></script>
+    <script type="module" src="/script/generative_bg.js"></script>
 </body>
 
 </html>

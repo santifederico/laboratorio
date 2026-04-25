@@ -36,7 +36,7 @@
     </script>
 </head>
 
-<body class="bg-cr2">
+<body class="bg-cr2/90">
     <header>
         <nav class="bg-cr6/50 fixed w-full z-50 top-0 start-0 border-b border-default backdrop-blur-sm transform">
             <div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-3 md:py-4">
@@ -64,7 +64,7 @@
                     id="navbar-default">
 
                     <ul class="font-medium flex flex-col p-4 mt-3 md:p-0 border border-gray-100 rounded-lg 
-                       bg-cr5 shadow-lg w-11/12 mx-auto 
+                       bg-cr5/90 shadow-lg w-11/12 mx-auto 
                        md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent md:shadow-none 
                        md:w-auto md:mx-0">
 
@@ -94,7 +94,7 @@
     </header>
 
     <!-- BLOG -->
-    <section class="flex flex-col w-full bg-cr2 pt-12 pb-12 md:pt-24 items-stretch">
+    <section class="flex flex-col w-full bg-cr2/90 pt-12 pb-12 md:pt-24 items-stretch">
         <div id="repositorio" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="flex flex-col md:flex-row w-full mb-10 md:mb-20 px-6 md:px-10 xl:pl-28 xl:pr-20">
             <div class="w-full md:w-1/2">
@@ -122,7 +122,7 @@
                 <div id="anim-repo-card1"
                     class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out 
        [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] opacity-0 transition-all duration-1000 ease-out">
-                    <div class="absolute inset-0 bg-cr5 text-cr2 border rounded-2xl flex flex-col p-8
+                    <div class="absolute inset-0 bg-cr5/90 text-cr2 border rounded-2xl flex flex-col p-8
             [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
 
                         <span class="text-cr3 font-f1 font-bold mb-2">#Aplicación</span>
@@ -150,7 +150,7 @@
                         </div>
 
                     </div>
-                    <div class="absolute inset-0 bg-cr3 text-cr6 border rounded-2xl flex flex-col p-8
+                    <div class="absolute inset-0 bg-cr3/90 text-cr6 border rounded-2xl flex flex-col p-8
             [transform:rotateY(180deg)] [backface-visibility:hidden]
             h-auto min-h-[420px] md:h-full">
 
@@ -169,7 +169,7 @@
                         <!-- SLOT INFERIOR REAL -->
                         <div class="mt-auto flex items-center justify-between w-full max-w-xs">
                             <a href="/login">
-                                <button type="button" class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1
+                                <button type="button" class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90
                        rounded-full text-base md:text-lg px-6 py-3 md:px-8 md:py-3">
                                     Acceso a la App
                                 </button>
@@ -187,7 +187,7 @@
                 <div id="anim-repo-card2"
                     class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out 
        [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] opacity-0 transition-all duration-1000 ease-out">
-                    <div class="absolute inset-0 bg-cr5 text-cr2 border rounded-2xl flex flex-col p-8
+                    <div class="absolute inset-0 bg-cr5/90 text-cr2 border rounded-2xl flex flex-col p-8
             [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
 
                         <span class="text-cr3 font-f1 font-bold mb-2">#Datos</span>
@@ -214,7 +214,7 @@
                         </div>
 
                     </div>
-                    <div class="absolute inset-0 bg-cr3 text-cr6 border rounded-2xl flex flex-col p-8
+                    <div class="absolute inset-0 bg-cr3/90 text-cr6 border rounded-2xl flex flex-col p-8
             [transform:rotateY(180deg)] [backface-visibility:hidden]
             h-auto min-h-[420px] md:h-full">
 
@@ -233,7 +233,7 @@
                         <!-- SLOT INFERIOR REAL -->
                         <div class="mt-auto flex items-center justify-between w-full max-w-xs">
                             <a href="/tutorial-app1">
-                                <button type="button" class="font-f1 tracking-tighter font-bold text-black bg-cr2 hover:bg-cr1
+                                <button type="button" class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90
                        rounded-full text-base md:text-lg px-6 py-3 md:px-8 md:py-3">
                                     Instructivo
                                 </button>
@@ -249,7 +249,7 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-cr6">
+    <footer class="bg-cr6/90">
         <div class="px-6 md:px-10 xl:px-28 py-12 md:py-16 xl:py-24">
             <div class="md:flex md:justify-between">
                 <div class="mb-8 md:mb-0">
@@ -346,6 +346,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="..." crossorigin=""></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
     <script type="module" src="/script/script.js"></script>
+    <script type="module" src="/script/generative_bg.js"></script>
 </body>
 
 </html>
