@@ -78,7 +78,8 @@
     </style>
 </head>
 
-<body>
+<body class="bg-cr6">
+    <canvas id="territory-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[0]" style="mix-blend-mode: screen; opacity: 0.6;"></canvas>
     <header>
         <nav class="bg-cr6/50 fixed w-full z-50 top-0 start-0 border-b border-default backdrop-blur-sm transform">
             <div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-3 md:py-4">
@@ -137,7 +138,7 @@
 
     <!-- INICIO -->
     <section id="inicio"
-        class="bg-cr5 flex flex-col xl:min-h-[800px] lg:min-h-[620px] md:flex-row min-h-auto md:max-h-[600px] w-full pt-12 md:pt-24 pb-12 md:pb-0">
+        class="bg-cr5/90 flex flex-col xl:min-h-[800px] lg:min-h-[620px] md:flex-row min-h-auto md:max-h-[600px] w-full pt-12 md:pt-24 pb-12 md:pb-0">
         <div class="w-full md:basis-1/2 flex flex-col justify-between px-6 md:px-10 xl:pl-28 xl:pr-20">
             <div class="flex items-center gap-2 mb-10 mt-0 md:mt-auto hidden">
                 <img id="anim-logo-img" src="./assets/img/logo.png" alt="Logo"
@@ -180,12 +181,11 @@
 
     <!-- METODOLOGIA -->
     <section>
-        <div id="methodology-carousel" class="relative w-full md:min-h-screen overflow-hidden bg-cr3">
+        <div id="methodology-carousel" class="relative w-full md:min-h-screen overflow-hidden bg-cr3/90">
             <div id="carousel-inner" class="relative w-full min-h-[100vh] md:min-h-screen">
                 <!-- SLIDE 1 -->
                 <div class="slide absolute inset-0 opacity-100 transition-opacity duration-700">
-                    <section
-                        class="bg-cr3 flex flex-col md:flex-row min-h-screen w-full pt-8 md:pt-16 pb-16 items-stretch overflow-hidden">
+                    <section class="bg-cr5/80 bg-blend-multiply bg-cover bg-center grayscale flex flex-col md:flex-row min-h-screen w-full pt-8 md:pt-16 pb-16 items-stretch overflow-hidden" style="background-image: url('./assets/img/aerial_rural.png');">
                         <div id="metodologia-slide1"
                             style="height:0; margin:0; padding:0; position:relative; top:-80px;">
                         </div>
@@ -193,13 +193,13 @@
                             class="w-full md:w-2/3 flex flex-col justify-center md:justify-between px-6 md:px-10 xl:pl-28 xl:pr-20 py-8 md:pt-0">
                             <div class="flex">
                                 <h2 id="anim-meto-h2-slide1"
-                                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-100 transition-all duration-1000 ease-out">
+                                    class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-100 transition-all duration-1000 ease-out">
                                     Nuestra metodología
                                 </h2>
                             </div>
                             <div class="flex flex-col">
                                 <p id="anim-meto-parrafo-slide1"
-                                    class="font-f2 tracking-[-0.07em] text-cr6 text-lg md:text-lg xl:text-2xl mb-8 md:mb-10 xl:mb-12 opacity-100 transition-all duration-1000 ease-out">
+                                    class="font-f2 tracking-[-0.07em] text-cr2 text-lg md:text-lg xl:text-2xl mb-8 md:mb-10 xl:mb-12 opacity-100 transition-all duration-1000 ease-out">
                                     La Brújula es una herramienta de diagnóstico rápido para evaluar, de
                                     manera integral, la situación urbano-habitacional de un territorio.
                                     Permite obtener una lectura sintética, comparable y visual, útil para
@@ -216,17 +216,14 @@
                         </div>
                         <div class="hidden md:flex md:w-1/3 flex-col md:mt-0 bg-transparent md:px-8">
                             <div class="flex w-full h-full items-center lg:w-3/4 xl:w-3/4">
-                                <img id="anim-meto-img-slide1"
-                                    class="w-full h-full object-contain object-center transform opacity-0 transition-all duration-1000 ease-out"
-                                    src="./assets/img/metodologia-brujula.png" alt="Imagen Decorativa Slide 1">
+                                
                             </div>
                         </div>
                     </section>
                 </div>
                 <!-- SLIDE 2 -->
                 <div class="slide absolute inset-0 opacity-0 transition-opacity duration-700">
-                    <section
-                        class="bg-cr3 flex flex-col md:flex-row min-h-screen w-full pt-8 md:pt-16 pb-16 items-stretch overflow-hidden">
+                    <section class="bg-cr5/80 bg-blend-multiply bg-cover bg-center grayscale flex flex-col md:flex-row min-h-screen w-full pt-8 md:pt-16 pb-16 items-stretch overflow-hidden" style="background-image: url('./assets/img/aerial_periurban.png');">
                         <div id="metodologia-slide2"
                             style="height:0; margin:0; padding:0; position:relative; top:-80px;">
                         </div>
@@ -234,13 +231,13 @@
                             class="w-full md:w-2/3 flex flex-col justify-center md:justify-between px-6 md:px-10 xl:pl-28 xl:pr-20 py-8 md:pt-0">
                             <div class="flex">
                                 <h2 id="anim-meto-h2-slide2"
-                                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-100 transition-all duration-1000 ease-out">
+                                    class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-100 transition-all duration-1000 ease-out">
                                     Usos
                                 </h2>
                             </div>
                             <div class="flex flex-col">
                                 <p id="anim-meto-parrafo-slide2"
-                                    class="font-f2 tracking-[-0.07em] text-cr6 text-lg md:text-lg xl:text-2xl mb-8 md:mb-10 xl:mb-12 opacity-100 transition-all duration-1000 ease-out">
+                                    class="font-f2 tracking-[-0.07em] text-cr2 text-lg md:text-lg xl:text-2xl mb-8 md:mb-10 xl:mb-12 opacity-100 transition-all duration-1000 ease-out">
                                     Se utiliza principalmente como una herramienta de diagnóstico expedito que permite
                                     analizar y medir las brechas urbano-habitacionales en barrios, municipios o áreas
                                     metropolitanas. Su principal valor reside en establecer un lenguaje visual único
@@ -260,17 +257,14 @@
                         </div>
                         <div class="hidden md:flex md:w-1/3 flex-col md:mt-0 bg-transparent md:px-8">
                             <div class="flex w-full h-full items-center lg:w-1/2 xl:w-1/2">
-                                <img id="anim-meto-img-slide2"
-                                    class="w-full h-full object-contain object-center transform opacity-0 transition-all duration-1000 ease-out"
-                                    src="./assets/img/metodologia-brujula.png" alt="Imagen Decorativa Slide 2">
+                                
                             </div>
                         </div>
                     </section>
                 </div>
                 <!-- SLIDE 3 -->
                 <div class="slide absolute inset-0 opacity-0 transition-opacity duration-700">
-                    <section
-                        class="bg-cr3 flex flex-col md:flex-row min-h-screen w-full pt-8 md:pt-16 pb-16 items-stretch overflow-hidden">
+                    <section class="bg-cr5/80 bg-blend-multiply bg-cover bg-center grayscale flex flex-col md:flex-row min-h-screen w-full pt-8 md:pt-16 pb-16 items-stretch overflow-hidden" style="background-image: url('./assets/img/aerial_environmental.png');">
                         <div id="metodologia-slide3"
                             style="height:0; margin:0; padding:0; position:relative; top:-80px;">
                         </div>
@@ -278,13 +272,13 @@
                             class="w-full md:w-2/3 flex flex-col justify-center md:justify-between px-6 md:px-10 xl:pl-28 xl:pr-20 py-8 md:pt-0">
                             <div class="flex">
                                 <h2 id="anim-meto-h2-slide3"
-                                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-100 transition-all duration-1000 ease-out">
+                                    class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-100 transition-all duration-1000 ease-out">
                                     Usuarios
                                 </h2>
                             </div>
                             <div class="flex flex-col">
                                 <p id="anim-meto-parrafo-slide3"
-                                    class="font-f2 tracking-[-0.07em] text-cr6 text-lg md:text-lg xl:text-2xl mb-6 md:mb-8 xl:mb-10 opacity-100 transition-all duration-1000 ease-out">
+                                    class="font-f2 tracking-[-0.07em] text-cr2 text-lg md:text-lg xl:text-2xl mb-6 md:mb-8 xl:mb-10 opacity-100 transition-all duration-1000 ease-out">
                                     Está diseñada para una amplia gama de actores involucrados en la producción y
                                     gestión del territorio. Sus principales usuarios son los municipios y gobiernos
                                     provinciales, específicamente sus equipos técnicos de vivienda, hábitat y urbanismo.
@@ -305,17 +299,14 @@
                         </div>
                         <div class="hidden md:flex md:w-1/3 flex-col md:mt-0 bg-transparent md:px-8">
                             <div class="flex w-full h-full items-center lg:w-3/4 xl:w-3/4">
-                                <img id="anim-meto-img-slide3"
-                                    class="w-full h-full object-contain object-center transform opacity-0 transition-all duration-1000 ease-out"
-                                    src="./assets/img/metodologia-brujula.png" alt="Imagen Decorativa Slide 3">
+                                
                             </div>
                         </div>
                     </section>
                 </div>
                 <!-- SLIDE 4 -->
                 <div class="slide absolute inset-0 opacity-0 transition-opacity duration-700">
-                    <section
-                        class="bg-cr3 flex flex-col md:flex-row min-h-screen w-full pt-8 md:pt-16 pb-16 items-stretch overflow-hidden">
+                    <section class="bg-cr5/80 bg-blend-multiply bg-cover bg-center grayscale flex flex-col md:flex-row min-h-screen w-full pt-8 md:pt-16 pb-16 items-stretch overflow-hidden" style="background-image: url('./assets/img/aerial_urban.png');">
                         <div id="metodologia-slide4"
                             style="height:0; margin:0; padding:0; position:relative; top:-80px;">
                         </div>
@@ -323,13 +314,13 @@
                             class="w-full md:w-2/3 flex flex-col justify-center md:justify-between px-6 md:px-10 xl:pl-28 xl:pr-20 py-8 md:pt-0">
                             <div class="flex">
                                 <h2 id="anim-meto-h2-slide4"
-                                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-100 transition-all duration-1000 ease-out">
+                                    class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-100 transition-all duration-1000 ease-out">
                                     Puntajes de la Brújula
                                 </h2>
                             </div>
                             <div class="flex flex-col">
                                 <p id="anim-meto-parrafo-slide4"
-                                    class="font-f2 tracking-[-0.07em] text-cr6 text-lg md:text-lg xl:text-2xl mb-8 md:mb-10 xl:mb-12 opacity-100 transition-all duration-1000 ease-out">
+                                    class="font-f2 tracking-[-0.07em] text-cr2 text-lg md:text-lg xl:text-2xl mb-8 md:mb-10 xl:mb-12 opacity-100 transition-all duration-1000 ease-out">
                                     El instrumento se operacionaliza mediante un sistema de ponderación estructurado en
                                     cinco factores: suelo y vivienda, infraestructuras, equipamientos, accesibilidad, y
                                     desarrollo local. Cada factor se compone de cinco variables que se califican en una
@@ -346,9 +337,7 @@
                         </div>
                         <div class="hidden md:flex md:w-1/3 flex-col md:mt-0 bg-transparent md:px-8">
                             <div class="flex w-full h-full items-center lg:w-3/4 xl:w-3/4">
-                                <img id="anim-meto-img-slide4"
-                                    class="w-full h-full object-contain object-center transform opacity-0 transition-all duration-1000 ease-out"
-                                    src="./assets/img/metodologia-brujula.png" alt="Imagen Decorativa Slide 4">
+                                
                             </div>
                         </div>
                     </section>
@@ -365,7 +354,7 @@
     </section>
 
     <!-- PROYECTOS -->
-    <section class="flex flex-col min-h-auto w-full bg-cr4 pt-12 md:pt-24 items-stretch">
+    <section class="flex flex-col min-h-auto w-full bg-cr4/90 pt-12 md:pt-24 items-stretch">
         <div id="observatorio" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="flex flex-col md:flex-row w-full mb-10 md:mb-20 px-6 md:px-10 xl:pl-28 xl:pr-20">
             <div class="w-full md:w-1/2">
@@ -393,7 +382,7 @@
 
 
     <!-- LINEAS DE TRABAJO -->
-    <section class="flex flex-col bg-cr2 pt-12 md:pt-0 pb-12 md:pb-24">
+    <section class="flex flex-col bg-cr2/90 pt-12 md:pt-0 pb-12 md:pb-24">
         <div id="servicios" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="flex flex-col md:flex-row w-full px-6 md:px-10 xl:pl-28 xl:pr-20">
             <div class="w-full md:w-1/2">
@@ -468,7 +457,7 @@
 
 
     <!-- PUBLICACIONES -->
-    <section class="flex flex-col bg-cr3 pt-12 md:pt-24 pb-12 md:pb-24">
+    <section class="flex flex-col bg-cr3/90 pt-12 md:pt-24 pb-12 md:pb-24">
         <div id="publicaciones" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="px-6 md:px-10 xl:pl-28 xl:pr-20 mb-8 md:mb-16">
             <h2 id="anim-publicaciones-h2"
@@ -568,7 +557,7 @@
                     class="flex overflow-x-scroll snap-x snap-mandatory space-x-4 pb-4 -mx-4 px-4">
 
                     <div
-                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3 p-4 border border-cr5 shadow-lg rounded-lg">
+                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3/80 backdrop-blur-sm p-4 border border-cr5 shadow-lg rounded-lg">
                         <div class="flex flex-col h-full">
                             <div class="flex-grow">
                                 <p class="font-f2 tracking-[-0.07em] text-cr5 text-lg mb-2">2018</p>
@@ -584,7 +573,7 @@
                         </div>
                     </div>
                     <div
-                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3 p-4 border border-cr5 shadow-lg rounded-lg">
+                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3/80 backdrop-blur-sm p-4 border border-cr5 shadow-lg rounded-lg">
                         <div class="flex flex-col h-full">
                             <div class="flex-grow">
                                 <p class="font-f2 tracking-[-0.07em] text-cr5 text-lg mb-2">2015</p>
@@ -601,7 +590,7 @@
                         </div>
                     </div>
                     <div
-                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3 p-4 border border-cr5 shadow-lg rounded-lg">
+                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3/80 backdrop-blur-sm p-4 border border-cr5 shadow-lg rounded-lg">
                         <div class="flex flex-col h-full">
                             <div class="flex-grow">
                                 <p class="font-f2 tracking-[-0.07em] text-cr5 text-lg mb-2">2013</p>
@@ -618,7 +607,7 @@
                         </div>
                     </div>
                     <div
-                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3 p-4 border border-cr5 shadow-lg rounded-lg">
+                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3/80 backdrop-blur-sm p-4 border border-cr5 shadow-lg rounded-lg">
                         <div class="flex flex-col h-full">
                             <div class="flex-grow">
                                 <p class="font-f2 tracking-[-0.07em] text-cr5 text-lg mb-2">2011</p>
@@ -635,7 +624,7 @@
                         </div>
                     </div>
                     <div
-                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3 p-4 border border-cr5 shadow-lg rounded-lg">
+                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3/80 backdrop-blur-sm p-4 border border-cr5 shadow-lg rounded-lg">
                         <div class="flex flex-col h-full">
                             <div class="flex-grow">
                                 <p class="font-f2 tracking-[-0.07em] text-cr5 text-lg mb-2">2010</p>
@@ -658,7 +647,7 @@
     </section>
 
     <!-- NUESTRO EQUIPO -->
-    <section class="flex flex-col bg-cr5 pt-12 md:pt-24 pb-12 md:pb-24">
+    <section class="flex flex-col bg-cr5/90 pt-12 md:pt-24 pb-12 md:pb-24">
         <div id="equipo" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <div class="flex flex-col md:flex-row w-full px-6 md:px-10 xl:pl-28 xl:pr-20 mb-10 md:mb-20">
             <div class="w-full md:w-1/2 mb-8 md:mb-0">
@@ -691,7 +680,7 @@
                     <div class="flip-card w-full h-full">
 
                         <!-- Frente -->
-                        <div class="flip-front bg-cr5 justify-start">
+                        <div class="flip-front bg-cr5/80 backdrop-blur-sm justify-start">
                             <div>
                                 <img src="./assets/img/fernandom1.png" alt="Nombre" class="w-full h-auto mb-4">
                             </div>
@@ -706,7 +695,7 @@
                         </div>
 
                         <!-- Reverso -->
-                        <div class="flip-back bg-cr5 w-full h-full p-4 flex flex-col justify-between text-cr2">
+                        <div class="flip-back bg-cr5/80 backdrop-blur-sm w-full h-full p-4 flex flex-col justify-between text-cr2">
                             <p class="font-f2 tracking-[-0.07em] text-lg mb-4 text-cr2">
                                 Arquitecto y Doctor en Urbanismo. Su carrera combina
                                 actividades académicas como profesor y director de investigación en la UBA con
@@ -746,7 +735,7 @@
                     <div class="flip-card">
 
                         <!-- Frente -->
-                        <div class="flip-front bg-cr5 justify-start">
+                        <div class="flip-front bg-cr5/80 backdrop-blur-sm justify-start">
                             <div>
                                 <img src="./assets/img/santiagof1.png" alt="Nombre" class="w-full h-auto mb-4">
                             </div>
@@ -761,7 +750,7 @@
                         </div>
 
                         <!-- Reverso -->
-                        <div class="flip-back bg-cr5 text-white flex flex-col justify-between items-stretch">
+                        <div class="flip-back bg-cr5/80 backdrop-blur-sm text-white flex flex-col justify-between items-stretch">
                             <div class="grow">
                                 <p class="font-f2 tracking-[-0.07em] text-lg mb-4 text-cr2">
                                     Arquitecto con formación en gestión ambiental y ciencia de datos. Ha
@@ -803,7 +792,7 @@
                     <div class="flip-card">
 
                         <!-- Frente -->
-                        <div class="flip-front bg-cr5 justify-start">
+                        <div class="flip-front bg-cr5/80 backdrop-blur-sm justify-start">
                             <div>
                                 <img src="./assets/img/marielad1.png" alt="Nombre" class="w-full h-auto mb-4">
                             </div>
@@ -818,7 +807,7 @@
                         </div>
 
                         <!-- Reverso -->
-                        <div class="flip-back bg-cr5 text-white flex flex-col justify-between items-stretch p-4">
+                        <div class="flip-back bg-cr5/80 backdrop-blur-sm text-white flex flex-col justify-between items-stretch p-4">
                             <div class="grow">
                                 <p class="font-f2 tracking-[-0.07em] text-lg mb-4 text-cr2">
                                     Arquitecta especialista en planificación urbana y regional, docente e investigadora de la UBA. 
@@ -851,7 +840,7 @@
     </section>
 
     <!-- NOVEDADES -->
-    <section class="flex flex-col bg-cr3 pt-12 md:pt-24 pb-12 md:pb-24">
+    <section class="flex flex-col bg-cr3/90 pt-12 md:pt-24 pb-12 md:pb-24">
         <div id="novedades" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
         <!-- TÍTULO -->
         <div class="px-6 md:px-10 xl:pl-28 xl:pr-20 mb-8 md:mb-16">
@@ -937,7 +926,7 @@
                     class="flex overflow-x-scroll snap-x snap-mandatory space-x-4 pb-4 -mx-4 px-4">
                     <!-- Novedad 1 (Slide) -->
                     <div
-                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3 p-4 border border-cr5 shadow-lg rounded-lg">
+                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3/80 backdrop-blur-sm p-4 border border-cr5 shadow-lg rounded-lg">
                         <div class="flex flex-col h-full">
                             <!-- <div
                                 class="bg-gray-400 rounded-lg h-40 mb-4 flex items-center justify-center text-cr5 font-bold text-lg">
@@ -959,7 +948,7 @@
                     </div>
                     <!-- Novedad 2 (Slide) -->
                     <div
-                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3 p-4 border border-cr5 shadow-lg rounded-lg">
+                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3/80 backdrop-blur-sm p-4 border border-cr5 shadow-lg rounded-lg">
                         <div class="flex flex-col h-full">
                             <!-- <div
                                 class="bg-gray-400 rounded-lg h-40 mb-4 flex items-center justify-center text-cr5 font-bold text-lg">
@@ -984,7 +973,7 @@
                     </div>
                     <!-- Novedad 3 (Slide) -->
                     <div
-                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3 p-4 border border-cr5 shadow-lg rounded-lg">
+                        class="flex-shrink-0 w-11/12 sm:w-2/3 snap-center bg-cr3/80 backdrop-blur-sm p-4 border border-cr5 shadow-lg rounded-lg">
                         <div class="flex flex-col h-full">
                             <!-- <div
                                 class="bg-gray-400 rounded-lg h-40 mb-4 flex items-center justify-center text-cr5 font-bold text-lg">
@@ -1011,7 +1000,7 @@
     </section>
 
     <!-- CONTACTO -->
-    <section class="flex flex-col bg-cr5 py-0 h-full">
+    <section class="flex flex-col bg-cr5/90 py-0 h-full">
         <div id="contacto" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
 
         <div class="flex flex-col md:flex-row w-full h-full">
@@ -1110,7 +1099,7 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-cr6">
+    <footer class="bg-cr6/90">
         <div class="px-6 md:px-10 xl:px-28 py-12 md:py-16 xl:py-24">
             <div class="md:flex md:justify-between">
                 <div class="mb-8 md:mb-0">
@@ -1209,6 +1198,7 @@
     <script type="module" src="/script/script.js"></script>
 
 
+    <script type="module" src="/script/generative_bg.js"></script>
 </body>
 
 </html>
