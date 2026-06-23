@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="t_229">La Brújula - Ecosistema de Inteligencia Territorial</title>
+<style>
+        :root {
+            --primary-dark: #0f172a; /* Slate 900 - Sofisticación y Rigor */
+            --primary-light: #1e293b; /* Slate 800 */
+            --accent-blue: #2563eb; /* Royal Blue - Acción, Datos, Tecnología */
+            --text-main: #334155; /* Slate 700 - Lectura de largo aliento */
+            --text-muted: #64748b; /* Slate 500 */
+            --bg-clean: #f8fafc; /* Slate 50 - Fondo limpio libre de ruido */
+            --white: #ffffff;
+            --border-soft: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--text-main);
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Sistema de Navegación */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-soft);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .brand-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: var(--accent-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-blue);
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--accent-blue);
+        }
+
+        /* Estructura Modular de Páginas */
+        .page-section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .page-section:nth-child(even) {
+            background-color: var(--bg-clean);
+        }
+
+        .section-header {
+            max-width: 750px;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        /* Componentes Específicos */
+        .hero-block {
+            padding: 120px 0 80px 0;
+            background: linear-gradient(135deg, var(--bg-clean) 0%, var(--white) 100%);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            color: var(--primary-dark);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .hero-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-muted);
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 24px;
+            margin: 40px 0;
+            max-width: 900px;
+        }
+
+        /* Grillas e Impacto Visual */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 48px;
+            align-items: start;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .card-panel {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 4px;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .card-panel h3 {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        /* Estilización de Tablas Técnicas */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 40px 0;
+            border: 1px solid var(--border-soft);
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--white);
+        }
+
+        th {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 18px 24px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 1rem;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--bg-clean);
+        }
+
+        /* Línea de Tiempo de Implementación */
+        .timeline {
+            position: relative;
+            margin-top: 40px;
+            padding-left: 32px;
+            border-left: 3px solid var(--border-soft);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 48px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-badge {
+            position: absolute;
+            left: -43px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            border: 4px solid var(--white);
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: #94a3b8;
+            padding: 60px 0;
+            border-top: 4px solid var(--accent-blue);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-title {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            nav { display: none; } /* En desarrollo real se implementa menú hamburguesa */
+        }
+    </style>
+</head>
+<body>
+<!-- Cabecera Corporativa -->
+<header>
+<div class="container nav-container">
+<a class="brand-logo" href="#home">La <span data-i18n="t_159">Brújula</span></a>
+<nav>
+<ul>
+<li><a data-i18n="t_228" href="#home">Estrategia</a></li>
+<li><a data-i18n="t_227" href="#metodologia">Metodología D.IS.OP.N</a></li>
+<li><a data-i18n="t_226" href="#plataforma">La Plataforma</a></li>
+<li><a data-i18n="t_225" href="#implementacion">Plan 90 Días</a></li>
+</ul>
+</nav>
+<a class="btn-cta" data-i18n="t_224" href="mailto:contacto@laboratoriobrujula.com.ar">Solicitar Demo Técnica</a>
+</div>
+</header>
+<!-- PÁGINA 1: ESTRATEGIA (HOME) -->
+<main id="home">
+<section class="hero-block">
+<div class="container">
+<span class="section-tag" data-i18n="t_223">Posicionamiento Institucional</span>
+<h1 class="hero-title" data-i18n="t_222">El territorio ya no es una incógnita.<br/>Y tampoco es una foto de hace diez años.<br/>Es una estrategia.</h1>
+<div class="hero-quote" data-i18n="t_221">
+                    "Inteligencia territorial continua que convierte datos multimodales, participación ciudadana y evidencia en tiempo real en estrategia territorial urbana."[cite: 1]
+                </div>
+<p data-i18n="t_220" style="max-width: 850px; font-size: 1.15rem; color: var(--text-main); margin-bottom: 40px;">
+                    Cada ciudad e indicador territorial contiene millones de variables: el barrio donde las condiciones críticas se profundizan hoy, el asentamiento informal surgido el semestre pasado o las redes vecinales respondiendo de forma autónoma. Los modelos de consultoría tradicional analizan el pasado. La Brújula procesa el dato censal de referencia, integra fuentes administrativas continuas, incorpora análisis analítico satelital e incluye la voz de los ciudadanos como datos estructurados de primer orden.[cite: 1]
+                </p>
+<div class="grid-3" style="margin-top: 60px;">
+<div class="card-panel">
+<h3 data-i18n="t_219">Información Multimodal</h3>
+<p data-i18n="t_218">Superamos el sesgo del censo estático combinando registros públicos, imágenes satelitales y aportes comunitarios en una única base integrada.[cite: 1]</p>
+</div>
+<div class="card-panel">
+<h3 data-i18n="t_217">Legitimidad Social</h3>
+<p data-i18n="t_216">La incorporación de los actores locales transforma los mapas técnicos en herramientas de consenso político y viabilidad democrática.[cite: 1]</p>
+</div>
+<div class="card-panel">
+<h3 data-i18n="t_215">Optimización Presupuestaria</h3>
+<p data-i18n="t_214">Permite a los gobiernos subnacionales y agencias de crédito dirigir la inversión en infraestructura exactamente allí donde el impacto socio-urbano es máximo.[cite: 1]</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- PÁGINA 2: METODOLOGÍA TÉCNICA (D.IS.OP.N) -->
+<section class="page-section" id="metodologia">
+<div class="container">
+<div class="section-header">
+<span class="section-tag" data-i18n="t_213">Marco Metodológico Riguroso</span>
+<h2 class="section-title" data-i18n="t_212">El Algoritmo de Integración Sociourbana: Modelo D.IS.OP.N</h2>
+<p data-i18n="t_211" style="margin-top: 15px; font-size: 1.1rem; color: var(--text-muted);">
+                    Nuestra metodología no descansa en suposiciones. Estructuramos la complejidad urbana en cuatro dimensiones matemáticas interconectadas para auditar las brechas de hábitat de forma sistemática.[cite: 1]
+                </p>
+</div>
+<div class="grid-2">
+<div>
+<div style="margin-bottom: 30px;">
+<h3 data-i18n="t_210" style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.25rem;">Derechos Humanos (D)</h3>
+<p data-i18n="t_209">Cuantifica el nivel actual de cumplimiento o acceso efectivo de la población a los servicios e infraestructura urbana básica esenciales (agua segura, saneamiento, energía formal, seguridad en la tenencia).[cite: 1]</p>
+</div>
+<div style="margin-bottom: 30px;">
+<h3 data-i18n="t_208" style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.25rem;">Iniciativa Social (IS)</h3>
+<p data-i18n="t_207">Mide de forma paramétrica la capacidad instalada de las comunidades organizadas, mesas de gestión y redes vecinales para identificar necesidades críticas y proponer soluciones colectivas desde el territorio.[cite: 1]</p>
+</div>
+<div style="margin-bottom: 30px;">
+<h3 data-i18n="t_206" style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.25rem;">Obra Pública (OP)</h3>
+<p data-i18n="t_205">Monitorea y evalúa la intervención estatal material. Mide la inversión física en infraestructura orientada a revertir de forma medible y auditable las vulnerabilidades socioterritoriales.[cite: 1]</p>
+</div>
+<div style="margin-bottom: 30px;">
+<h3 data-i18n="t_204" style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.25rem;">Normas (N)</h3>
+<p data-i18n="t_203">Analiza el andamiaje legal, regulatorio y de planificación (ordenanzas, leyes de suelo, programas institucionales) desarrollado para dotar de sostenibilidad jurídica a los procesos de integración urbana.[cite: 1]</p>
+</div>
+</div>
+<div class="card-panel" style="background-color: var(--bg-clean);">
+<h3 data-i18n="t_202" style="font-size: 1.3rem; margin-bottom: 20px;">Por qué el uso continuo reemplaza al censo estático</h3>
+<p data-i18n="t_201" style="font-size: 0.95rem; margin-bottom: 15px;">
+                        Los censos tradicionales son infraestructuras analíticas indispensables, pero quedan obsoletos frente al dinamismo urbano de América Latina.[cite: 1]
+                    </p>
+<div class="table-wrapper" style="margin: 20px 0 0 0;">
+<table>
+<thead>
+<tr>
+<th data-i18n="t_200">Variable</th>
+<th data-i18n="t_199">Enfoque Tradicional</th>
+<th data-i18n="t_198">Ecosistema Brújula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong data-i18n="t_197">Frecuencia</strong></td>
+<td data-i18n="t_196">Cada 10 años[cite: 1]</td>
+<td data-i18n="t_195">Continua / Por evento[cite: 1]</td>
+</tr>
+<tr>
+<td><strong data-i18n="t_194">Origen</strong></td>
+<td data-i18n="t_193">Muestra estática[cite: 1]</td>
+<td data-i18n="t_192">Multimodal combinada[cite: 1]</td>
+</tr>
+<tr>
+<td><strong data-i18n="t_191">Auditoría</strong></td>
+<td data-i18n="t_190">Ex-post (tardía)[cite: 1]</td>
+<td data-i18n="t_189">Tiempo real (preventiva)[cite: 1]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PÁGINA 3: ARQUITECTURA DE LA PLATAFORMA (PRODUCTO) -->
+<section class="page-section" id="plataforma">
+<div class="container">
+<div class="section-header">
+<span class="section-tag" data-i18n="t_188">Arquitectura del Sistema</span>
+<h2 class="section-title" data-i18n="t_187">Tecnología de Datos para la Gestión del Suelo</h2>
+<p data-i18n="t_186" style="margin-top: 15px; font-size: 1.1rem; color: var(--text-muted);">
+                    Un backend robusto en Python automatiza el procesamiento geoespacial avanzado, entregando interfaces limpias, interactivas y ejecutivas estructuradas bajo dos grandes módulos operativos.
+                </p>
+</div>
+<div class="grid-2">
+<div class="card-panel">
+<div data-i18n="t_185" style="background-color: rgba(37,99,235,0.1); color: var(--accent-blue); padding: 8px 16px; border-radius: 4px; display: inline-block; font-weight: 700; font-size: 0.8rem; margin-bottom: 20px; text-transform: uppercase;">
+                        Módulo de Monitoreo Agregado
+                    </div>
+<h3 data-i18n="t_184" style="font-size: 1.6rem; margin-bottom: 15px;">Módulo: PORTFOLIO</h3>
+<p style="color: var(--text-main); margin-bottom: 20px;">
+                        Diseñado específicamente para la alta dirección pública, secretarios de desarrollo urbano y coordinadores de financiamiento internacional. <strong data-i18n="t_164">PORTFOLIO</strong> centraliza la totalidad de los proyectos e intervenciones territoriales en una vista macro-estratégica.
+                    </p>
+<ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.95rem;">
+<li data-i18n="t_183" style="margin-bottom: 8px;">Consolidación y georreferenciación de la cartera completa de obras y planes de suelo.</li>
+<li data-i18n="t_182" style="margin-bottom: 8px;">Análisis predictivo de desvíos en el territorio mediante cruce de alertas satelitales.</li>
+<li data-i18n="t_181" style="margin-bottom: 8px;">Asignación prioritaria de recursos económicos en base a índices de vulnerabilidad relativa.</li>
+</ul>
+</div>
+<div class="card-panel">
+<div data-i18n="t_180" style="background-color: rgba(16,185,129,0.1); color: var(--success); padding: 8px 16px; border-radius: 4px; display: inline-block; font-weight: 700; font-size: 0.8rem; margin-bottom: 20px; text-transform: uppercase;">
+                        Módulo de Análisis Detallado
+                    </div>
+<h3 data-i18n="t_179" style="font-size: 1.6rem; margin-bottom: 15px;">Módulo: RESULTS</h3>
+<p style="color: var(--text-main); margin-bottom: 20px;">
+                        El entorno analítico profundo para los equipos técnicos, planificadores y auditores de campo. <strong data-i18n="t_163">RESULTS</strong> desglosa las métricas resultantes y el comportamiento empírico de las variables tras el procesamiento algorítmico.
+                    </p>
+<ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.95rem;">
+<li data-i18n="t_178" style="margin-bottom: 8px;">Desglose dinámico de indicadores indexados según el marco analítico D.IS.OP.N.[cite: 1]</li>
+<li data-i18n="t_177" style="margin-bottom: 8px;">Visualización analítica a nivel de radio censal, manzana o parcela de intervención.</li>
+<li data-i18n="t_176" style="margin-bottom: 8px;">Exportación directa de reportes auditables y mapas interactivos listos para organismos de crédito.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- PÁGINA 4: PLAN DE IMPLEMENTACIÓN COMERCIAL (90 DÍAS) -->
+<section class="page-section" id="implementacion">
+<div class="container">
+<div class="section-header">
+<span class="section-tag" data-i18n="t_175">Estrategia de Despliegue</span>
+<h2 class="section-title" data-i18n="t_174">Roadmap de Adopción e Integración Territorial</h2>
+<p data-i18n="t_173" style="margin-top: 15px; font-size: 1.1rem; color: var(--text-muted);">
+                    Nuestra prioridad es evitar fricciones con los equipos técnicos locales. No venimos a desechar sus procesos, sino a potenciarlos y dotarlos de automatización metodológica mediante un esquema ágil de 90 días.
+                </p>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-badge"></div>
+<span class="timeline-time" data-i18n="t_172">Días 01 - 30</span>
+<h3 class="timeline-title" data-i18n="t_171">Fase 1: Diagnóstico Dinámico Basado en Evidencia</h3>
+<p data-i18n="t_170" style="max-width: 850px; color: var(--text-main);">
+                        Relevamiento inicial y unificación de la infraestructura de datos disponible. Ejecutamos la recopilación y limpieza de los registros administrativos de agencias de gobierno locales, normalizando bases de datos heterogéneas y articulando las variables territoriales iniciales bajo estándares científicos estrictos.
+                    </p>
+</div>
+<div class="timeline-item">
+<div class="timeline-badge"></div>
+<span class="timeline-time" data-i18n="t_169">Días 31 - 60</span>
+<h3 class="timeline-title" data-i18n="t_168">Fase 2: Despliegue del Backend e Ingesta Multimodal</h3>
+<p data-i18n="t_167" style="max-width: 850px; color: var(--text-main);">
+                        Configuración del motor analítico en Python y parametrización espacial del territorio objeto de estudio. Se integran los sensores de teledetección satelital incremental para la identificación automática de dinámicas informales y se configuran las interfaces de captura de datos comunitarios y participación ciudadana directa.[cite: 1]
+                    </p>
+</div>
+<div class="timeline-item">
+<div class="timeline-badge"></div>
+<span class="timeline-time" data-i18n="t_166">Días 61 - 90</span>
+<h3 class="timeline-title" data-i18n="t_165">Fase 3: Transferencia de Capacidades y Puesta en Marcha</h3>
+<p style="max-width: 850px; color: var(--text-main);">
+                        Capacitación intensiva a los equipos técnicos municipales y de planificación urbana. Entrega formal de los tableros operativos de control y explotación de datos en los entornos funcionales de <strong data-i18n="t_164">PORTFOLIO</strong> y <strong data-i18n="t_163">RESULTS</strong>, garantizando autonomía metodológica y gobernanza de la información a nivel local.
+                    </p>
+</div>
+</div>
+<div style="margin-top: 60px; text-align: center; background-color: var(--bg-clean); padding: 40px; border-radius: 4px; border: 1px solid var(--border-soft);">
+<h4 data-i18n="t_162" style="font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 12px;">¿Listo para transformar la gestión del territorio?</h4>
+<p data-i18n="t_161" style="margin-bottom: 24px; color: var(--text-muted); max-width: 650px; margin-left: auto; margin-right: auto;">
+                    Diseñamos un entorno adaptado a la realidad presupuestaria y técnica de su institución, asegurando resultados tangibles y auditables en el corto plazo.
+                </p>
+<a class="btn-cta" data-i18n="t_160" href="mailto:contacto@laboratoriobrujula.com.ar">Agendar Sesión de Consultoría</a>
+</div>
+</div>
+</section>
+<!-- Footer Institucional -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<div class="brand-logo" style="color: var(--white); margin-bottom: 20px;">La <span data-i18n="t_159">Brújula</span></div>
+<p data-i18n="t_158" style="font-size: 0.9rem; line-height: 1.6;">
+                        Desarrollamos soluciones metodológicas y tecnológicas avanzadas para la gobernanza del suelo, la justicia espacial y la democratización de datos en América Latina.
+                    </p>
+</div>
+<div>
+<h4 class="footer-title" data-i18n="t_157">Ecosistema</h4>
+<ul class="footer-links">
+<li><a data-i18n="t_156" href="#home">Estrategia Institucional</a></li>
+<li><a data-i18n="t_155" href="#metodologia">Modelo Multidimensional</a></li>
+<li><a data-i18n="t_154" href="#plataforma">Módulos PORTFOLIO &amp; RESULTS</a></li>
+<li><a data-i18n="t_153" href="#implementacion">Roadmap de Adopción</a></li>
+</ul>
+</div>
+<div>
+<h4 class="footer-title" data-i18n="t_152">Contacto Técnico</h4>
+<p data-i18n="t_4" style="font-size: 0.9rem; margin-bottom: 8px;">Laboratorio de la Brújula</p>
+<p data-i18n="t_151" style="font-size: 0.9rem; margin-bottom: 16px;">Buenos Aires, Argentina</p>
+<a data-i18n="t_150" href="mailto:contacto@laboratoriobrujula.com.ar" style="color: var(--white); font-weight: 700; text-decoration: none;">contacto@laboratoriobrujula.com.ar</a>
+</div>
+</div>
+<div style="border-top: 1px solid #334155; padding-top: 30px; text-align: center; font-size: 0.85rem;">
+<p data-i18n="t_149">© 2026 Laboratorio de la Brújula. Documentación Estratégica de Posicionamiento Corporativo y Tecnológico. Todos los derechos reservados.[cite: 1]</p>
+</div>
+</div>
+</footer>
+<script src="/script/translation.js"></script>
+</body>
+</html>

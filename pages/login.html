@@ -1,40 +1,36 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acceso | Laboratorio de La Brújula</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="t_143">Acceso | Laboratorio de La Brújula</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<script>
         tailwind.config = {
             theme: { extend: { colors: { 'cr4': '#005C2B', 'cr5': '#1D392B', 'cr2': '#DAFCE0', 'cr3': '#0DDF72' } } }
         }
     </script>
 </head>
-<body id="login" class="bg-cr4/90 h-screen flex items-center justify-center font-['Montserrat'] px-4">
-    <div class="bg-white p-8 rounded-[30px] w-full max-w-md">
-        <div class="text-center mb-8">
-            <h2 class="text-2xl font-black text-cr5 uppercase tracking-tighter">Acceso Restringido</h2>
-            <p class="text-xs text-slate-400 font-bold mt-2 uppercase tracking-widest">Chatbot Normativo</p>
-        </div>
-        
-        <form id="login-form" class="space-y-6">
-            <div>
-                <label class="text-[10px] font-black text-cr4 uppercase tracking-widest mb-2 block">Clave de Seguridad</label>
-                <input type="password" id="password" required 
-                    class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-cr3/20 focus:border-cr3 outline-none transition-all text-center text-lg tracking-[0.5em]"
-                    placeholder="••••••••">
-            </div>
-            <button type="submit" id="btn-submit"
-                class="w-full py-4 bg-cr4/90 hover:bg-cr5/90 text-white rounded-2xl font-bold uppercase tracking-widest transition-all shadow-lg active:scale-95 disabled:opacity-50">
+<body class="bg-cr4/90 h-screen flex items-center justify-center font-['Montserrat'] px-4" id="login">
+<div class="bg-white p-8 rounded-[30px] w-full max-w-md">
+<div class="text-center mb-8">
+<h2 class="text-2xl font-black text-cr5 uppercase tracking-tighter" data-i18n="t_142">Acceso Restringido</h2>
+<p class="text-xs text-slate-400 font-bold mt-2 uppercase tracking-widest" data-i18n="t_141">Chatbot Normativo</p>
+</div>
+<form class="space-y-6" id="login-form">
+<div>
+<label class="text-[10px] font-black text-cr4 uppercase tracking-widest mb-2 block" data-i18n="t_140">Clave de Seguridad</label>
+<input class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-cr3/20 focus:border-cr3 outline-none transition-all text-center text-lg tracking-[0.5em]" id="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<button class="w-full py-4 bg-cr4/90 hover:bg-cr5/90 text-white rounded-2xl font-bold uppercase tracking-widest transition-all shadow-lg active:scale-95 disabled:opacity-50" data-i18n="t_139" id="btn-submit" type="submit">
                 Entrar a la aplicación
             </button>
-            <p id="error-msg" class="text-red-500 text-[10px] font-bold text-center uppercase hidden">Clave incorrecta. Intente de nuevo.</p>
-        </form>
-    </div>
-
-    <script>
+<p class="text-red-500 text-[10px] font-bold text-center uppercase hidden" data-i18n="t_138" id="error-msg">Clave incorrecta. Intente de nuevo.</p>
+</form>
+</div>
+<script>
         // Dirección de tu túnel de Cloudflare
         const API_URL = "https://chatbot.laboratoriobrujula.com.ar/api/verify";
 
@@ -76,6 +72,7 @@
             }
         });
     </script>
-    <script type="module" src="/script/generative_bg.js"></script>
+<script src="/script/generative_bg.js" type="module"></script>
+<script src="/script/translation.js"></script>
 </body>
 </html>

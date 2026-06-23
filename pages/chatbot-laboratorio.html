@@ -1,16 +1,15 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChatBot normativo | Laboratorio de La Brújula</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="t_90">ChatBot normativo | Laboratorio de La Brújula</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -29,8 +28,7 @@
             }
         }
     </script>
-
-    <style>
+<style>
         :root {
             --primary: #005C2B; /* cr4 */
             --accent: #0DDF72;  /* cr3 */
@@ -49,8 +47,7 @@
         
         header { padding-top: env(safe-area-inset-top); }
     </style>
-
-    <script type="importmap">
+<script type="importmap">
     {
       "imports": {
         "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
@@ -59,115 +56,103 @@
     </script>
 </head>
 <body class="overflow-hidden flex flex-col h-screen w-full bg-cr1/90 text-cr6 font-f1">
-
-    <header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5/90 h-16 w-full flex-shrink-0">
-        <div class="flex items-center gap-5">
-            <button id="open-sidebar" class="p-2.5 hover:bg-cr3/20 rounded-2xl text-cr1 transition-all lg:hidden border border-white/10">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-            </button>
-            <div class="flex items-center gap-4">
-                <a href="#" class="flex items-center space-x-3">
-                    <img src="../assets/img/logo-color.png" alt="Logo" class="h-7 md:h-9">
-                </a>
-                <h1 class="text-cr2 font-bold text-xl tracking-tighter uppercase hidden sm:block">
-                    ChatBot Normativo <span class="font-light">| LABORATORIO DE LA BRÚJULA</span>
-                </h1>
-            </div>
-        </div>
-        <div id="doc-count" class="text-[10px] bg-cr3/90 text-cr5 px-3 py-1 rounded-full font-black uppercase tracking-widest hidden md:block">
+<header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5/90 h-16 w-full flex-shrink-0">
+<div class="flex items-center gap-5">
+<button class="p-2.5 hover:bg-cr3/20 rounded-2xl text-cr1 transition-all lg:hidden border border-white/10" id="open-sidebar">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="flex items-center gap-4">
+<a class="flex items-center space-x-3" href="#">
+<img alt="Logo" class="h-7 md:h-9" src="../assets/img/logo-color.png"/>
+</a>
+<h1 class="text-cr2 font-bold text-xl tracking-tighter uppercase hidden sm:block">
+                    ChatBot Normativo <span class="font-light" data-i18n="t_89">| LABORATORIO DE LA BRÚJULA</span>
+</h1>
+</div>
+</div>
+<div class="text-[10px] bg-cr3/90 text-cr5 px-3 py-1 rounded-full font-black uppercase tracking-widest hidden md:block" data-i18n="t_88" id="doc-count">
             0 documentos activos
         </div>
-    </header>
-
-    <div class="flex flex-1 overflow-hidden">
-        <aside id="sidebar" class="sidebar-transition w-80 flex-shrink-0 border-r border-slate-200 bg-white flex flex-col overflow-hidden relative z-20 shadow-xl">
-            <div class="p-5 border-b border-slate-100 flex items-center justify-between lg:hidden">
-                <span class="text-xs font-bold text-cr5">MENÚ DE FUENTES</span>
-                <button id="close-sidebar" class="text-slate-400 hover:text-cr4">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                </button>
-            </div>
-
-            <div class="p-6 flex-1 overflow-y-auto custom-scrollbar">
-                <div class="mb-6">
-                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-4 px-1">Fuentes de Normativa</h3>
-                    
-                    <button id="btn-upload" class="w-full py-3 px-4 flex items-center justify-center gap-2 text-[11px] font-extrabold text-cr4 border-2 border-dashed border-cr2 rounded-xl hover:bg-cr2/30 hover:border-cr3 transition-all uppercase tracking-wider mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="sidebar-transition w-80 flex-shrink-0 border-r border-slate-200 bg-white flex flex-col overflow-hidden relative z-20 shadow-xl" id="sidebar">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between lg:hidden">
+<span class="text-xs font-bold text-cr5" data-i18n="t_87">MENÚ DE FUENTES</span>
+<button class="text-slate-400 hover:text-cr4" id="close-sidebar">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+</button>
+</div>
+<div class="p-6 flex-1 overflow-y-auto custom-scrollbar">
+<div class="mb-6">
+<h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-4 px-1" data-i18n="t_86">Fuentes de Normativa</h3>
+<button class="w-full py-3 px-4 flex items-center justify-center gap-2 text-[11px] font-extrabold text-cr4 border-2 border-dashed border-cr2 rounded-xl hover:bg-cr2/30 hover:border-cr3 transition-all uppercase tracking-wider mb-4" id="btn-upload">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
                         Cargar Normativa
                     </button>
-                    <input type="file" id="file-input" class="hidden" multiple accept=".txt,.pdf,.md,.json">
-
-                    <div id="indexing-loader" class="hidden mb-4 p-4 bg-cr2/20 rounded-xl animate-pulse border border-cr2">
-                        <div class="flex items-center gap-3 text-[10px] text-cr5 font-bold uppercase tracking-widest">
-                            <svg class="animate-spin text-cr3" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-                            <span>Indexando...</span>
-                        </div>
-                    </div>
-
-                    <div id="document-list" class="space-y-2">
-                        <div class="text-center py-8">
-                            <p class="text-[10px] text-slate-400 font-medium italic">No hay documentos cargados.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="summary-container" class="hidden mt-8 p-5 bg-cr2/10 rounded-[20px] border border-cr2/30 shadow-inner">
-                    <h4 class="text-[9px] font-black text-cr4 uppercase tracking-widest mb-3 flex items-center gap-2">
-                        <span class="w-4 h-4 rounded-full bg-cr3/90 flex items-center justify-center text-[8px] text-cr5">!</span>
+<input accept=".txt,.pdf,.md,.json" class="hidden" id="file-input" multiple="" type="file"/>
+<div class="hidden mb-4 p-4 bg-cr2/20 rounded-xl animate-pulse border border-cr2" id="indexing-loader">
+<div class="flex items-center gap-3 text-[10px] text-cr5 font-bold uppercase tracking-widest">
+<svg class="animate-spin text-cr3" fill="none" height="14" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+<span data-i18n="t_85">Indexando...</span>
+</div>
+</div>
+<div class="space-y-2" id="document-list">
+<div class="text-center py-8">
+<p class="text-[10px] text-slate-400 font-medium italic" data-i18n="t_84">No hay documentos cargados.</p>
+</div>
+</div>
+</div>
+<div class="hidden mt-8 p-5 bg-cr2/10 rounded-[20px] border border-cr2/30 shadow-inner" id="summary-container">
+<h4 class="text-[9px] font-black text-cr4 uppercase tracking-widest mb-3 flex items-center gap-2" data-i18n="t_83">
+<span class="w-4 h-4 rounded-full bg-cr3/90 flex items-center justify-center text-[8px] text-cr5">!</span>
                         Resumen de Guía
                     </h4>
-                    <p id="summary-text" class="text-xs text-cr5/80 leading-relaxed italic font-medium"></p>
-                </div>
-            </div>
-
-            <div class="p-6 border-t border-slate-100 bg-slate-50">
-                <div class="flex items-center justify-between">
-                    <div class="flex flex-col">
-                        <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">IA Engine</span>
-                        <div class="flex items-center gap-2 mt-1">
-                            <div class="w-2 h-2 rounded-full bg-cr3/90 animate-pulse"></div>
-                            <span class="text-[10px] font-bold text-cr5">Gemini 3 Flash</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <main class="flex-1 flex flex-col relative min-w-0 bg-cr1/90">
-            <div id="chat-container" class="flex-1 overflow-y-auto p-4 md:p-10 space-y-6 custom-scrollbar bg-gradient-to-b from-transparent to-cr2/5">
-                <div id="empty-state" class="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto space-y-6">
-                    <div class="w-20 h-20 bg-cr2/30 text-cr4 rounded-[30px] flex items-center justify-center shadow-lg transform rotate-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    </div>
-                    <div>
-                        <h2 class="text-3xl font-black text-cr5 mb-3 tracking-tight">Consulta sobre normativas</h2>
-                        <p class="text-sm text-cr5/60 font-medium px-4">Sube archivos PDF o texto para preguntar dudas específicas sobre ordenanzas municipales y planeamiento urbano.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="p-6 md:p-10 bg-gradient-to-t from-cr1 via-cr1 to-transparent">
-                <div class="max-w-4xl mx-auto">
-                    <form id="chat-form" class="relative flex items-end gap-3 bg-white rounded-[24px] border border-cr2 shadow-2xl p-3 focus-within:ring-4 focus-within:ring-cr3/10 transition-all duration-300">
-                        <textarea id="chat-input" rows="1" placeholder="Sube normativas primero..." disabled
-                            class="flex-1 bg-transparent border-none focus:ring-0 text-cr5 py-3 px-4 resize-none text-sm font-medium disabled:opacity-40"></textarea>
-                        <button type="submit" id="btn-send" disabled
-                            class="p-4 bg-cr4/90 hover:bg-cr5/90 disabled:bg-slate-200 text-cr1 rounded-2xl transition-all shadow-lg hover:scale-105 active:scale-95">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-                        </button>
-                    </form>
-                    <p class="text-[9px] font-bold text-center text-slate-400 mt-5 uppercase tracking-[0.2em]">
+<p class="text-xs text-cr5/80 leading-relaxed italic font-medium" id="summary-text"></p>
+</div>
+</div>
+<div class="p-6 border-t border-slate-100 bg-slate-50">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[8px] font-black text-slate-400 uppercase tracking-widest" data-i18n="t_82">IA Engine</span>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-2 h-2 rounded-full bg-cr3/90 animate-pulse"></div>
+<span class="text-[10px] font-bold text-cr5" data-i18n="t_81">Gemini 3 Flash</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col relative min-w-0 bg-cr1/90">
+<div class="flex-1 overflow-y-auto p-4 md:p-10 space-y-6 custom-scrollbar bg-gradient-to-b from-transparent to-cr2/5" id="chat-container">
+<div class="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto space-y-6" id="empty-state">
+<div class="w-20 h-20 bg-cr2/30 text-cr4 rounded-[30px] flex items-center justify-center shadow-lg transform rotate-3">
+<svg fill="none" height="36" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="36" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+</div>
+<div>
+<h2 class="text-3xl font-black text-cr5 mb-3 tracking-tight" data-i18n="t_80">Consulta sobre normativas</h2>
+<p class="text-sm text-cr5/60 font-medium px-4" data-i18n="t_79">Sube archivos PDF o texto para preguntar dudas específicas sobre ordenanzas municipales y planeamiento urbano.</p>
+</div>
+</div>
+</div>
+<div class="p-6 md:p-10 bg-gradient-to-t from-cr1 via-cr1 to-transparent">
+<div class="max-w-4xl mx-auto">
+<form class="relative flex items-end gap-3 bg-white rounded-[24px] border border-cr2 shadow-2xl p-3 focus-within:ring-4 focus-within:ring-cr3/10 transition-all duration-300" id="chat-form">
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-cr5 py-3 px-4 resize-none text-sm font-medium disabled:opacity-40" disabled="" id="chat-input" placeholder="Sube normativas primero..." rows="1"></textarea>
+<button class="p-4 bg-cr4/90 hover:bg-cr5/90 disabled:bg-slate-200 text-cr1 rounded-2xl transition-all shadow-lg hover:scale-105 active:scale-95" disabled="" id="btn-send" type="submit">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+</button>
+</form>
+<p class="text-[9px] font-bold text-center text-slate-400 mt-5 uppercase tracking-[0.2em]" data-i18n="t_78">
                         Este sitio utiliza IA. Verifica siempre en los documentos oficiales del Laboratorio.
                     </p>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <script src="../script/chatbot.js"></script>
-    <script type="module" src="/script/generative_bg.js"></script>
+</div>
+</div>
+</main>
+</div>
+<script src="../script/chatbot.js"></script>
+<script src="/script/generative_bg.js" type="module"></script>
+<script src="/script/translation.js"></script>
 </body>
 </html>

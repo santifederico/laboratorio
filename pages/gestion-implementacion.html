@@ -1,18 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
 
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciativas | Laboratorio de La Brújula</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;700&family=Montserrat:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="..." crossorigin="" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="t_92">Iniciativas | Laboratorio de La Brújula</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;700&amp;family=Montserrat:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="..." rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -35,80 +33,63 @@
         }
     </script>
 </head>
-
 <body class="bg-cr6/90">
-    <canvas id="territory-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[0]" style="mix-blend-mode: screen; opacity: 0.6;"></canvas>
-    <header>
-        <nav class="bg-cr6/50 fixed w-full z-50 top-0 start-0 border-b border-default backdrop-blur-sm transform">
-            <div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-3 md:py-4">
-                <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse" id="logo-mobile-toggle">
-                    <div class="flex items-center gap-2">
-                        <img src="../assets/img/logo-color.png" alt="Logo" class="h-7 md:h-9">
-                        <p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-[16px] md:text-2xl">
+<canvas class="fixed inset-0 w-full h-full pointer-events-none z-[0]" id="territory-canvas" style="mix-blend-mode: screen; opacity: 0.6;"></canvas>
+<header>
+<nav class="bg-cr6/50 fixed w-full z-50 top-0 start-0 border-b border-default backdrop-blur-sm transform">
+<div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-3 md:py-4">
+<a class="flex items-center space-x-3 rtl:space-x-reverse" href="/" id="logo-mobile-toggle">
+<div class="flex items-center gap-2">
+<img alt="Logo" class="h-7 md:h-9" src="../assets/img/logo-color.png"/>
+<p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-[16px] md:text-2xl" data-i18n="t_16">
                             LABORATORIO DE LA BRÚJULA
                         </p>
-                    </div>
-                </a>
-
-                <button data-collapse-toggle="navbar-default" type="button"
-                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-cr2 rounded-base md:hidden hover:bg-cr6/50 focus:outline-none focus:ring-2 focus:ring-cr2"
-                    aria-controls="navbar-default" aria-expanded="false">
-                    <span class="sr-only">Abrir menú principal</span>
-                    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"
-                            class="text-cr2" />
-                    </svg>
-                </button>
-
-                <div class="hidden w-full md:block md:w-auto absolute top-full left-0 right-0 md:relative"
-                    id="navbar-default">
-
-                    <ul class="font-medium flex flex-col p-4 mt-3 md:p-0 border border-gray-100 rounded-lg 
-                       bg-cr5/90 shadow-lg w-11/12 mx-auto 
-                       md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent md:shadow-none 
-                       md:w-auto md:mx-0">
-
-                        <li>
-                            <a href="/investigacion-desarrollo"
-                                class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 
-                               md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0">Investigación</a>
-                        </li>
-                        <li>
-                            <a href="/servicios"
-                                class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 
-                               md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0">Iniciativas</a>
-                        </li>
-                        <li>
-                            <a href="/publicaciones"
-                                class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 
-                               md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0">Publicaciones</a>
-                        </li>
-                        <li>
-                            <a href="/contacto" class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 
-                               md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0">Contacto</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- CONSULTORIAS -->
-    <section
-        class="bg-cr3/90 flex flex-col md:flex-row min-h-auto md:min-h-[600px] w-full pt-12 md:pt-24 pb-20 items-stretch">
-        <div id="gestion-implementacion style=" height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
-        <div class="w-full md:w-1/2 flex flex-col justify-between px-6 md:px-10 xl:pl-28 xl:pr-20 pt-0">
-            <div class="flex">
-                <h2 id="anim-gestion-implementacion-h2"
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-0 transition-all duration-1000 ease-out">
+</div>
+</a>
+<!-- Lang Toggle -->
+<div class="flex items-center gap-1 font-f1 font-bold text-cr2 text-xs md:text-sm px-2 py-1 rounded border border-cr2/50 transition-all md:order-2 ml-auto md:ml-0 mr-4 md:mr-0 z-50" id="lang-toggle-container">
+<button class="transition-opacity hover:opacity-100" id="btn-esp">ESP</button>
+<span class="opacity-50">|</span>
+<button class="transition-opacity opacity-50 hover:opacity-100" id="btn-eng">ENG</button>
+<span class="opacity-50">|</span>
+<button class="transition-opacity opacity-50 hover:opacity-100" id="btn-por">POR</button>
+</div>
+<button aria-controls="navbar-default" aria-expanded="false" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-cr2 rounded-base md:hidden hover:bg-cr6/50 focus:outline-none focus:ring-2 focus:ring-cr2" data-collapse-toggle="navbar-default" type="button">
+<span class="sr-only" data-i18n="t_75">Abrir menú principal</span>
+<svg aria-hidden="true" class="w-6 h-6" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path class="text-cr2" d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="hidden w-full md:block md:w-auto absolute top-full left-0 right-0 md:relative" id="navbar-default">
+<ul class="font-medium flex flex-col p-4 mt-3 md:p-0 border border-gray-100 rounded-lg bg-cr5/90 shadow-lg w-11/12 mx-auto md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent md:shadow-none md:w-auto md:mx-0">
+<li>
+<a class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0" data-i18n="t_74" href="/investigacion-desarrollo">Investigación</a>
+</li>
+<li>
+<a class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0" data-i18n="t_14" href="/servicios">Iniciativas</a>
+</li>
+<li>
+<a class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0" data-i18n="t_9" href="/publicaciones">Publicaciones</a>
+</li>
+<li>
+<a class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0" data-i18n="t_5" href="/contacto">Contacto</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+</header>
+<!-- CONSULTORIAS -->
+<section class="bg-cr3/90 flex flex-col md:flex-row min-h-auto md:min-h-[600px] w-full pt-12 md:pt-24 pb-20 items-stretch">
+<div height:0;="" id="gestion-implementacion style=" margin:0;="" padding:0;="" position:relative;="" top:-80px;"=""></div>
+<div class="w-full md:w-1/2 flex flex-col justify-between px-6 md:px-10 xl:pl-28 xl:pr-20 pt-0">
+<div class="flex">
+<h2 class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 md:mb-12 xl:mb-20 opacity-0 transition-all duration-1000 ease-out" data-i18n="t_57" id="anim-gestion-implementacion-h2">
                     Gestión e implementación
                 </h2>
-            </div>
-            <div class="flex flex-col mb-10 md:mb-0">
-
-                <p id="anim-gestion-implementacion-parrafo"
-                    class="font-f2 tracking-[-0.07em] text-cr6 text-lg md:text-lg xl:text-2xl mt-6 md:mt-10 xl:mt-20 mb-8 md:mb-10 xl:mb-12 opacity-0 transition-all duration-1000 ease-out">
+</div>
+<div class="flex flex-col mb-10 md:mb-0">
+<p class="font-f2 tracking-[-0.07em] text-cr6 text-lg md:text-lg xl:text-2xl mt-6 md:mt-10 xl:mt-20 mb-8 md:mb-10 xl:mb-12 opacity-0 transition-all duration-1000 ease-out" data-i18n="t_91" id="anim-gestion-implementacion-parrafo">
                     Ofrecemos asistencia técnica especializada a instituciones públicas y privadas para impulsar
                     procesos de transformación territorial, empleando tecnologías de vanguardia como motor fundamental
                     en la generación de soluciones. Abordamos los desafíos de manera integral y trabajamos en estrecha
@@ -117,221 +98,176 @@
                     respeto y la promoción de los derechos humanos, asegurando un desarrollo equitativo y sostenible
                     sustentado en el potencial de la innovación tecnológica.
                 </p>
-                <div class="flex">
-                    <button id="anim-gestion-implementacion-boton" type="button"
-                        class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90 focus:outline-none rounded-full text-base md:text-base px-6 py-3 md:px-8 md:py-3 text-center transition opacity-0 transition-all duration-1000 ease-out">
+<div class="flex">
+<button class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90 focus:outline-none rounded-full text-base md:text-base px-6 py-3 md:px-8 md:py-3 text-center transition opacity-0 transition-all duration-1000 ease-out" data-i18n="t_5" id="anim-gestion-implementacion-boton" type="button">
                         Contacto
                     </button>
-                </div>
-            </div>
-        </div>
-        <div class="hidden md:flex md:w-1/2 flex-col md:mt-0 bg-transparent md:px-8">
-            <div class="flex w-full h-full items-center lg:w-3/4 xl:w-3/4">
-                <img id="anim-meto-img"
-                    class="hidden w-full h-full object-cover object-center rounded-2xl transform opacity-0 grayscale opacity-70 transition-all duration-1000 ease-out"
-                    src="../assets/img/aerial_urban.png" alt="Imagen Decorativa">
-                <!--sacar el hidden para mostrar imagen-->
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="flex flex-col bg-cr4/90 py-0 h-full">
-        <div id="contacto" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
-
-        <div class="flex flex-col md:flex-row w-full h-full">
-            <!-- Texto -->
-            <div class="w-full md:w-1/2 px-6 md:px-8 xl:pl-24 xl:pr-16 pb-8 md:pb-0 order-2 md:order-1">
-
-                <h2 id="anim-contacto-h2"
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-5xl sm:text-6xl md:text-6xl xl:text-[90px] leading-[0.9] mt-0 sm:mt-2 md:mt-0 font-stretch-condensed mb-6 sm:mb-10 md:mb-10 xl:mb-20 opacity-0 transition-all duration-1000 ease-out pt-16 sm:pt-20 md:pt-24">
+</div>
+</div>
+</div>
+<div class="hidden md:flex md:w-1/2 flex-col md:mt-0 bg-transparent md:px-8">
+<div class="flex w-full h-full items-center lg:w-3/4 xl:w-3/4">
+<img alt="Imagen Decorativa" class="hidden w-full h-full object-cover object-center rounded-2xl transform opacity-0 grayscale opacity-70 transition-all duration-1000 ease-out" id="anim-meto-img" src="../assets/img/aerial_urban.png"/>
+<!--sacar el hidden para mostrar imagen-->
+</div>
+</div>
+</section>
+<!-- CONTACTO -->
+<section class="flex flex-col bg-cr4/90 py-0 h-full">
+<div id="contacto" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
+<div class="flex flex-col md:flex-row w-full h-full">
+<!-- Texto -->
+<div class="w-full md:w-1/2 px-6 md:px-8 xl:pl-24 xl:pr-16 pb-8 md:pb-0 order-2 md:order-1">
+<h2 class="font-f1 tracking-tighter font-bold inline-block text-cr3 text-5xl sm:text-6xl md:text-6xl xl:text-[90px] leading-[0.9] mt-0 sm:mt-2 md:mt-0 font-stretch-condensed mb-6 sm:mb-10 md:mb-10 xl:mb-20 opacity-0 transition-all duration-1000 ease-out pt-16 sm:pt-20 md:pt-24" data-i18n="t_5" id="anim-contacto-h2">
                     Contacto
                 </h2>
-
-                <div id="anim-contacto-parrafo" class="opacity-0 transition-all duration-1000 ease-out">
-                    <p class="font-f2 tracking-[-0.07em] text-cr1 text-lg sm:text-xl md:text-xl mb-4 xl:text-2xl">
+<div class="opacity-0 transition-all duration-1000 ease-out" id="anim-contacto-parrafo">
+<p class="font-f2 tracking-[-0.07em] text-cr1 text-lg sm:text-xl md:text-xl mb-4 xl:text-2xl" data-i18n="t_21">
                         Para consultas, propuestas de colaboración o solicitud de asistencia técnica, invitamos a
                         contactarnos a través de nuestros canales.
                     </p>
-
-                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
-
-                    <div
-                        class="flex flex-col sm:flex-col md:flex-col lg:flex-col xl:flex-row   sm:space-x-4 md:space-x-2">
-                        <div class="w-full sm:w-1/3 md:w-1/2">
-                            <p class="font-f1 tracking-[-0.07em] text-cr2 text-lg sm:text-xl md:text-xl mb-3 font-bold">
+<hr class="border-t-[3px] border-dotted border-cr1 my-3"/>
+<div class="flex flex-col sm:flex-col md:flex-col lg:flex-col xl:flex-row sm:space-x-4 md:space-x-2">
+<div class="w-full sm:w-1/3 md:w-1/2">
+<p class="font-f1 tracking-[-0.07em] text-cr2 text-lg sm:text-xl md:text-xl mb-3 font-bold" data-i18n="t_20">
                                 Email</p>
-                        </div>
-                        <div class="w-full sm:w-2/3 md:w-1/2">
-                            <p class="font-f1 tracking-[-0.07em] text-cr1 text-lg sm:text-xl md:text-xl mb-3">
-                                <a href="mailto:info@laboratoriobrujula.com.ar?subject=Contacto&body=Quisiera%20más%20información%20sobre%20sus%20iniciativas."
-                                    class="hover:underline">
+</div>
+<div class="w-full sm:w-2/3 md:w-1/2">
+<p class="font-f1 tracking-[-0.07em] text-cr1 text-lg sm:text-xl md:text-xl mb-3">
+<a class="hover:underline" data-i18n="t_19" href="mailto:info@laboratoriobrujula.com.ar?subject=Contacto&amp;body=Quisiera%20más%20información%20sobre%20sus%20iniciativas.">
                                     info@laboratoriobrujula.com.ar
                                 </a>
-                            </p>
-                        </div>
-                    </div>
-
-                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
-
-                    <div class="flex flex-row items-center space-x-4">
-                        <div class="w-1/3 md:w-1/2">
-                            <p class="font-f1 tracking-[-0.07em] text-cr2 text-lg sm:text-xl md:text-xl font-bold">
+</p>
+</div>
+</div>
+<hr class="border-t-[3px] border-dotted border-cr1 my-3"/>
+<div class="flex flex-row items-center space-x-4">
+<div class="w-1/3 md:w-1/2">
+<p class="font-f1 tracking-[-0.07em] text-cr2 text-lg sm:text-xl md:text-xl font-bold" data-i18n="t_18">
                                 Redes
                             </p>
-                        </div>
-
-                        <div class="w-2/3 md:w-1/2 flex items-center">
-                            <a href="https://www.linkedin.com/company/laboratorio-de-la-br%C3%BAjula/" target="_blank"
-                                rel="noopener noreferrer" class="text-body hover:text-heading">
-                                <svg class="w-5 h-5 invert" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                    viewBox="0 0 448 512">
-                                    <path
-                                        d="M416 32H31.9C14.3 32 0 46 0 63.6V448c0 17.7 14.3 32 31.9 32H416c17.6 0 32-14.3 32-32V63.6C448 46 433.6 32 416 32zM135.4 416H69V202.2h66.5V416zM102.2 175.8c-21.3 0-38.5-17.3-38.5-38.5S80.9 99 102.2 99s38.5 17.3 38.5 38.5-17.2 38.3-38.5 38.3zm282.1 240.2h-66.6V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.6V202.2h63.9v29.2h.9c8.9-17 30.6-34.9 62.9-34.9 67.2 0 79.6 44.3 79.6 101.8V416z" />
-                                </svg>
-                                <span class="sr-only">Linkedin</span>
-                            </a>
-
-                            <a href="https://x.com/lab_brujula" target="_blank" rel="noopener noreferrer"
-                                class="text-body hover:text-heading ms-5">
-                                <svg class="w-5 h-5 invert" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                    width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z" />
-                                </svg>
-                                <span class="sr-only">Twitter page</span>
-                            </a>
-
-                            <a href="https://github.com/Laboratorio-Brujula" target="_blank" rel="noopener noreferrer"
-                                class="text-body hover:text-heading ms-5">
-                                <svg class="w-5 h-5 invert" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                    width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                    <path fill-rule="evenodd"
-                                        d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.317.044.62.163.885.346.266.183.487.426.647.71.135.253.318.476.538.655a2.079 2.079 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37-2.219-.259-4.554-1.138-4.554-5.07a4.022 4.022 0 0 1 1.031-2.75 3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05.37.858.406 1.828.101 2.713a4.017 4.017 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.471 2.471 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814 0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421 10.473 10.473 0 0 0 1.313-6.948 10.32 10.32 0 0 0-3.39-6.165A9.847 9.847 0 0 0 12.007 2Z"
-                                        clip-rule="evenodd" />
-                                </svg>
-                                <span class="sr-only">GitHub account</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <hr class="border-t-[3px] border-dotted border-cr1 my-3">
-
-                    <p
-                        class="font-f2 tracking-[-0.07em] text-cr1 text-sm sm:text-base md:text-base mt-4 xl:text-2xl md:mb-4">
+</div>
+<div class="w-2/3 md:w-1/2 flex items-center">
+<a class="text-body hover:text-heading" href="https://www.linkedin.com/company/laboratorio-de-la-br%C3%BAjula/" rel="noopener noreferrer" target="_blank">
+<svg class="w-5 h-5 invert" fill="currentColor" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M416 32H31.9C14.3 32 0 46 0 63.6V448c0 17.7 14.3 32 31.9 32H416c17.6 0 32-14.3 32-32V63.6C448 46 433.6 32 416 32zM135.4 416H69V202.2h66.5V416zM102.2 175.8c-21.3 0-38.5-17.3-38.5-38.5S80.9 99 102.2 99s38.5 17.3 38.5 38.5-17.2 38.3-38.5 38.3zm282.1 240.2h-66.6V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.6V202.2h63.9v29.2h.9c8.9-17 30.6-34.9 62.9-34.9 67.2 0 79.6 44.3 79.6 101.8V416z"></path>
+</svg>
+<span class="sr-only" data-i18n="t_3">Linkedin</span>
+</a>
+<a class="text-body hover:text-heading ms-5" href="https://x.com/lab_brujula" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5 invert" fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z"></path>
+</svg>
+<span class="sr-only" data-i18n="t_2">Twitter page</span>
+</a>
+<a class="text-body hover:text-heading ms-5" href="https://github.com/Laboratorio-Brujula" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5 invert" fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.317.044.62.163.885.346.266.183.487.426.647.71.135.253.318.476.538.655a2.079 2.079 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37-2.219-.259-4.554-1.138-4.554-5.07a4.022 4.022 0 0 1 1.031-2.75 3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05.37.858.406 1.828.101 2.713a4.017 4.017 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.471 2.471 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814 0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421 10.473 10.473 0 0 0 1.313-6.948 10.32 10.32 0 0 0-3.39-6.165A9.847 9.847 0 0 0 12.007 2Z" fill-rule="evenodd"></path>
+</svg>
+<span class="sr-only" data-i18n="t_1">GitHub account</span>
+</a>
+</div>
+</div>
+<hr class="border-t-[3px] border-dotted border-cr1 my-3"/>
+<p class="font-f2 tracking-[-0.07em] text-cr1 text-sm sm:text-base md:text-base mt-4 xl:text-2xl md:mb-4" data-i18n="t_17">
                         Colaboramos estrechamente con nuestros socios para implementar metodologías de alto impacto.
                     </p>
-                </div>
-            </div>
-
-            <!-- Imagen -->
-            <div id="anim-contacto-img" class="w-full md:hidden lg:block md:w-1/2 h-full md:h-full md:min-h-[500px] px-4 md:px-0 md:py-0 lg:h-auto lg:py-0 lg:mb-0 xl:px-0 py-0
-           order-1 md:order-2 opacity-0 transition-all duration-1000 ease-out
-           flex md:flex md:items-center">
-                <img src="../assets/img/contacto.png"
-                    class="w-full h-auto md:h-full object-cover md:object-cover shadow-xl md:shadow-none md:self-center">
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-cr6/90">
-        <div class="px-6 md:px-10 xl:px-28 py-12 md:py-16 xl:py-24">
-            <div class="md:flex md:justify-between">
-                <div class="mb-8 md:mb-0">
-                    <div class="flex items-center gap-2 mt-0 md:mt-auto">
-                        <img src="../assets/img/logo-color.png" alt="Logo" class="h-8 md:h-10">
-                        <p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-xl md:text-2xl">
+</div>
+</div>
+<!-- Imagen -->
+<div class="w-full md:hidden lg:block md:w-1/2 h-full md:h-full md:min-h-[500px] px-4 md:px-0 md:py-0 lg:h-auto lg:py-0 lg:mb-0 xl:px-0 py-0 order-1 md:order-2 opacity-0 transition-all duration-1000 ease-out flex md:flex md:items-center" id="anim-contacto-img">
+<img class="w-full h-auto md:h-full object-cover md:object-cover shadow-xl md:shadow-none md:self-center" src="../assets/img/contacto.png"/>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="bg-cr6/90">
+<div class="px-6 md:px-10 xl:px-28 py-12 md:py-16 xl:py-24">
+<div class="md:flex md:justify-between">
+<div class="mb-8 md:mb-0">
+<div class="flex items-center gap-2 mt-0 md:mt-auto">
+<img alt="Logo" class="h-8 md:h-10" src="../assets/img/logo-color.png"/>
+<p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-xl md:text-2xl" data-i18n="t_16">
                             LABORATORIO DE LA BRÚJULA</p>
-                    </div>
-                </div>
-                <div class="grid grid-cols-3 gap-4 md:gap-8 lg:gap-6">
-                    <div>
-                        <h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4">Iniciativas</h2>
-                        <ul class="text-cr1 text-sm font-f1 space-y-2">
-                            <li>
-                                <a href="/novedades" class="hover:text-cr3">Novedades</a>
-                            </li>
-                            <li>
-                                <a href="/gestion-implementacion" class="hover:text-cr3">Iniciativas</a>
-                            </li>
-                            <li>
-                                <a href="/observatorio" class="hover:text-cr3">Proyectos</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4">Recursos</h2>
-                        <ul class="text-cr1 text-sm font-f1 space-y-2">
-                            <li>
-                                <a href="/investigacion-desarrollo" class="hover:text-cr3">Plataforma</a>
-                            </li>
-                            <li>
-                                <a href="/ide-laboratorio" class="hover:text-cr3">IDE Laboratorio</a>
-                            </li>
-                            <li>
-                                <a href="/publicaciones" class="hover:text-cr3">Publicaciones</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4">Nosotros</h2>
-                        <ul class="text-cr1 text-sm font-f1 space-y-2">
-                            <li>
-                                <a href="/equipo" class="hover:text-cr3">Equipo</a>
-                            </li>
-                            <li>
-                                <a href="/sumarse" class="hover:text-cr3">Sumarse</a>
-                            </li>
-                            <li>
-                                <a href="/contacto" class="hover:text-cr3">Contacto</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <hr class="my-6 border-default sm:mx-auto lg:my-10" />
-            <div class="sm:flex sm:items-center sm:justify-between">
-                <span class="text-cr1 font-f2 text-sm md:text-base sm:text-center block mb-4 sm:mb-0">
-                    © 2025 | <a href="/" class="hover:text-cr3">Laboratorio de la Brújula</a>
-                </span>
-                <div class="flex mt-4 sm:justify-center sm:mt-0">
-                    <a href="https://www.linkedin.com/company/laboratorio-de-la-br%C3%BAjula/" target="_blank"
-                        rel="noopener noreferrer" class="text-body hover:text-heading ms-5">
-                        <svg class="w-5 h-5 invert" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            viewBox="0 0 448 512">
-                            <path
-                                d="M416 32H31.9C14.3 32 0 46 0 63.6V448c0 17.7 14.3 32 31.9 32H416c17.6 0 32-14.3 32-32V63.6C448 46 433.6 32 416 32zM135.4 416H69V202.2h66.5V416zM102.2 175.8c-21.3 0-38.5-17.3-38.5-38.5S80.9 99 102.2 99s38.5 17.3 38.5 38.5-17.2 38.3-38.5 38.3zm282.1 240.2h-66.6V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.6V202.2h63.9v29.2h.9c8.9-17 30.6-34.9 62.9-34.9 67.2 0 79.6 44.3 79.6 101.8V416z" />
-                        </svg>
-                        <span class="sr-only">Linkedin</span>
-                    </a>
-                    <a href="https://x.com/lab_brujula" target="_blank" rel="noopener noreferrer"
-                        class="text-body hover:text-heading ms-5">
-                        <svg class="w-5 h-5 invert" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z" />
-                        </svg>
-                        <span class="sr-only">Twitter page</span>
-                    </a>
-                    <a href="https://github.com/Laboratorio-Brujula" target="_blank" rel="noopener noreferrer"
-                        class="text-body hover:text-heading ms-5">
-                        <svg class="w-5 h-5 invert" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="currentColor" viewBox="0 0 24 24">
-                            <path fill-rule="evenodd"
-                                d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.317.044.62.163.885.346.266.183.487.426.647.71.135.253.318.476.538.655a2.079 2.079 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37-2.219-.259-4.554-1.138-4.554-5.07a4.022 4.022 0 0 1 1.031-2.75 3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05.37.858.406 1.828.101 2.713a4.017 4.017 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.471 2.471 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814 0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421 10.473 10.473 0 0 0 1.313-6.948 10.32 10.32 0 0 0-3.39-6.165A9.847 9.847 0 0 0 12.007 2Z"
-                                clip-rule="evenodd" />
-                        </svg>
-                        <span class="sr-only">GitHub account</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="..." crossorigin=""></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
-    <script type="module" src="/script/script.js"></script>
-    <script type="module" src="/script/generative_bg.js"></script>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 md:gap-8 lg:gap-6">
+<div>
+<h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4" data-i18n="t_14">Iniciativas</h2>
+<ul class="text-cr1 text-sm font-f1 space-y-2">
+<li>
+<a class="hover:text-cr3" data-i18n="t_15" href="/novedades">Novedades</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_14" href="/gestion-implementacion">Iniciativas</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_13" href="/observatorio">Proyectos</a>
+</li>
+</ul>
+</div>
+<div>
+<h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4" data-i18n="t_12">Recursos</h2>
+<ul class="text-cr1 text-sm font-f1 space-y-2">
+<li>
+<a class="hover:text-cr3" data-i18n="t_11" href="/investigacion-desarrollo">Plataforma</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_10" href="/ide-laboratorio">IDE Laboratorio</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_9" href="/publicaciones">Publicaciones</a>
+</li>
+</ul>
+</div>
+<div>
+<h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4" data-i18n="t_8">Nosotros</h2>
+<ul class="text-cr1 text-sm font-f1 space-y-2">
+<li>
+<a class="hover:text-cr3" data-i18n="t_7" href="/equipo">Equipo</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_6" href="/sumarse">Sumarse</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_5" href="/contacto">Contacto</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr class="my-6 border-default sm:mx-auto lg:my-10"/>
+<div class="sm:flex sm:items-center sm:justify-between">
+<span class="text-cr1 font-f2 text-sm md:text-base sm:text-center block mb-4 sm:mb-0">
+                    © 2025 | <a class="hover:text-cr3" data-i18n="t_4" href="/">Laboratorio de la Brújula</a>
+</span>
+<div class="flex mt-4 sm:justify-center sm:mt-0">
+<a class="text-body hover:text-heading ms-5" href="https://www.linkedin.com/company/laboratorio-de-la-br%C3%BAjula/" rel="noopener noreferrer" target="_blank">
+<svg class="w-5 h-5 invert" fill="currentColor" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M416 32H31.9C14.3 32 0 46 0 63.6V448c0 17.7 14.3 32 31.9 32H416c17.6 0 32-14.3 32-32V63.6C448 46 433.6 32 416 32zM135.4 416H69V202.2h66.5V416zM102.2 175.8c-21.3 0-38.5-17.3-38.5-38.5S80.9 99 102.2 99s38.5 17.3 38.5 38.5-17.2 38.3-38.5 38.3zm282.1 240.2h-66.6V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.6V202.2h63.9v29.2h.9c8.9-17 30.6-34.9 62.9-34.9 67.2 0 79.6 44.3 79.6 101.8V416z"></path>
+</svg>
+<span class="sr-only" data-i18n="t_3">Linkedin</span>
+</a>
+<a class="text-body hover:text-heading ms-5" href="https://x.com/lab_brujula" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5 invert" fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z"></path>
+</svg>
+<span class="sr-only" data-i18n="t_2">Twitter page</span>
+</a>
+<a class="text-body hover:text-heading ms-5" href="https://github.com/Laboratorio-Brujula" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5 invert" fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.317.044.62.163.885.346.266.183.487.426.647.71.135.253.318.476.538.655a2.079 2.079 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37-2.219-.259-4.554-1.138-4.554-5.07a4.022 4.022 0 0 1 1.031-2.75 3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05.37.858.406 1.828.101 2.713a4.017 4.017 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.471 2.471 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814 0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421 10.473 10.473 0 0 0 1.313-6.948 10.32 10.32 0 0 0-3.39-6.165A9.847 9.847 0 0 0 12.007 2Z" fill-rule="evenodd"></path>
+</svg>
+<span class="sr-only" data-i18n="t_1">GitHub account</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<script crossorigin="" integrity="..." src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+<script src="/script/script.js" type="module"></script>
+<script src="/script/generative_bg.js" type="module"></script>
+<script src="/script/translation.js"></script>
 </body>
-
 </html>

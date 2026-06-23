@@ -1,18 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
 
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repositorio | Laboratorio de La Brújula</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;700&family=Montserrat:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="..." crossorigin="" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="t_250">Repositorio | Laboratorio de La Brújula</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;700&amp;family=Montserrat:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="..." rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -35,77 +33,62 @@
         }
     </script>
 </head>
-
 <body class="bg-cr2/90">
-    <header>
-        <nav class="bg-cr6/50 fixed w-full z-50 top-0 start-0 border-b border-default backdrop-blur-sm transform">
-            <div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-3 md:py-4">
-                <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse" id="logo-mobile-toggle">
-                    <div class="flex items-center gap-2">
-                        <img src="../assets/img/logo-color.png" alt="Logo" class="h-7 md:h-9">
-                        <p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-[16px] md:text-2xl">
+<header>
+<nav class="bg-cr6/50 fixed w-full z-50 top-0 start-0 border-b border-default backdrop-blur-sm transform">
+<div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-3 md:py-4">
+<a class="flex items-center space-x-3 rtl:space-x-reverse" href="/" id="logo-mobile-toggle">
+<div class="flex items-center gap-2">
+<img alt="Logo" class="h-7 md:h-9" src="../assets/img/logo-color.png"/>
+<p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-[16px] md:text-2xl" data-i18n="t_16">
                             LABORATORIO DE LA BRÚJULA
                         </p>
-                    </div>
-                </a>
-
-                <button data-collapse-toggle="navbar-default" type="button"
-                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-cr2 rounded-base md:hidden hover:bg-cr6/50 focus:outline-none focus:ring-2 focus:ring-cr2"
-                    aria-controls="navbar-default" aria-expanded="false">
-                    <span class="sr-only">Abrir menú principal</span>
-                    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"
-                            class="text-cr2" />
-                    </svg>
-                </button>
-
-                <div class="hidden w-full md:block md:w-auto absolute top-full left-0 right-0 md:relative"
-                    id="navbar-default">
-
-                    <ul class="font-medium flex flex-col p-4 mt-3 md:p-0 border border-gray-100 rounded-lg 
-                       bg-cr5/90 shadow-lg w-11/12 mx-auto 
-                       md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent md:shadow-none 
-                       md:w-auto md:mx-0">
-
-                        <li>
-                            <a href="/investigacion-desarrollo"
-                                class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 
-                               md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0">Investigación</a>
-                        </li>
-                        <li>
-                            <a href="/gestion-implementacion"
-                                class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 
-                               md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0">Iniciativas</a>
-                        </li>
-                        <li>
-                            <a href="/publicaciones"
-                                class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 
-                               md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0">Publicaciones</a>
-                        </li>
-                        <li>
-                            <a href="/contacto" class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 
-                               md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0">Contacto</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- BLOG -->
-    <section class="flex flex-col w-full bg-cr2/90 pt-12 pb-12 md:pt-24 items-stretch">
-        <div id="repositorio" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
-        <div class="flex flex-col md:flex-row w-full mb-10 md:mb-20 px-6 md:px-10 xl:pl-28 xl:pr-20">
-            <div class="w-full md:w-1/2">
-                <h2 id="anim-repo-h2"
-                    class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 opacity-0 transition-all duration-1000 ease-out">
+</div>
+</a>
+<!-- Lang Toggle -->
+<div class="flex items-center gap-1 font-f1 font-bold text-cr2 text-xs md:text-sm px-2 py-1 rounded border border-cr2/50 transition-all md:order-2 ml-auto md:ml-0 mr-4 md:mr-0 z-50" id="lang-toggle-container">
+<button class="transition-opacity hover:opacity-100" id="btn-esp">ESP</button>
+<span class="opacity-50">|</span>
+<button class="transition-opacity opacity-50 hover:opacity-100" id="btn-eng">ENG</button>
+<span class="opacity-50">|</span>
+<button class="transition-opacity opacity-50 hover:opacity-100" id="btn-por">POR</button>
+</div>
+<button aria-controls="navbar-default" aria-expanded="false" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-cr2 rounded-base md:hidden hover:bg-cr6/50 focus:outline-none focus:ring-2 focus:ring-cr2" data-collapse-toggle="navbar-default" type="button">
+<span class="sr-only" data-i18n="t_75">Abrir menú principal</span>
+<svg aria-hidden="true" class="w-6 h-6" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path class="text-cr2" d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="hidden w-full md:block md:w-auto absolute top-full left-0 right-0 md:relative" id="navbar-default">
+<ul class="font-medium flex flex-col p-4 mt-3 md:p-0 border border-gray-100 rounded-lg bg-cr5/90 shadow-lg w-11/12 mx-auto md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent md:shadow-none md:w-auto md:mx-0">
+<li>
+<a class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0" data-i18n="t_74" href="/investigacion-desarrollo">Investigación</a>
+</li>
+<li>
+<a class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0" data-i18n="t_14" href="/gestion-implementacion">Iniciativas</a>
+</li>
+<li>
+<a class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0" data-i18n="t_9" href="/publicaciones">Publicaciones</a>
+</li>
+<li>
+<a class="font-f1 block py-2 px-3 text-cr2 text-base rounded hover:bg-cr6/50 md:hover:bg-transparent md:border-0 md:text-cr2 md:hover:text-cr1 md:p-0" data-i18n="t_5" href="/contacto">Contacto</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+</header>
+<!-- BLOG -->
+<section class="flex flex-col w-full bg-cr2/90 pt-12 pb-12 md:pt-24 items-stretch">
+<div id="repositorio" style="height:0; margin:0; padding:0; position:relative; top:-80px;"></div>
+<div class="flex flex-col md:flex-row w-full mb-10 md:mb-20 px-6 md:px-10 xl:pl-28 xl:pr-20">
+<div class="w-full md:w-1/2">
+<h2 class="font-f1 tracking-tighter font-bold inline-block text-cr5 text-5xl md:text-[54px] xl:text-[90px] leading-tight md:leading-[0.9] mt-2 font-stretch-condensed mb-8 opacity-0 transition-all duration-1000 ease-out" data-i18n="t_133" id="anim-repo-h2">
                     Repositorio de código y scripts
                 </h2>
-            </div>
-            <div class="w-full md:w-1/2 md:pl-10">
-                <p id="anim-repo-parrafo"
-                    class="font-f2 tracking-[-0.07em] text-cr5 text-lg md:text-lg xl:text-2xl mt-0 mb-0 opacity-0 transition-all duration-1000 ease-out">
+</div>
+<div class="w-full md:w-1/2 md:pl-10">
+<p class="font-f2 tracking-[-0.07em] text-cr5 text-lg md:text-lg xl:text-2xl mt-0 mb-0 opacity-0 transition-all duration-1000 ease-out" data-i18n="t_249" id="anim-repo-parrafo">
                     Compartimos el código y los scripts desarrollados en el laboratorio como parte de una estrategia de
                     apertura y cooperación técnica, orientada a fomentar la colaboración entre equipos, facilitar la
                     reutilización y adaptación de soluciones existentes y reducir los tiempos de desarrollo. Esta
@@ -113,240 +96,197 @@
                     distintos contextos institucionales y territoriales, promoviendo estándares comunes, mayor
                     transparencia metodológica y un aprendizaje colectivo continuo.
                 </p>
-            </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8
-            px-6 lg:pl-12 lg:pr-12
-            pb-6 md:pb-12 lg:pb-24">
-            <div class="group perspective-[1000px] min-h-[420px] md:h-[420px]">
-                <div id="anim-repo-card1"
-                    class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out 
-       [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] opacity-0 transition-all duration-1000 ease-out">
-                    <div class="absolute inset-0 bg-cr5/90 text-cr2 border rounded-2xl flex flex-col p-8
-            [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
-
-                        <span class="text-cr3 font-f1 font-bold mb-2">#Aplicación</span>
-
-                        <h3 class="font-f1 text-2xl font-bold mb-2">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-6 lg:pl-12 lg:pr-12 pb-6 md:pb-12 lg:pb-24">
+<div class="group perspective-[1000px] min-h-[420px] md:h-[420px]">
+<div class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] opacity-0 transition-all duration-1000 ease-out" id="anim-repo-card1">
+<div class="absolute inset-0 bg-cr5/90 text-cr2 border rounded-2xl flex flex-col p-8 [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
+<span class="text-cr3 font-f1 font-bold mb-2" data-i18n="t_248">#Aplicación</span>
+<h3 class="font-f1 text-2xl font-bold mb-2" data-i18n="t_247">
                             Chatbot normativo
                         </h3>
-
-                        <div class="font-f1 text-base flex-grow mt-4">
-                            <p class="mb-2">Tecnologías Utilizadas:</p>
-                            <ul class="list-disc pl-5 space-y-1 text-sm">
-                                <li>Gemini 3 Flash API: IA que procesa las normas.</li>
-                                <li>Python & FastAPI: Estructura la lógica del backend.</li>
-                                <li>PyPDF y Google-genai: Procesamiento RAG de PDFs.</li>
-                                <li>Uvicorn: El servidor que mantiene la aplicación de Python.</li>
-                                <li>Cloudflare: El puente que prové seguridad.</li>
-                            </ul>
-                        </div>
-
-                        <!-- SLOT INFERIOR (placeholder) -->
-                        <div class="mt-auto flex items-center justify-end w-full max-w-xs">
-                            <span class="font-f1 text-base md:text-lg text-cr2 select-none">
+<div class="font-f1 text-base flex-grow mt-4">
+<p class="mb-2" data-i18n="t_237">Tecnologías Utilizadas:</p>
+<ul class="list-disc pl-5 space-y-1 text-sm">
+<li data-i18n="t_246">Gemini 3 Flash API: IA que procesa las normas.</li>
+<li data-i18n="t_245">Python &amp; FastAPI: Estructura la lógica del backend.</li>
+<li data-i18n="t_244">PyPDF y Google-genai: Procesamiento RAG de PDFs.</li>
+<li data-i18n="t_243">Uvicorn: El servidor que mantiene la aplicación de Python.</li>
+<li data-i18n="t_242">Cloudflare: El puente que prové seguridad.</li>
+</ul>
+</div>
+<!-- SLOT INFERIOR (placeholder) -->
+<div class="mt-auto flex items-center justify-end w-full max-w-xs">
+<span class="font-f1 text-base md:text-lg text-cr2 select-none">
                                 →
                             </span>
-                        </div>
-
-                    </div>
-                    <div class="absolute inset-0 bg-cr3/90 text-cr6 border rounded-2xl flex flex-col p-8
-            [transform:rotateY(180deg)] [backface-visibility:hidden]
-            h-auto min-h-[420px] md:h-full">
-
-                        <h3 class="font-f1 text-xl font-bold mb-4">
+</div>
+</div>
+<div class="absolute inset-0 bg-cr3/90 text-cr6 border rounded-2xl flex flex-col p-8 [transform:rotateY(180deg)] [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
+<h3 class="font-f1 text-xl font-bold mb-4" data-i18n="t_232">
                             ¿Qué hace esta App?
                         </h3>
-                        <p class="font-f2 mb-6 text-sm flex-grow">
-                            Optimiza el análisis de marcos regulatorios mediante <strong>Inteligencia Artificial con
+<p class="font-f2 mb-6 text-sm flex-grow">
+                            Optimiza el análisis de marcos regulatorios mediante <strong data-i18n="t_241">Inteligencia Artificial con
                                 arquitectura RAG</strong>.
                             Esta herramienta permite indexar leyes y decretos complejos para realizar consultas técnicas
                             precisas,
                             obtener síntesis ejecutivas y localizar datos específicos dentro de múltiples documentos PDF
                             de forma instantánea.
                         </p>
-
-                        <!-- SLOT INFERIOR REAL -->
-                        <div class="mt-auto flex items-center justify-between w-full max-w-xs">
-                            <a href="/login">
-                                <button type="button" class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90
-                       rounded-full text-base md:text-lg px-6 py-3 md:px-8 md:py-3">
+<!-- SLOT INFERIOR REAL -->
+<div class="mt-auto flex items-center justify-between w-full max-w-xs">
+<a href="/login">
+<button class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90 rounded-full text-base md:text-lg px-6 py-3 md:px-8 md:py-3" data-i18n="t_240" type="button">
                                     Acceso a la App
                                 </button>
-                            </a>
-                            <span class="font-f1 text-base md:text-lg text-cr6 select-none">
+</a>
+<span class="font-f1 text-base md:text-lg text-cr6 select-none">
                                 ←
                             </span>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-            <div class="group perspective-[1000px] min-h-[420px] md:h-[420px]">
-                <div id="anim-repo-card2"
-                    class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out 
-       [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] opacity-0 transition-all duration-1000 ease-out">
-                    <div class="absolute inset-0 bg-cr5/90 text-cr2 border rounded-2xl flex flex-col p-8
-            [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
-
-                        <span class="text-cr3 font-f1 font-bold mb-2">#Datos</span>
-
-                        <h3 class="font-f1 text-2xl font-bold mb-2">
+</div>
+</div>
+</div>
+</div>
+<div class="group perspective-[1000px] min-h-[420px] md:h-[420px]">
+<div class="relative w-full h-auto md:h-full transition-transform duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] opacity-0 transition-all duration-1000 ease-out" id="anim-repo-card2">
+<div class="absolute inset-0 bg-cr5/90 text-cr2 border rounded-2xl flex flex-col p-8 [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
+<span class="text-cr3 font-f1 font-bold mb-2" data-i18n="t_239">#Datos</span>
+<h3 class="font-f1 text-2xl font-bold mb-2" data-i18n="t_238">
                             Validador de objetos geográficos
                         </h3>
-
-                        <div class="font-f1 text-base flex-grow mt-4">
-                            <p class="mb-2">Tecnologías Utilizadas:</p>
-                            <ul class="list-disc pl-5 space-y-1 text-sm">
-                                <li>Streamlit: Framework para la interfaz de usuario.</li>
-                                <li>GeoPandas & Shapely: Procesamiento espacial.</li>
-                                <li>Pandas: Gestión de tablas.</li>
-                                <li>Difflib: Sugerencia de nombres.</li>
-                            </ul>
-                        </div>
-
-                        <!-- SLOT INFERIOR (placeholder) -->
-                        <div class="mt-auto flex items-center justify-end w-full max-w-xs">
-                            <span class="font-f1 text-base md:text-lg text-cr2 select-none">
+<div class="font-f1 text-base flex-grow mt-4">
+<p class="mb-2" data-i18n="t_237">Tecnologías Utilizadas:</p>
+<ul class="list-disc pl-5 space-y-1 text-sm">
+<li data-i18n="t_236">Streamlit: Framework para la interfaz de usuario.</li>
+<li data-i18n="t_235">GeoPandas &amp; Shapely: Procesamiento espacial.</li>
+<li data-i18n="t_234">Pandas: Gestión de tablas.</li>
+<li data-i18n="t_233">Difflib: Sugerencia de nombres.</li>
+</ul>
+</div>
+<!-- SLOT INFERIOR (placeholder) -->
+<div class="mt-auto flex items-center justify-end w-full max-w-xs">
+<span class="font-f1 text-base md:text-lg text-cr2 select-none">
                                 →
                             </span>
-                        </div>
-
-                    </div>
-                    <div class="absolute inset-0 bg-cr3/90 text-cr6 border rounded-2xl flex flex-col p-8
-            [transform:rotateY(180deg)] [backface-visibility:hidden]
-            h-auto min-h-[420px] md:h-full">
-
-                        <h3 class="font-f1 text-xl font-bold mb-4">
+</div>
+</div>
+<div class="absolute inset-0 bg-cr3/90 text-cr6 border rounded-2xl flex flex-col p-8 [transform:rotateY(180deg)] [backface-visibility:hidden] h-auto min-h-[420px] md:h-full">
+<h3 class="font-f1 text-xl font-bold mb-4" data-i18n="t_232">
                             ¿Qué hace esta App?
                         </h3>
-                        <p class="font-f2 mb-6 text-sm flex-grow">
+<p class="font-f2 mb-6 text-sm flex-grow">
                             Facilita la reproyección a fajas locales, la
                             corrección de tipos geométricos y la edición de tablas de atributos, asegurando que los
                             archivos exportados en formato shapefile sean 100% interoperables y cumplan con la normativa
-                            vigente según el <strong>Catálogo de Objetos de la Infraestructura de Datos
+                            vigente según el <strong data-i18n="t_231">Catálogo de Objetos de la Infraestructura de Datos
                                 Espaciales</strong> de la
                             República Argentina.
                         </p>
-
-                        <!-- SLOT INFERIOR REAL -->
-                        <div class="mt-auto flex items-center justify-between w-full max-w-xs">
-                            <a href="/tutorial-app1">
-                                <button type="button" class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90
-                       rounded-full text-base md:text-lg px-6 py-3 md:px-8 md:py-3">
+<!-- SLOT INFERIOR REAL -->
+<div class="mt-auto flex items-center justify-between w-full max-w-xs">
+<a href="/tutorial-app1">
+<button class="font-f1 tracking-tighter font-bold text-black bg-cr2/90 hover:bg-cr1/90 rounded-full text-base md:text-lg px-6 py-3 md:px-8 md:py-3" data-i18n="t_230" type="button">
                                     Instructivo
                                 </button>
-                            </a>
-                            <span class="font-f1 text-base md:text-lg text-cr6 select-none">
+</a>
+<span class="font-f1 text-base md:text-lg text-cr6 select-none">
                                 ←
                             </span>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-cr6/90">
-        <div class="px-6 md:px-10 xl:px-28 py-12 md:py-16 xl:py-24">
-            <div class="md:flex md:justify-between">
-                <div class="mb-8 md:mb-0">
-                    <div class="flex items-center gap-2 mt-0 md:mt-auto">
-                        <img src="../assets/img/logo-color.png" alt="Logo" class="h-8 md:h-10">
-                        <p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-xl md:text-2xl">
+</div>
+</div>
+</div>
+</div>
+</div></section>
+<!-- FOOTER -->
+<footer class="bg-cr6/90">
+<div class="px-6 md:px-10 xl:px-28 py-12 md:py-16 xl:py-24">
+<div class="md:flex md:justify-between">
+<div class="mb-8 md:mb-0">
+<div class="flex items-center gap-2 mt-0 md:mt-auto">
+<img alt="Logo" class="h-8 md:h-10" src="../assets/img/logo-color.png"/>
+<p class="font-f1 tracking-tighter font-bold inline-block text-cr2 text-xl md:text-2xl" data-i18n="t_16">
                             LABORATORIO DE LA BRÚJULA</p>
-                    </div>
-                </div>
-                <div class="grid grid-cols-3 gap-4 md:gap-8 lg:gap-6">
-                    <div>
-                        <h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4">Iniciativas</h2>
-                        <ul class="text-cr1 text-sm font-f1 space-y-2">
-                            <li>
-                                <a href="/novedades" class="hover:text-cr3">Novedades</a>
-                            </li>
-                            <li>
-                                <a href="/gestion-implementacion" class="hover:text-cr3">Iniciativas</a>
-                            </li>
-                            <li>
-                                <a href="/observatorio" class="hover:text-cr3">Proyectos</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4">Recursos</h2>
-                        <ul class="text-cr1 text-sm font-f1 space-y-2">
-                            <li>
-                                <a href="/investigacion-desarrollo" class="hover:text-cr3">Plataforma</a>
-                            </li>
-                            <li>
-                                <a href="/ide-laboratorio" class="hover:text-cr3">IDE Laboratorio</a>
-                            </li>
-                            <li>
-                                <a href="/publicaciones" class="hover:text-cr3">Publicaciones</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4">Nosotros</h2>
-                        <ul class="text-cr1 text-sm font-f1 space-y-2">
-                            <li>
-                                <a href="/equipo" class="hover:text-cr3">Equipo</a>
-                            </li>
-                            <li>
-                                <a href="/sumarse" class="hover:text-cr3">Sumarse</a>
-                            </li>
-                            <li>
-                                <a href="/contacto" class="hover:text-cr3">Contacto</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <hr class="my-6 border-default sm:mx-auto lg:my-10" />
-            <div class="sm:flex sm:items-center sm:justify-between">
-                <span class="text-cr1 font-f2 text-sm md:text-base sm:text-center block mb-4 sm:mb-0">
-                    © 2025 | <a href="/" class="hover:text-cr3">Laboratorio de la Brújula</a>
-                </span>
-                <div class="flex mt-4 sm:justify-center sm:mt-0">
-                    <a href="https://www.linkedin.com/company/laboratorio-de-la-br%C3%BAjula/" target="_blank"
-                        rel="noopener noreferrer" class="text-body hover:text-heading ms-5">
-                        <svg class="w-5 h-5 invert" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            viewBox="0 0 448 512">
-                            <path
-                                d="M416 32H31.9C14.3 32 0 46 0 63.6V448c0 17.7 14.3 32 31.9 32H416c17.6 0 32-14.3 32-32V63.6C448 46 433.6 32 416 32zM135.4 416H69V202.2h66.5V416zM102.2 175.8c-21.3 0-38.5-17.3-38.5-38.5S80.9 99 102.2 99s38.5 17.3 38.5 38.5-17.2 38.3-38.5 38.3zm282.1 240.2h-66.6V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.6V202.2h63.9v29.2h.9c8.9-17 30.6-34.9 62.9-34.9 67.2 0 79.6 44.3 79.6 101.8V416z" />
-                        </svg>
-                        <span class="sr-only">Linkedin</span>
-                    </a>
-                    <a href="https://x.com/lab_brujula" target="_blank" rel="noopener noreferrer"
-                        class="text-body hover:text-heading ms-5">
-                        <svg class="w-5 h-5 invert" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z" />
-                        </svg>
-                        <span class="sr-only">Twitter page</span>
-                    </a>
-                    <a href="https://github.com/Laboratorio-Brujula" target="_blank" rel="noopener noreferrer"
-                        class="text-body hover:text-heading ms-5">
-                        <svg class="w-5 h-5 invert" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="currentColor" viewBox="0 0 24 24">
-                            <path fill-rule="evenodd"
-                                d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.317.044.62.163.885.346.266.183.487.426.647.71.135.253.318.476.538.655a2.079 2.079 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37-2.219-.259-4.554-1.138-4.554-5.07a4.022 4.022 0 0 1 1.031-2.75 3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05.37.858.406 1.828.101 2.713a4.017 4.017 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.471 2.471 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814 0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421 10.473 10.473 0 0 0 1.313-6.948 10.32 10.32 0 0 0-3.39-6.165A9.847 9.847 0 0 0 12.007 2Z"
-                                clip-rule="evenodd" />
-                        </svg>
-                        <span class="sr-only">GitHub account</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="..." crossorigin=""></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
-    <script type="module" src="/script/script.js"></script>
-    <script type="module" src="/script/generative_bg.js"></script>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 md:gap-8 lg:gap-6">
+<div>
+<h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4" data-i18n="t_14">Iniciativas</h2>
+<ul class="text-cr1 text-sm font-f1 space-y-2">
+<li>
+<a class="hover:text-cr3" data-i18n="t_15" href="/novedades">Novedades</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_14" href="/gestion-implementacion">Iniciativas</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_13" href="/observatorio">Proyectos</a>
+</li>
+</ul>
+</div>
+<div>
+<h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4" data-i18n="t_12">Recursos</h2>
+<ul class="text-cr1 text-sm font-f1 space-y-2">
+<li>
+<a class="hover:text-cr3" data-i18n="t_11" href="/investigacion-desarrollo">Plataforma</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_10" href="/ide-laboratorio">IDE Laboratorio</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_9" href="/publicaciones">Publicaciones</a>
+</li>
+</ul>
+</div>
+<div>
+<h2 class="text-cr3 text-base md:text-lg font-bold font-f1 mb-4" data-i18n="t_8">Nosotros</h2>
+<ul class="text-cr1 text-sm font-f1 space-y-2">
+<li>
+<a class="hover:text-cr3" data-i18n="t_7" href="/equipo">Equipo</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_6" href="/sumarse">Sumarse</a>
+</li>
+<li>
+<a class="hover:text-cr3" data-i18n="t_5" href="/contacto">Contacto</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr class="my-6 border-default sm:mx-auto lg:my-10"/>
+<div class="sm:flex sm:items-center sm:justify-between">
+<span class="text-cr1 font-f2 text-sm md:text-base sm:text-center block mb-4 sm:mb-0">
+                    © 2025 | <a class="hover:text-cr3" data-i18n="t_4" href="/">Laboratorio de la Brújula</a>
+</span>
+<div class="flex mt-4 sm:justify-center sm:mt-0">
+<a class="text-body hover:text-heading ms-5" href="https://www.linkedin.com/company/laboratorio-de-la-br%C3%BAjula/" rel="noopener noreferrer" target="_blank">
+<svg class="w-5 h-5 invert" fill="currentColor" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M416 32H31.9C14.3 32 0 46 0 63.6V448c0 17.7 14.3 32 31.9 32H416c17.6 0 32-14.3 32-32V63.6C448 46 433.6 32 416 32zM135.4 416H69V202.2h66.5V416zM102.2 175.8c-21.3 0-38.5-17.3-38.5-38.5S80.9 99 102.2 99s38.5 17.3 38.5 38.5-17.2 38.3-38.5 38.3zm282.1 240.2h-66.6V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.6V202.2h63.9v29.2h.9c8.9-17 30.6-34.9 62.9-34.9 67.2 0 79.6 44.3 79.6 101.8V416z"></path>
+</svg>
+<span class="sr-only" data-i18n="t_3">Linkedin</span>
+</a>
+<a class="text-body hover:text-heading ms-5" href="https://x.com/lab_brujula" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5 invert" fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z"></path>
+</svg>
+<span class="sr-only" data-i18n="t_2">Twitter page</span>
+</a>
+<a class="text-body hover:text-heading ms-5" href="https://github.com/Laboratorio-Brujula" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5 invert" fill="currentColor" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.317.044.62.163.885.346.266.183.487.426.647.71.135.253.318.476.538.655a2.079 2.079 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37-2.219-.259-4.554-1.138-4.554-5.07a4.022 4.022 0 0 1 1.031-2.75 3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05.37.858.406 1.828.101 2.713a4.017 4.017 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.471 2.471 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814 0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421 10.473 10.473 0 0 0 1.313-6.948 10.32 10.32 0 0 0-3.39-6.165A9.847 9.847 0 0 0 12.007 2Z" fill-rule="evenodd"></path>
+</svg>
+<span class="sr-only" data-i18n="t_1">GitHub account</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<script crossorigin="" integrity="..." src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+<script src="/script/script.js" type="module"></script>
+<script src="/script/generative_bg.js" type="module"></script>
+<script src="/script/translation.js"></script>
 </body>
-
 </html>
