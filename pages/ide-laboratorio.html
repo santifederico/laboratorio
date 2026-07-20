@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 
 <html lang="es">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title data-i18n="t_105">Nodo IDE | Laboratorio de La Brújula</title>
-<!-- CDNs -->
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<!-- Google Fonts: Montserrat & Montserrat Alternates -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;family=Montserrat+Alternates:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
-<script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title data-i18n="t_105">Nodo IDE | Laboratorio de La Brújula</title>
+    <!-- CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Google Fonts: Montserrat & Montserrat Alternates -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;family=Montserrat+Alternates:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -31,7 +34,7 @@
             }
         }
     </script>
-<style>
+    <style>
         :root {
             --primary: #005C2B;
             /* cr4 */
@@ -212,128 +215,158 @@
         }
     </style>
 </head>
+
 <body class="bg-cr1/90 overflow-hidden text-cr6 font-f1">
-<!-- Navbar -->
-<header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5/90 h-16">
-<div class="flex items-center gap-5">
-<button class="p-2.5 hover:bg-cr3/20 rounded-2xl text-cr1 transition-all active:scale-90 border border-white/10" id="toggleSidebar">
-<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-</button>
-<div class="flex items-center gap-4">
-<a class="flex items-center space-x-3 rtl:space-x-reverse" href="/" id="logo-mobile-toggle">
-<img alt="Logo" class="h-7 md:h-9" src="../assets/img/logo-color.png"/></a>
-<h1 class="text-cr2 font-bold text-xl font-f1 tracking-tight hidden sm:block uppercase tracking-tighter">
+    <!-- Navbar -->
+    <header class="flex items-center justify-between px-6 shadow-2xl z-[1001] relative bg-cr5/90 h-16">
+        <div class="flex items-center gap-5">
+            <button
+                class="p-2.5 hover:bg-cr3/20 rounded-2xl text-cr1 transition-all active:scale-90 border border-white/10"
+                id="toggleSidebar">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                    </path>
+                </svg>
+            </button>
+            <div class="flex items-center gap-4">
+                <a class="flex items-center space-x-3 rtl:space-x-reverse" href="/" id="logo-mobile-toggle">
+                    <img alt="Logo" class="h-7 md:h-9" src="../assets/img/logo-color.png" /></a>
+                <h1
+                    class="text-cr2 font-bold text-xl font-f1 tracking-tight hidden sm:block uppercase tracking-tighter">
                     NODO IDE <span class="font-light" data-i18n="t_89">| LABORATORIO DE LA BRÚJULA</span></h1>
-</div>
-</div>
-<div class="flex items-center gap-4">
-<!-- Lang Toggle -->
-<div class="flex items-center gap-1 font-f1 font-bold text-cr5 text-xs md:text-sm px-2 py-1 rounded border border-cr5/50 transition-all z-50 mr-4" id="lang-toggle-container">
-<button class="transition-opacity hover:opacity-100" id="btn-esp">ESP</button>
-<span class="opacity-50">|</span>
-<button class="transition-opacity opacity-50 hover:opacity-100" id="btn-eng">ENG</button>
-<span class="opacity-50">|</span>
-<button class="transition-opacity opacity-50 hover:opacity-100" id="btn-por">POR</button>
-</div>
-<button class="flex items-center gap-2 px-5 py-2.5 bg-cr3/90 hover:bg-cr3/80 text-cr5 rounded-full text-[11px] font-extrabold transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-cr3/20 uppercase tracking-wider" onclick="toggleModal('helpModal')">
-<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-</svg>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- Lang Toggle -->
+            <div class="flex items-center gap-1 font-f1 font-bold text-cr5 text-xs md:text-sm px-2 py-1 rounded border border-cr5/50 transition-all z-50 mr-4"
+                id="lang-toggle-container">
+                <button class="transition-opacity hover:opacity-100" id="btn-esp">ESP</button>
+                <span class="opacity-50">|</span>
+                <button class="transition-opacity opacity-50 hover:opacity-100" id="btn-eng">ENG</button>
+                <span class="opacity-50">|</span>
+                <button class="transition-opacity opacity-50 hover:opacity-100" id="btn-por">POR</button>
+            </div>
+            <button
+                class="flex items-center gap-2 px-5 py-2.5 bg-cr3/90 hover:bg-cr3/80 text-cr5 rounded-full text-[11px] font-extrabold transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-cr3/20 uppercase tracking-wider"
+                onclick="toggleModal('helpModal')">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5"></path>
+                </svg>
                 INSTRUCTIVO
             </button>
-</div>
-</header>
-<div class="flex overflow-hidden" id="ide-laboratorio">
-<!-- Sidebar -->
-<aside class="bg-cr1/90 border-r border-slate-200 z-[1000] flex flex-col shadow-2xl" id="sidebar">
-<div class="sidebar-content-wrapper">
-<!-- Tabs Container - Standardized px-8 -->
-<div class="px-8 py-6 bg-cr2/10 flex gap-2">
-<button class="tab-btn flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active font-f2" data-i18n="t_96" id="tab-brujula" onclick="setActiveTab('BRÚJULA')">BRÚJULA</button>
-<button class="tab-btn flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 font-f2 text-cr4/50" data-i18n="t_95" id="tab-objetos" onclick="setActiveTab('OBJETOS')">OBJETOS</button>
-</div>
-<!-- Content Area - Standardized px-8 -->
-<div class="px-8 py-6 flex-1 overflow-y-auto" id="sidebar-scroll">
-<div class="flex items-center justify-between mb-8">
-<h2 class="font-bold text-2xl text-cr5 font-f2" data-i18n="t_104" id="sidebar-title">Derechos</h2>
-<span class="text-[9px] bg-slate-50 text-slate-400 px-3 py-1 rounded-full font-black uppercase tracking-widest border border-slate-100" data-i18n="t_103">Local
+        </div>
+    </header>
+    <div class="flex overflow-hidden" id="ide-laboratorio">
+        <!-- Sidebar -->
+        <aside class="bg-cr1/90 border-r border-slate-200 z-[1000] flex flex-col shadow-2xl" id="sidebar">
+            <div class="sidebar-content-wrapper">
+                <!-- Tabs Container - Standardized px-8 -->
+                <div class="px-8 py-6 bg-cr2/10 flex gap-2">
+                    <button
+                        class="tab-btn flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active font-f2"
+                        data-i18n="t_96" id="tab-brujula" onclick="setActiveTab('BRÚJULA')">BRÚJULA</button>
+                    <button
+                        class="tab-btn flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 font-f2 text-cr4/50"
+                        data-i18n="t_95" id="tab-objetos" onclick="setActiveTab('OBJETOS')">OBJETOS</button>
+                </div>
+                <!-- Content Area - Standardized px-8 -->
+                <div class="px-8 py-6 flex-1 overflow-y-auto" id="sidebar-scroll">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="font-bold text-2xl text-cr5 font-f2" data-i18n="t_104" id="sidebar-title">Derechos
+                        </h2>
+                        <span
+                            class="text-[9px] bg-slate-50 text-slate-400 px-3 py-1 rounded-full font-black uppercase tracking-widest border border-slate-100"
+                            data-i18n="t_103">Local
                             Host</span>
-</div>
-<div class="space-y-1" id="layer-groups-container">
-<!-- Grupos y capas inyectadas por JS -->
-</div>
-</div>
-<!-- Footer - Standardized px-8 -->
-<div class="px-8 py-8 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-<div class="flex flex-col">
-<span class="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em]" data-i18n="t_102">Servidor
+                    </div>
+                    <div class="space-y-1" id="layer-groups-container">
+                        <!-- Grupos y capas inyectadas por JS -->
+                    </div>
+                </div>
+                <!-- Footer - Standardized px-8 -->
+                <div class="px-8 py-8 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                    <div class="flex flex-col">
+                        <span class="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em]"
+                            data-i18n="t_102">Servidor
                             Activo</span>
-<span class="text-[10px] text-cr4 font-bold flex items-center gap-2 mt-1" data-i18n="t_101">
-<span class="w-2 h-2 bg-cr3/90 rounded-full animate-pulse shadow-sm shadow-cr3"></span>
+                        <span class="text-[10px] text-cr4 font-bold flex items-center gap-2 mt-1" data-i18n="t_101">
+                            <span class="w-2 h-2 bg-cr3/90 rounded-full animate-pulse shadow-sm shadow-cr3"></span>
                             Conectado
                         </span>
-</div>
-<img alt="Logo" class="h-9 opacity-40" src="../assets/img/logo.png"/>
-</div>
-</div>
-</aside>
-<!-- Map -->
-<main class="flex-1 relative bg-cr2/10 overflow-hidden">
-<div id="map"></div>
-<!-- Coordinates -->
-<div class="absolute bottom-8 left-8 z-[400] pointer-events-none">
-<div class="bg-cr5/90 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-2xl border border-white/10 text-[11px] font-medium text-cr1 tracking-wide">
-<span data-i18n="t_100" id="coords">Lat: 0.00000, Lng: 0.00000</span>
-</div>
-</div>
-</main>
-</div>
-<!-- Instructivo Modal -->
-<div class="modal-overlay fixed inset-0 z-[2000] flex items-center justify-center hidden p-4" id="helpModal">
-<div class="bg-cr1/90 rounded-[40px] shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col animate-in fade-in zoom-in duration-300">
-<div class="p-10 border-b border-cr2 flex justify-between items-center bg-cr5/90 text-cr1">
-<div>
-<h3 class="text-3xl font-black font-f2 leading-none" data-i18n="t_99">Guía de Uso</h3>
-<p class="text-cr3 text-xs font-bold uppercase tracking-widest mt-3 opacity-80" data-i18n="t_98">Configuración Nodo
+                    </div>
+                    <img alt="Logo" class="h-9 opacity-40" src="../assets/img/logo.png" />
+                </div>
+            </div>
+        </aside>
+        <!-- Map -->
+        <main class="flex-1 relative bg-cr2/10 overflow-hidden">
+            <div id="map"></div>
+            <!-- Coordinates -->
+            <div class="absolute bottom-8 left-8 z-[400] pointer-events-none">
+                <div
+                    class="bg-cr5/90 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-2xl border border-white/10 text-[11px] font-medium text-cr1 tracking-wide">
+                    <span data-i18n="t_100" id="coords">Lat: 0.00000, Lng: 0.00000</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Instructivo Modal -->
+    <div class="modal-overlay fixed inset-0 z-[2000] flex items-center justify-center hidden p-4" id="helpModal">
+        <div
+            class="bg-cr1/90 rounded-[40px] shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col animate-in fade-in zoom-in duration-300">
+            <div class="p-10 border-b border-cr2 flex justify-between items-center bg-cr5/90 text-cr1">
+                <div>
+                    <h3 class="text-3xl font-black font-f2 leading-none" data-i18n="t_99">Guía de Uso</h3>
+                    <p class="text-cr3 text-xs font-bold uppercase tracking-widest mt-3 opacity-80" data-i18n="t_98">
+                        Configuración Nodo
                         IDE</p>
-</div>
-<!-- Lang Toggle -->
-<button class="font-f1 font-bold text-cr5 text-xs md:text-sm px-2 py-1 rounded border border-cr5/50 hover:bg-cr5 hover:text-cr2 transition-all z-50 mr-4" data-i18n="t_76" id="lang-toggle">
-                ENG
-            </button>
-<button class="p-3 bg-white/10 hover:bg-cr3/90 hover:text-cr5 rounded-2xl transition-all duration-300" onclick="toggleModal('helpModal')">
-<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-</svg>
-</button>
-</div>
-<div class="p-10 overflow-y-auto space-y-8 bg-gradient-to-b from-cr1 to-cr2/20">
-<section class="group">
-<h4 class="font-bold text-cr5 flex items-center gap-4 mb-3 text-lg font-f2" data-i18n="t_97">
-<span class="w-8 h-8 rounded-2xl bg-cr3/90 text-cr5 flex items-center justify-center text-sm font-black shadow-lg shadow-cr3/20">1</span>
+                </div>
+                <!-- Lang Toggle -->
+                <button
+                    class="font-f1 font-bold text-cr5 text-xs md:text-sm px-2 py-1 rounded border border-cr5/50 hover:bg-cr5 hover:text-cr2 transition-all z-50 mr-4"
+                    data-i18n="t_76" id="lang-toggle">
+                    ENG
+                </button>
+                <button class="p-3 bg-white/10 hover:bg-cr3/90 hover:text-cr5 rounded-2xl transition-all duration-300"
+                    onclick="toggleModal('helpModal')">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2.5"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-10 overflow-y-auto space-y-8 bg-gradient-to-b from-cr1 to-cr2/20">
+                <section class="group">
+                    <h4 class="font-bold text-cr5 flex items-center gap-4 mb-3 text-lg font-f2" data-i18n="t_97">
+                        <span
+                            class="w-8 h-8 rounded-2xl bg-cr3/90 text-cr5 flex items-center justify-center text-sm font-black shadow-lg shadow-cr3/20">1</span>
                         Sistema de Solapas
                     </h4>
-<p class="text-sm text-cr5/70 pl-12 leading-relaxed font-medium">
-                        Utilice las pestañas superiores para alternar entre el catálogo de <b data-i18n="t_96">BRÚJULA</b> (capas base de
+                    <p class="text-sm text-cr5/70 pl-12 leading-relaxed font-medium">
+                        Utilice las pestañas superiores para alternar entre el catálogo de <b
+                            data-i18n="t_96">BRÚJULA</b> (capas base de
                         planeamiento) y <b data-i18n="t_95">OBJETOS</b> (entidades industriales, sociales y transporte).
                     </p>
-</section>
-<section class="group">
-<h4 class="font-bold text-cr5 flex items-center gap-4 mb-3 text-lg font-f2" data-i18n="t_94">
-<span class="w-8 h-8 rounded-2xl bg-cr3/90 text-cr5 flex items-center justify-center text-sm font-black shadow-lg shadow-cr3/20">2</span>
+                </section>
+                <section class="group">
+                    <h4 class="font-bold text-cr5 flex items-center gap-4 mb-3 text-lg font-f2" data-i18n="t_94">
+                        <span
+                            class="w-8 h-8 rounded-2xl bg-cr3/90 text-cr5 flex items-center justify-center text-sm font-black shadow-lg shadow-cr3/20">2</span>
                         Gestión de Capas
                     </h4>
-<p class="text-sm text-cr5/70 pl-12 leading-relaxed font-medium" data-i18n="t_93">
+                    <p class="text-sm text-cr5/70 pl-12 leading-relaxed font-medium" data-i18n="t_93">
                         Al activar una capa, se desplegarán sus opciones de opacidad y referencia técnica. Los datos se
                         consultan dinámicamente desde el servidor local.
                     </p>
-</section>
-</div>
-</div>
-</div>
-<script>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script>
         // --- CONFIGURACIÓN GLOBAL ---
         const GEOSERVER_URL = "https://geoservicios.laboratoriobrujula.com.ar/geoserver/wms";
         let currentTab = 'BRÚJULA';
@@ -682,6 +715,21 @@
                         name: 'Central eléctrica',
                         workspace: 'ide_laboratorio',
                         layer: 'santa-maria_central_electrica',
+                        visible: false,
+                        opacity: 0.9,
+                        displayAttributes: ['fna']
+                    }
+                ]
+            },
+            {
+                tab: 'OBJETOS',
+                group: 'TURISMO',
+                layers: [
+                    {
+                        id: 'alojamientos_obj',
+                        name: 'Alojamiento',
+                        workspace: 'ide_laboratorio',
+                        layer: 'santa-maria_alojamiento',
                         visible: false,
                         opacity: 0.9,
                         displayAttributes: ['fna']
@@ -1053,8 +1101,9 @@
         // Initialize Sidebar
         renderSidebar();
     </script>
-<script src="/script/script.js" type="module"></script>
-<script src="/script/generative_bg.js" type="module"></script>
-<script src="/script/translation.js"></script>
+    <script src="/script/script.js" type="module"></script>
+    <script src="/script/generative_bg.js" type="module"></script>
+    <script src="/script/translation.js"></script>
 </body>
+
 </html>
